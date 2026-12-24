@@ -67,7 +67,7 @@ namespace RustDeskHop.Tests
                           Assert.False(button.Quiet);
                           Assert.False(button.Primary);
                           Assert.Equal(UiMotion.ButtonFill(false, true, 0, button.SelectedTab).ToArgb(),
-                                       (button.SelectedTab ? AppTheme.selection : Color.White).ToArgb()
+                                       (button.SelectedTab ? AppTheme.Selection : Color.White).ToArgb()
                                       );
                       }
                       Assert.Single(Descendants(tabs).OfType<ModernButton>(), button => button.SelectedTab);

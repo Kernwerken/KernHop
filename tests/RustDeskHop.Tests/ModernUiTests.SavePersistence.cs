@@ -219,6 +219,7 @@ namespace RustDeskHop.Tests
                 }
                 finally
                 {
+                    manager.AskAboutUnsavedChanges = _ => DialogResult.No;
                     manager.Close();
                 }
             };

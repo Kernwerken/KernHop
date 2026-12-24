@@ -285,7 +285,7 @@ namespace RustDeskHop.Tests
                 BorderStyle = BorderStyle.None,
                 IntegralHeight = false,
                 ItemHeight = 36,
-                BackColor = AppTheme.canvas
+                BackColor = AppTheme.Canvas
             };
             list.Items.AddRange(new object[] { "Public", "Studio", "Home" });
             _ = list.Handle;

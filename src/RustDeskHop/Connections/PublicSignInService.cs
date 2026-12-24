@@ -4,7 +4,8 @@ namespace RustDeskHop.Connections
         : IPublicSignIn
     {
         #region Methods
-        public async Task<bool> EnsureReadyAsync(string rustDeskPath, IConnectionInteraction interaction)
+        public async Task<bool> EnsureReadyAsync(string rustDeskPath, IConnectionInteraction interaction,
+                                                 CancellationToken cancellation = default)
         {
             RustDeskDefaultRoute route = state.ReadDefaultRoute();
             if (route == RustDeskDefaultRoute.UNKNOWN)
@@ -37,6 +38,9 @@ namespace RustDeskHop.Connections
                     interaction.ReportStatus("Public sign-in setup failed.");
                     return false;
                 }
+
+                // Preparing cannot be interrupted halfway, but nothing may follow after Cancel.
+                cancellation.ThrowIfCancellationRequested();
             }
 
             if (!interaction.SignIn(rustDeskPath))

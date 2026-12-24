@@ -102,12 +102,12 @@ namespace RustDeskHop.Tests
                   {
                       using Bitmap computers = RenderTabStrip(true);
                       using Bitmap networks = RenderTabStrip(false);
-                      Assert.Equal(AppTheme.blue.ToArgb(), computers.GetPixel(70, 34).ToArgb());
-                      Assert.Equal(AppTheme.canvas.ToArgb(), computers.GetPixel(210, 32).ToArgb());
-                      Assert.Equal(AppTheme.blue.ToArgb(), networks.GetPixel(210, 34).ToArgb());
-                      Assert.Equal(AppTheme.canvas.ToArgb(), networks.GetPixel(70, 32).ToArgb());
+                      Assert.Equal(AppTheme.Blue.ToArgb(), computers.GetPixel(70, 34).ToArgb());
+                      Assert.Equal(AppTheme.Canvas.ToArgb(), computers.GetPixel(210, 32).ToArgb());
+                      Assert.Equal(AppTheme.Blue.ToArgb(), networks.GetPixel(210, 34).ToArgb());
+                      Assert.Equal(AppTheme.Canvas.ToArgb(), networks.GetPixel(70, 32).ToArgb());
                       Assert.Equal(Color.White.ToArgb(), computers.GetPixel(138, 4).ToArgb());
-                      Assert.Equal(AppTheme.canvas.ToArgb(), computers.GetPixel(142, 4).ToArgb());
+                      Assert.Equal(AppTheme.Canvas.ToArgb(), computers.GetPixel(142, 4).ToArgb());
                       Assert.Equal(computers.GetPixel(70, 0), computers.GetPixel(139, 0));
                       Assert.Equal(computers.GetPixel(139, 0), computers.GetPixel(140, 0));
                       Assert.Equal(computers.GetPixel(140, 0), computers.GetPixel(210, 0));

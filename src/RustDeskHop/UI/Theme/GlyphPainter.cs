@@ -13,7 +13,9 @@ namespace RustDeskHop.UI.Theme
         ARROW,
         INFO,
         CHECK,
-        SETTINGS
+        SETTINGS,
+        SEARCH,
+        DOWNLOAD
     }
 
     internal static class GlyphPainter
@@ -87,6 +89,15 @@ namespace RustDeskHop.UI.Theme
                     graphics.DrawLine(pen, 12, 11, 12, 17);
                     using (SolidBrush brush = new SolidBrush(color))
                         graphics.FillEllipse(brush, 11, 6, 2, 2);
+                    break;
+                case UiGlyph.SEARCH:
+                    graphics.DrawEllipse(pen, 3, 3, 13, 13);
+                    graphics.DrawLine(pen, 14, 14, 21, 21);
+                    break;
+                case UiGlyph.DOWNLOAD:
+                    graphics.DrawLine(pen, 12, 3, 12, 16);
+                    graphics.DrawLines(pen, [new Point(6, 10), new Point(12, 16), new Point(18, 10)]);
+                    graphics.DrawLine(pen, 4, 21, 20, 21);
                     break;
                 case UiGlyph.CHECK:
                     graphics.DrawLines(pen, [new Point(5, 12), new Point(10, 17), new Point(20, 7)]);

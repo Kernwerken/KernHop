@@ -81,7 +81,7 @@ namespace RustDeskHop.Tests
                       using ProfilesForm form = new ProfilesForm(settings.Profiles, settings.Targets);
                       form.Show();
                       Application.DoEvents();
-                      Assert.Equal(new Size(810, 396), form.ClientSize);
+                      Assert.Equal(new Size(810, 450), form.ClientSize);
                       DataGridView grid = Find<DataGridView>(form, "NetworkComputers");
                       Assert.False(grid.ColumnHeadersVisible);
                       ModernButton save = Find<ModernButton>(form, "SaveNetwork");

@@ -19,25 +19,32 @@ namespace RustDeskHop.UI.Theme
                 return false;
 
             bool highContrast = SystemInformation.HighContrast;
-            bool applied = Set(window, USE_IMMERSIVE_DARK_MODE, 0);
+            bool applied = Set(window, USE_IMMERSIVE_DARK_MODE, !highContrast && AppTheme.IsDark ? 1 : 0);
             applied &= Set(window, CORNER_PREFERENCE, highContrast ? 0 : 2);
             applied &= Set(window,
                            CAPTION_COLOR,
-                           highContrast ? DEFAULT_COLOR : ColorTranslator.ToWin32(AppTheme.canvas)
+                           highContrast ? DEFAULT_COLOR : ColorTranslator.ToWin32(AppTheme.Canvas)
                           );
             applied &= Set(window,
                            TEXT_COLOR,
                            highContrast
                                ? DEFAULT_COLOR
-                               : ColorTranslator.ToWin32(active ? AppTheme.ink : AppTheme.muted)
+                               : ColorTranslator.ToWin32(active ? AppTheme.Ink : AppTheme.Muted)
                           );
             applied &= Set(window,
                            BORDER_COLOR,
                            highContrast
                                ? DEFAULT_COLOR
-                               : ColorTranslator.ToWin32(active ? AppTheme.windowBorder : AppTheme.line)
+                               : ColorTranslator.ToWin32(active ? AppTheme.WindowBorder : AppTheme.Line)
                           );
             return applied;
+        }
+
+        // Scroll bars and native fields that already exist do not follow a theme change by themselves.
+        internal static void ApplyToControl(Control control)
+        {
+            if (control.IsHandleCreated && control is ScrollBar or ListBox or TextBoxBase or UpDownBase)
+                _ = SetWindowTheme(control.Handle, AppTheme.IsDark ? "DarkMode_Explorer" : "Explorer", null);
         }
 
         private static bool Set(IntPtr window, int attribute, int value)
@@ -45,6 +52,9 @@ namespace RustDeskHop.UI.Theme
             // Styling is optional; if DWM rejects an attribute, native behaviour remains.
             return DwmSetWindowAttribute(window, attribute, ref value, sizeof(int)) >= 0;
         }
+
+        [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
+        private static extern int SetWindowTheme(IntPtr window, string application, string? identifiers);
 
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);

@@ -7,10 +7,12 @@ namespace RustDeskHop.UI.Controls
         #region Methods
         internal static string DisplayId(string id)
         {
-            if (id.Length == 9 && id.All(char.IsAsciiDigit))
-                return $"{id[..3]} {id[3..6]} {id[6..]}";
+            if (id.Length <= 3 || !id.All(char.IsAsciiDigit))
+                return id;
 
-            return id;
+            // Groups of three from the right, as RustDesk shows them: 1 234 567 890.
+            int first = id.Length % 3 == 0 ? 3 : id.Length % 3;
+            return string.Join(' ', id[first..].Chunk(3).Select(group => new string(group)).Prepend(id[..first]));
         }
 
         internal static void Draw(Graphics graphics,
@@ -18,7 +20,8 @@ namespace RustDeskHop.UI.Controls
                                   Rectangle bounds,
                                   string name,
                                   string id,
-                                  float scale)
+                                  float scale,
+                                  string? problem = null)
         {
             int Px(int value) => (int)Math.Round(value * scale);
             GlyphPainter.Draw(graphics,
@@ -28,7 +31,7 @@ namespace RustDeskHop.UI.Controls
                                             Px(26),
                                             Px(26)
                                            ),
-                              AppTheme.muted
+                              AppTheme.Muted
                              );
             int width = Math.Max(1, bounds.Width - Px(UiMetrics.IDENTITY_INSET + UiMetrics.CELL_INSET));
             int nameHeight = TextRenderer.MeasureText(name,
@@ -43,14 +46,14 @@ namespace RustDeskHop.UI.Controls
                                   name,
                                   UiScale.FontFor(owner, AppTheme.strong),
                                   nameBounds,
-                                  AppTheme.ink,
+                                  AppTheme.Ink,
                                   TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix
                                  );
             TextRenderer.DrawText(graphics,
-                                  DisplayId(id),
+                                  problem ?? DisplayId(id),
                                   UiScale.FontFor(owner, AppTheme.small),
                                   new Rectangle(nameBounds.Left, nameBounds.Bottom + Px(3), width, idHeight),
-                                  AppTheme.muted,
+                                  problem is null ? AppTheme.Muted : AppTheme.Danger,
                                   TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix
                                  );
         }

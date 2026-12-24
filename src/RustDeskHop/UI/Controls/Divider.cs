@@ -9,7 +9,7 @@ namespace RustDeskHop.UI.Controls
         {
             Height = 1;
             TabStop = false;
-            BackColor = AppTheme.line;
+            BackColor = AppTheme.Line;
         }
         #endregion
     }

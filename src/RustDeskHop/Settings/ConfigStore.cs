@@ -6,6 +6,7 @@ namespace RustDeskHop.Settings
     internal static class ConfigStore
     {
         #region Constants and Fields
+        private const string EXAMPLE_HOST = "private-server.example";
         private static readonly JsonSerializerOptions _jsonOptions = new JsonSerializerOptions()
         {
             WriteIndented = true,
@@ -145,13 +146,19 @@ namespace RustDeskHop.Settings
 
             AppSettings? settings = JsonSerializer.Deserialize<AppSettings>(contents, _jsonOptions);
             Validate(settings);
+            // Older versions stored the example as a separate address to check. It then stayed behind
+            // after the user entered a server of their own. Without it, the server address is checked.
+            foreach (ServerProfile profile in settings!.Profiles.Where(p => p.ProbeHost.Trim() == EXAMPLE_HOST))
+            {
+                profile.ProbeHost = "";
+            }
             return settings;
         }
 
         private static bool IsReadFailure(Exception error) =>
             error is JsonException or InvalidDataException or IOException or UnauthorizedAccessException;
 
-        private static AppSettings CreateDefaults() => new AppSettings()
+        internal static AppSettings CreateDefaults() => new AppSettings()
         {
             Profiles =
             [
@@ -165,9 +172,8 @@ namespace RustDeskHop.Settings
                 {
                     Id = "private-example",
                     Name = "Private RustDesk",
-                    ServerAddress = "private-server.example:21116",
+                    ServerAddress = EXAMPLE_HOST + ":21116",
                     RequiresPrivateNetwork = true,
-                    ProbeHost = "private-server.example",
                     ProbePort = 21116,
                 },
             ],

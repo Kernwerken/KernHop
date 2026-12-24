@@ -8,7 +8,7 @@ namespace RustDeskHop.UI.Controls
         public GlyphControl(UiGlyph glyph)
         {
             Glyph = glyph;
-            ForeColor = AppTheme.muted;
+            ForeColor = AppTheme.Muted;
             TabStop = false;
             SetStyle(ControlStyles.UserPaint
                      | ControlStyles.OptimizedDoubleBuffer

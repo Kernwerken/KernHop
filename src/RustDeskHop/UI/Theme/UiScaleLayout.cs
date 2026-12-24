@@ -10,11 +10,13 @@ namespace RustDeskHop.UI.Theme
     {
         #region Constants and Fields
         private readonly List<ControlSnapshot> _controls = [];
+        private readonly IReadOnlyDictionary<Control, Font> _designFonts;
         #endregion
 
         #region Constructors and Destructors
-        internal UiScaleLayout(Control root)
+        internal UiScaleLayout(Control root, IReadOnlyDictionary<Control, Font> designFonts)
         {
+            _designFonts = designFonts;
             Capture(root);
         }
         #endregion
@@ -90,7 +92,7 @@ namespace RustDeskHop.UI.Theme
 
         private void Capture(Control control)
         {
-            _controls.Add(new ControlSnapshot(control));
+            _controls.Add(new ControlSnapshot(control, _designFonts.GetValueOrDefault(control, control.Font)));
             // Data-grid rows and editing controls are dynamic and are scaled by their owning editor.
             if (control is DataGridView)
                 return;
@@ -119,7 +121,7 @@ namespace RustDeskHop.UI.Theme
             #endregion
 
             #region Constructors and Destructors
-            internal ControlSnapshot(Control control)
+            internal ControlSnapshot(Control control, Font font)
             {
                 Control = control;
                 _dpi = control.DeviceDpi / 96F;
@@ -128,7 +130,7 @@ namespace RustDeskHop.UI.Theme
                 _maximum = control.MaximumSize;
                 _padding = control.Padding;
                 _margin = control.Margin;
-                _font = control.Font;
+                _font = font;
                 _columns = control is TableLayoutPanel table ? table.ColumnStyles.Cast<ColumnStyle>()
                     .Select(style => style.SizeType == SizeType.Absolute ? style.Width : -1).ToArray() : [];
                 _rows = control is TableLayoutPanel rows ? rows.RowStyles.Cast<RowStyle>()
@@ -177,7 +179,7 @@ namespace RustDeskHop.UI.Theme
                     }
                 }
                 if (Control is ListBox list)
-                    list.ItemHeight = Math.Max(1, Px(_itemHeight));
+                    list.ItemHeight = Math.Max(1, UiScale.Pixels(list, _itemHeight)); // Never scaled by Windows Forms.
             }
             #endregion
         }

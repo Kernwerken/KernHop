@@ -5,21 +5,51 @@ namespace RustDeskHop.UI.Theme
     internal static class AppTheme
     {
         #region Constants and Fields
-        internal static readonly Color canvas = Color.FromArgb(246, 248, 251);
-        internal static readonly Color ink = Color.FromArgb(21, 27, 38);
-        internal static readonly Color muted = Color.FromArgb(91, 105, 125);
-        internal static readonly Color line = Color.FromArgb(224, 229, 236);
-        internal static readonly Color windowBorder = Color.FromArgb(199, 208, 220);
-        internal static readonly Color blue = Color.FromArgb(0, 105, 245);
-        internal static readonly Color selection = Color.FromArgb(239, 245, 253);
-        internal static readonly Color badge = Color.FromArgb(240, 242, 246);
         internal static readonly Font body = new Font("Segoe UI", 10.5F);
         internal static readonly Font heading = new Font("Segoe UI Semibold", 20F, FontStyle.Bold);
         internal static readonly Font strong = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
+        internal static readonly Font menuHeading = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold);
         internal static readonly Font small = new Font("Segoe UI", 9.5F);
+        private static Palette _palette = Palette.light;
+        #endregion
+
+        #region Delegates and Events
+        internal static event Action<Palette, Palette>? Changed;
+        #endregion
+
+        #region Properties and Indexers
+        internal static bool IsDark => ReferenceEquals(_palette, Palette.dark);
+        internal static Color Canvas => _palette.Canvas;
+        internal static Color Surface => _palette.Surface;
+        internal static Color Menu => _palette.Menu;
+        internal static Color Ink => _palette.Ink;
+        internal static Color Muted => _palette.Muted;
+        internal static Color Line => _palette.Line;
+        internal static Color WindowBorder => _palette.WindowBorder;
+        internal static Color FieldBorder => _palette.FieldBorder;
+        internal static Color Blue => _palette.Blue;
+        internal static Color Primary => _palette.Primary;
+        internal static Color PrimaryHover => _palette.PrimaryHover;
+        internal static Color PrimaryPressed => _palette.PrimaryPressed;
+        internal static Color Selection => _palette.Selection;
+        internal static Color Pressed => _palette.Pressed;
+        internal static Color Chosen => _palette.Chosen;
+        internal static Color Badge => _palette.Badge;
+        internal static Color Danger => _palette.Danger;
         #endregion
 
         #region Methods
+        internal static void Use(bool dark)
+        {
+            Palette previous = _palette;
+            Palette next = dark ? Palette.dark : Palette.light;
+            if (ReferenceEquals(previous, next))
+                return;
+
+            _palette = next;
+            Changed?.Invoke(previous, next);
+        }
+
         internal static GraphicsPath Round(RectangleF bounds, float radius)
         {
             GraphicsPath path = new GraphicsPath();
@@ -39,7 +69,7 @@ namespace RustDeskHop.UI.Theme
         {
             Text = text,
             Font = font ?? body,
-            ForeColor = color ?? ink,
+            ForeColor = color ?? Ink,
             AutoSize = true,
             BackColor = Color.Transparent,
             Margin = Padding.Empty,

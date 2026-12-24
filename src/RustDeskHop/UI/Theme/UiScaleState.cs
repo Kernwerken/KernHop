@@ -5,7 +5,7 @@ namespace RustDeskHop.UI.Theme
     {
         #region Constants and Fields
         internal const int DEFAULT_PERCENT = 90;
-        private readonly Dictionary<(Font Font, int Percent), Font> _fonts = [];
+        private readonly Dictionary<(Font Font, int Percent, float Display), Font> _fonts = [];
         private int _percent;
         #endregion
 
@@ -36,15 +36,15 @@ namespace RustDeskHop.UI.Theme
             Changed?.Invoke(this, EventArgs.Empty);
         }
 
-        internal Font FontFor(Font original)
+        internal Font FontFor(Font original, float display = 1)
         {
-            if (_percent == 100)
+            if (_percent == 100 && display == 1)
                 return original;
 
-            if (!_fonts.TryGetValue((original, _percent), out Font? font))
+            if (!_fonts.TryGetValue((original, _percent, display), out Font? font))
             {
-                font = new Font(original.FontFamily, original.Size * Factor, original.Style, original.Unit);
-                _fonts.Add((original, _percent), font);
+                font = new Font(original.FontFamily, original.Size * Factor * display, original.Style, original.Unit);
+                _fonts.Add((original, _percent, display), font);
             }
             return font;
         }

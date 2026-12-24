@@ -9,6 +9,24 @@ namespace RustDeskHop.Tests
         private const string VALID_JSON = """
                                           {"Profiles":[{"Id":"public","Name":"Public","ServerAddress":"public"}],"Targets":[]}
                                           """;
+
+        [Fact]
+        public void TheExampleAddressDoesNotStayBehindAsTheAddressToCheck()
+        {
+            using TestDirectory directory = new TestDirectory();
+            string path = directory.FilePath("settings.json");
+            File.WriteAllText(path,
+                              "{\"Profiles\":[{\"Id\":\"a\",\"Name\":\"Mine\",\"ServerAddress\":\"mine.test:21116\","
+                              + "\"ProbeHost\":\"private-server.example\"},{\"Id\":\"b\",\"Name\":\"Other\","
+                              + "\"ServerAddress\":\"other.test\",\"ProbeHost\":\"check.test\"}],\"Targets\":[]}"
+                             );
+            AppSettings settings = new JsonSettingsStore(path).Load(out string? warning);
+            Assert.Null(warning);
+            Assert.Equal("", settings.Profiles[0].ProbeHost);
+            Assert.True(settings.Profiles[0].AskBeforeRouting);
+            Assert.Equal("check.test", settings.Profiles[1].ProbeHost);
+            Assert.All(ConfigStore.CreateDefaults().Profiles, profile => Assert.Equal("", profile.ProbeHost));
+        }
         #endregion
 
         #region Test Methods

@@ -38,7 +38,8 @@ namespace RustDeskHop.UI
             {
                 _grid.EditMode = editMode;
             }
-            ShowFeedback(_activeDraft?.Feedback ?? "");
+            ShowFeedback(_activeDraft?.Feedback ?? "",
+                         _drafts.Items.Any(draft => draft.NameProblem.Length + draft.IdProblem.Length > 0));
         }
 
         private void RefreshSavedRows()
@@ -53,7 +54,9 @@ namespace RustDeskHop.UI
 
                     row.Cells["ComputerName"].Value = draft.Name;
                     row.Cells["RustDeskId"].Value = draft.RustDeskId;
-                    row.Cells["RustDeskId"].ReadOnly = !draft.IsNew;
+                    row.Cells["RustDeskId"].ReadOnly = !draft.CanEditId;
+                    row.Cells["ComputerName"].ErrorText = draft.NameProblem;
+                    row.Cells["RustDeskId"].ErrorText = draft.IdProblem;
                 }
                 ApplyUiScale();
             }

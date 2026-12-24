@@ -13,11 +13,15 @@ namespace RustDeskHop.Models
         public string ProbeHost { get; set; } = "";
         public int ProbePort { get; set; } = 21116;
 
+        // Ask before a connection uses this network while RustDesk's own default is another one.
+        public bool AskBeforeRouting { get; set; } = true;
+
         [JsonIgnore]
         public bool IsPublic => string.Equals(ServerAddress.Trim(), "public", StringComparison.OrdinalIgnoreCase);
         #endregion
 
         #region Methods
+        internal ServerProfile Clone() => (ServerProfile)MemberwiseClone();
         public override string ToString() => Name;
         #endregion
     }

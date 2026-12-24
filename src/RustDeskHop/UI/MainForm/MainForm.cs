@@ -6,7 +6,7 @@ using RustDeskHop.UI.Theme;
 
 namespace RustDeskHop.UI
 {
-    internal sealed partial class MainForm : BrandedForm
+    internal sealed partial class MainForm : BrandedForm, IConnectionHost
     {
         #region Constants and Fields
         private AppSettings _settings = null!;
@@ -17,6 +17,7 @@ namespace RustDeskHop.UI
         private readonly IConnectionInteraction _connectionInteraction;
         private readonly Func<IWin32Window, IConnectionInteraction> _createInteraction;
         private readonly ContentTransition _listTransition;
+        private List<TargetDefinition> _shownTargets = [];
         #endregion
 
         #region Constructors and Destructors
@@ -38,6 +39,7 @@ namespace RustDeskHop.UI
             MaximizeBox = true;
             MinimumSize = new Size(740, 320);
             ClientSize = new Size(900, 300);
+            _searchField = new InputSurface(_search, UiGlyph.SEARCH) { Name = "SearchField", TabIndex = 1 };
             BuildUi();
             _listTransition = new ContentTransition(_targetsGrid);
             Load += (_, _) =>
@@ -49,23 +51,22 @@ namespace RustDeskHop.UI
             {
                 if (_settingsWarning is not null)
                 {
-                    MessageBox.Show(this,
-                                    _settingsWarning,
-                                    "Saved settings need attention",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Warning
-                                   );
+                    PromptDialog.Tell(this, "Saved settings need attention", _settingsWarning);
                 }
             };
         }
         #endregion
 
         #region Methods
-        private void RefreshTargets()
+        private void RefreshTargets(bool animate = true)
         {
-            _listTransition.Begin();
-            _targetsGrid.DataSource = _settings
-                .Targets.Select(target => new ComputerRow(target.Name,
+            if (animate)
+                _listTransition.Begin();
+            else
+                _listTransition.Cancel();
+            UpdateSearchVisibility();
+            _shownTargets = _settings.Targets.Where(MatchesSearch).ToList();
+            _targetsGrid.DataSource = _shownTargets.Select(target => new ComputerRow(target.Name,
                                                           target.RustDeskId,
                                                           _settings.Profiles
                                                               .FirstOrDefault(p => p.Id == target.ProfileId)
@@ -76,32 +77,54 @@ namespace RustDeskHop.UI
                 .ToList();
             foreach (DataGridViewRow row in _targetsGrid.Rows)
             {
-                TargetDefinition target = _settings.Targets[row.Index];
+                TargetDefinition target = _shownTargets[row.Index];
                 row.Tag = (target.ProfileId, target.RustDeskId);
             }
-            _emptyState.Visible = _settings.Targets.Count == 0;
-            _targetsGrid.Visible = _settings.Targets.Count > 0;
+            _emptyState.Text = _settings.Targets.Count == 0
+                ? "No computers yet\nAdd one in Manage computers & networks."
+                : $"No computer matches “{_search.Text.Trim()}”.\nPress Esc to show all computers.";
+            _emptyState.Visible = _shownTargets.Count == 0;
+            _targetsGrid.Visible = _shownTargets.Count > 0;
             WindowContent.PerformLayout();
-            _listTransition.End(true);
+            if (animate)
+                _listTransition.End(true);
         }
 
-        private async Task ConnectRowAsync(int index)
+        private Task ConnectRowAsync(int index) =>
+            index >= 0 && index < _shownTargets.Count ? ConnectAsync(_shownTargets[index]) : Task.CompletedTask;
+
+        internal IReadOnlyList<TrayComputer> ListForTray() => _settings.Targets
+            .Select(target => new TrayComputer(target.Name,
+                                               _settings.Profiles.FirstOrDefault(p => p.Id == target.ProfileId)?.Name
+                                               ?? "Missing network",
+                                               () => _ = ConnectAsync(target)
+                                              )
+                   )
+            .ToList();
+
+        internal async Task ConnectAsync(TargetDefinition target)
         {
-            if (_connecting || index < 0 || index >= _settings.Targets.Count)
+            // An open editor or question is finished first, also when the request comes from the tray menu.
+            if (_connecting || OwnedForms.Any(form => form.Modal))
                 return;
 
             _connecting = true;
-            _targetsGrid.SetOpeningRow(index);
+            _targetsGrid.SetOpeningRow(_shownTargets.IndexOf(target));
             _profilesButton.Enabled = false;
+            _searchField.Enabled = false;
+            CancellationToken cancellation = BeginStatus();
+            ConnectionOutcome outcome = ConnectionOutcome.FAILED;
             try
             {
-                await _connections.ConnectAsync(_settings.Targets[index], _settings, _connectionInteraction);
+                outcome = await _connections.ConnectAsync(target, _settings, _connectionInteraction, cancellation);
             }
             finally
             {
                 _connecting = false;
                 _targetsGrid.SetOpeningRow(null);
                 _profilesButton.Enabled = true;
+                _searchField.Enabled = true;
+                EndStatus(outcome);
             }
         }
 
@@ -122,7 +145,11 @@ namespace RustDeskHop.UI
                 Profiles = [.._settings.Profiles.Where(p => p.Id != profile.Id), profile],
                 Targets = [target]
             };
-            return _connections.ConnectAsync(target, preview, _createInteraction(owner));
+            return _connections.ConnectAsync(target,
+                                             preview,
+                                             _createInteraction(owner),
+                                             (owner as ProfilesForm)?.TestCancellation ?? CancellationToken.None
+                                            );
         }
 
         private bool SaveSettings(IWin32Window owner, AppSettings updated)
@@ -136,12 +163,10 @@ namespace RustDeskHop.UI
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
             {
-                MessageBox.Show(owner,
-                                $"Your changes could not be saved. The previous settings were kept.\n\n{ex.Message}",
-                                "Settings not saved",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning
-                               );
+                PromptDialog.Tell(owner,
+                                  "Settings not saved",
+                                  $"Your changes could not be saved. The previous settings were kept.\n\n{ex.Message}"
+                                 );
                 return false;
             }
         }

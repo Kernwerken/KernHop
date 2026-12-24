@@ -34,7 +34,8 @@ namespace RustDeskHop.Tests
                 Name = "Attic PC", RustDeskId = "111222333", ProfileId = "office"
             };
 
-            ConnectionOutcome outcome = await new TestStandConnections().ConnectAsync(target, settings, interaction);
+            TestStandConnections connections = new TestStandConnections(_ => Task.CompletedTask);
+            ConnectionOutcome outcome = await connections.ConnectAsync(target, settings, interaction);
 
             Assert.Equal(ConnectionOutcome.STARTED, outcome);
             Assert.Equal("Attic PC (111222333) would open through Office.", Assert.Single(interaction.Messages).Message);
