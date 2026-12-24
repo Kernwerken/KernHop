@@ -37,6 +37,13 @@ namespace RustDeskHop
             }
 
             ApplicationConfiguration.Initialize();
+            if (args.Length == 2 && args[0] == "--test-stand")
+            {
+                // Beside the installed companion: no single-instance host, tray icon or real connection.
+                Application.Run(ApplicationComposition.CreateTestForm(args[1]));
+                return;
+            }
+
             new RustDeskHopApplication(() => ApplicationComposition.CreateMainForm()).Run(args);
         }
         #endregion

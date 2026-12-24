@@ -21,16 +21,10 @@ namespace RustDeskHop.Settings
                         );
 
         public static string FilePath => Path.Combine(DirectoryPath, "settings.json");
+        public static string LocalSeedPath => Path.Combine(AppContext.BaseDirectory, "settings.local.json");
         #endregion
 
         #region Methods
-        public static AppSettings Load() => Load(out _);
-
-        public static AppSettings Load(out string? warning) =>
-            Load(FilePath, Path.Combine(AppContext.BaseDirectory, "settings.local.json"), out warning);
-
-        public static void Save(AppSettings settings) => Save(settings, FilePath);
-
         internal static AppSettings Load(string filePath, string? localSeedPath, out string? warning)
         {
             warning = null;
