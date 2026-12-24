@@ -12,6 +12,8 @@ namespace RustDeskHop.UI.Controls
         #endregion
 
         #region Methods
+        protected override AccessibleObject CreateAccessibilityInstance() => new NamedAccessibleObject(this);
+
         public override object Clone()
         {
             RowActionCell clone = (RowActionCell)base.Clone();
@@ -55,7 +57,7 @@ namespace RustDeskHop.UI.Controls
                                                        cellBounds.Width,
                                                        Math.Max(0, cellBounds.Height - 1)
                                                       );
-            Color rowColor = (DataGridView as RowActionGrid)?.RowColor(rowIndex) ?? Color.White;
+            Color rowColor = (DataGridView as RowActionGrid)?.RowColor(rowIndex) ?? AppTheme.Surface;
             using (SolidBrush rowFill = new SolidBrush(rowColor))
                 graphics.FillRectangle(rowFill, Rectangle.Intersect(clipBounds, backgroundBounds));
             Rectangle button = new Rectangle(cellBounds.Left + Px(4),
@@ -70,7 +72,7 @@ namespace RustDeskHop.UI.Controls
             {
                 using GraphicsPath shape = AppTheme.Round(button, Px(7));
                 using SolidBrush fill = new SolidBrush(UiMotion.ButtonFill(false, enabled, interaction));
-                using Pen border = new Pen(enabled ? AppTheme.blue : AppTheme.line, scale);
+                using Pen border = new Pen(enabled ? AppTheme.Blue : AppTheme.Line, scale);
                 graphics.FillPath(fill, shape);
                 if (!Quiet)
                     graphics.DrawPath(border, shape);
@@ -84,7 +86,7 @@ namespace RustDeskHop.UI.Controls
                                                 Px(24),
                                                 Px(24)
                                                ),
-                                  enabled ? AppTheme.blue : AppTheme.muted
+                                  enabled ? AppTheme.Blue : AppTheme.Muted
                                  );
                 button.X = cellBounds.Left + Px(UiMetrics.IDENTITY_INSET);
                 button.Width = Math.Max(1, cellBounds.Right - button.Left - Px(4));
@@ -93,7 +95,7 @@ namespace RustDeskHop.UI.Controls
                                   AddAction ? "Add computer" : formattedValue?.ToString(),
                                   cellStyle.Font,
                                   button,
-                                  enabled && (!Quiet || AddAction) ? AppTheme.blue : AppTheme.muted,
+                                  enabled && (!Quiet || AddAction) ? AppTheme.Blue : AppTheme.Muted,
                                   (AddAction ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter)
                                   | TextFormatFlags.VerticalCenter
                                   | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix
@@ -102,11 +104,21 @@ namespace RustDeskHop.UI.Controls
             {
                 ControlPaint.DrawFocusRectangle(graphics,
                                                 Rectangle.Inflate(button, -Px(3), -Px(3)),
-                                                AppTheme.blue,
-                                                Color.White
+                                                AppTheme.Blue,
+                                                AppTheme.Surface
                                                );
             }
             graphics.Restore(state);
+        }
+        #endregion
+
+        #region Nested Types
+        private sealed class NamedAccessibleObject(RowActionCell owner) : DataGridViewButtonCellAccessibleObject(owner)
+        {
+            #region Properties and Indexers
+            public override string? Name => owner.AddAction ? "Add computer"
+                : string.IsNullOrEmpty(owner.ToolTipText) ? base.Name : owner.ToolTipText;
+            #endregion
         }
         #endregion
     }

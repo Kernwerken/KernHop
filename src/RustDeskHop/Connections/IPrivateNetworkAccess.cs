@@ -4,6 +4,8 @@ namespace RustDeskHop.Connections
 {
     internal interface IPrivateNetworkAccess
     {
-        Task<bool> EnsureAvailableAsync(ServerProfile profile, IConnectionInteraction interaction);
+        Task<bool> EnsureAvailableAsync(ServerProfile profile,
+                                        IConnectionInteraction interaction,
+                                        CancellationToken cancellation = default);
     }
 }

@@ -37,7 +37,20 @@ namespace RustDeskHop
             }
 
             ApplicationConfiguration.Initialize();
-            new RustDeskHopApplication(() => ApplicationComposition.CreateMainForm()).Run(args);
+            if (args.Length is 2 or 3 && args[0] == "--test-stand")
+            {
+                // Beside the installed companion: no single-instance host, tray icon or real connection.
+                // A third word, light or dark, shows that theme whatever Windows is set to.
+                if (args.Length == 3)
+                    UI.Theme.WindowsTheme.Use(args[2] == "dark");
+                else
+                    UI.Theme.WindowsTheme.Follow();
+                Application.Run(ApplicationComposition.CreateTestForm(args[1]));
+                return;
+            }
+
+            UI.Theme.WindowsTheme.Follow();
+            ApplicationComposition.CreateApplication().Run(args);
         }
         #endregion
     }

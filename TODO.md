@@ -1,5 +1,14 @@
 # TODO
 
+## Interface improvements (2026-12-24)
+
+- [x] Ask before unsaved management changes are lost; explain mistakes at their field.
+- [x] Dark mode, scaling per monitor, remembered window position.
+- [x] Search, tray connections, ID correction, repair of missing networks.
+- [x] Explain and cancel waiting; remember the network question per network.
+- [x] Tell when a newer version exists, with a switch to turn it off.
+- [ ] Confirm by hand on the mixed-monitor desktop and with a screen reader.
+
 ## Stop left network-list hover flicker (2026-10-06)
 
 - [x] Buffer complete owner-drawn rows and invalidate only changing visible rows without native background erasure; preserve native selection, scrolling and accessibility.

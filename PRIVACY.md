@@ -1,6 +1,8 @@
 # Privacy
 
-RustDeskHop has no analytics, advertising, crash-upload service, account system or automatic update check.
+RustDeskHop has no analytics, advertising, crash-upload service or account system.
+
+At most once a day it asks GitHub for the public list of RustDeskHop releases, to tell you when a newer version exists. GitHub then sees the internet address of your PC and the name “RustDeskHop”, but no identifier, installed version, computer, network or setting. The answer and the time of the check stay in `updates.json` beside your settings. Nothing is downloaded or installed automatically. Switch this off with **Tell me about new versions** in the tray menu; GitHub is then not contacted.
 
 It stores computer names, RustDesk IDs, server addresses, server public keys and profile assignments locally in `%APPDATA%\SimultriaRustDeskCompanion\settings.json`. A server public key is not a private key, but server details and IDs can still be sensitive. Remote passwords and sign-in tokens are not stored by RustDeskHop.
 

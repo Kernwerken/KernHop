@@ -8,8 +8,8 @@ namespace RustDeskHop.UI.Controls
         #region Constants and Fields
         private readonly List<Control> _pages = [];
         private readonly List<ModernButton> _buttons = [];
-        private readonly SurfacePanel _track = new SurfacePanel { BackColor = Color.White, Outlined = false };
-        private readonly Panel _pageHost = new Panel { BackColor = Color.White };
+        private readonly SurfacePanel _track = new SurfacePanel { BackColor = AppTheme.Surface, Outlined = false };
+        private readonly Panel _pageHost = new Panel { BackColor = AppTheme.Surface };
         private int _selectedIndex;
         private readonly ContentTransition _transition;
         #endregion
@@ -18,7 +18,7 @@ namespace RustDeskHop.UI.Controls
         internal SectionTabs()
         {
             _transition = new ContentTransition(_pageHost);
-            BackColor = Color.White;
+            BackColor = AppTheme.Surface;
             AutoScaleMode = AutoScaleMode.Inherit;
             Controls.Add(_track);
             Controls.Add(_pageHost);

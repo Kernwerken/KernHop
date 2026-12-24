@@ -1,4 +1,4 @@
-using System.Windows.Forms.VisualStyles;
+using System.Drawing.Drawing2D;
 using RustDeskHop.UI.Theme;
 
 namespace RustDeskHop.UI.Controls
@@ -26,12 +26,21 @@ namespace RustDeskHop.UI.Controls
                 base.OnPaint(e);
                 return;
             }
-            e.Graphics.Clear(UiMotion.Blend(BackColor, AppTheme.selection, _motion.Value));
-            CheckBoxState state = !Enabled
-                ? Checked ? CheckBoxState.CheckedDisabled : CheckBoxState.UncheckedDisabled
-                : Checked ? CheckBoxState.CheckedNormal : CheckBoxState.UncheckedNormal;
-            Size glyph = CheckBoxRenderer.GetGlyphSize(e.Graphics, state);
-            CheckBoxRenderer.DrawCheckBox(e.Graphics, new Point(0, (Height - glyph.Height) / 2), state);
+            e.Graphics.Clear(UiMotion.Blend(BackColor, AppTheme.Selection, _motion.Value));
+            float scale = UiScale.Factor(this);
+            Size glyph = new Size(UiScale.Pixels(this, 16), UiScale.Pixels(this, 16));
+            RectangleF box = new RectangleF(scale / 2, (Height - glyph.Height) / 2F, glyph.Width - scale,
+                                            glyph.Height - scale);
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using (GraphicsPath shape = AppTheme.Round(box, 3 * scale))
+            using (SolidBrush fill = new SolidBrush(!Checked ? BackColor : Enabled ? AppTheme.Primary : AppTheme.Muted))
+            using (Pen border = new Pen(Checked ? fill.Color : AppTheme.FieldBorder, scale))
+            {
+                e.Graphics.FillPath(fill, shape);
+                e.Graphics.DrawPath(border, shape);
+            }
+            if (Checked)
+                GlyphPainter.Draw(e.Graphics, UiGlyph.CHECK, RectangleF.Inflate(box, -scale, -scale), Color.White);
             Rectangle text = new Rectangle(glyph.Width + UiScale.Pixels(this, 5),
                                            0,
                                            Math.Max(1, Width - glyph.Width - UiScale.Pixels(this, 5)),
@@ -41,11 +50,18 @@ namespace RustDeskHop.UI.Controls
                                   Text,
                                   Font,
                                   text,
-                                  Enabled ? ForeColor : AppTheme.muted,
+                                  Enabled ? ForeColor : AppTheme.Muted,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix
                                  );
             if (Focused && ShowFocusCues)
                 ControlPaint.DrawFocusRectangle(e.Graphics, text);
+        }
+
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            Size text = TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPrefix);
+            return new Size(text.Width + UiScale.Pixels(this, 25),
+                            Math.Max(text.Height, UiScale.Pixels(this, 20)));
         }
 
         protected override void Dispose(bool disposing)

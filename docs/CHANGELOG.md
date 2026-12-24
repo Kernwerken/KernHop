@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.1-beta.11 — 2026-12-24
+
+Easier editing, clearer waiting and an interface that adapts to Windows.
+
+- **Nothing disappears unasked.** Closing management with unsaved changes asks to save, discard or keep editing.
+- **Mistakes are explained below their own field**, and the message leaves as soon as the text is right. **+ Add computer** places the text cursor in the name.
+- **Dark mode** follows the app mode of Windows, also while the app is open.
+- **Each monitor gets its own scaling**, and the main window reopens in the same place.
+- **Search** appears from five computers on: Ctrl+F or just start typing.
+- **The tray menu lists your computers**, so you can connect without opening the window.
+- **Waiting is explained** while a private network is checked, and can be cancelled with **Cancel** or Escape.
+- **Don't ask again** for the network question, per network.
+- **Edit ID** corrects the RustDesk ID of a saved computer.
+- **A notice when a newer version exists.** GitHub is asked at most once a day; switch it off in the tray menu. See the [privacy policy](../PRIVACY.md).
+- The example server no longer stays behind as the address to check after you enter your own server.
+- Computers of a deleted network can be repaired or deleted under “Missing network”.
+- IDs of any length are shown in groups of three, long network names end with an ellipsis, and screen readers hear which computer a button belongs to.
+
+Existing settings, the installer identity and the way connections are routed are unchanged. This remains an unsigned beta. See [testing evidence](TESTING.md).
+
 ## 0.1.1-beta.7 — 2026-11-02
 
 Fix saving networks and computers so **Save network** writes changes immediately and refreshes the main computer list.

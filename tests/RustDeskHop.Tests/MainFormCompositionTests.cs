@@ -161,7 +161,8 @@ namespace RustDeskHop.Tests
             #region Methods
             public Task<ConnectionOutcome> ConnectAsync(TargetDefinition target,
                                                         AppSettings settings,
-                                                        IConnectionInteraction interaction)
+                                                        IConnectionInteraction interaction,
+                                                        CancellationToken cancellation = default)
             {
                 Ids.Add(target.RustDeskId);
                 return Task.FromResult(ConnectionOutcome.STARTED);
@@ -184,7 +185,8 @@ namespace RustDeskHop.Tests
             #region Methods
             public Task<ConnectionOutcome> ConnectAsync(TargetDefinition target,
                                                         AppSettings settings,
-                                                        IConnectionInteraction interaction)
+                                                        IConnectionInteraction interaction,
+                                                        CancellationToken cancellation = default)
             {
                 Calls++;
                 Target = target;

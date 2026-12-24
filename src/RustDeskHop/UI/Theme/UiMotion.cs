@@ -32,11 +32,11 @@ namespace RustDeskHop.UI.Theme
         internal static Color ButtonFill(bool primary, bool enabled, float interaction, bool selected = false)
         {
             if (!enabled)
-                return AppTheme.badge;
+                return AppTheme.Badge;
 
-            Color normal = primary ? AppTheme.blue : selected ? AppTheme.selection : Color.White;
-            Color hover = primary ? Color.FromArgb(0, 91, 224) : AppTheme.selection;
-            Color pressed = primary ? Color.FromArgb(0, 77, 196) : Color.FromArgb(219, 234, 253);
+            Color normal = primary ? AppTheme.Primary : selected ? AppTheme.Selection : AppTheme.Surface;
+            Color hover = primary ? AppTheme.PrimaryHover : AppTheme.Selection;
+            Color pressed = primary ? AppTheme.PrimaryPressed : AppTheme.Pressed;
             return interaction <= .65F ? Blend(normal, hover, interaction / .65F)
                 : Blend(hover, pressed, (interaction - .65F) / .35F);
         }

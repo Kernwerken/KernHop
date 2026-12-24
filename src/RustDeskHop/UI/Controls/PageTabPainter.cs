@@ -16,21 +16,21 @@ namespace RustDeskHop.UI.Controls
         {
             // Every header paints the same strip geometry through its own clip, never a separate tab outline.
             using GraphicsPath outline = CreateOutline(stripBounds, scale);
-            Color resting = selected ? Color.White : AppTheme.canvas;
+            Color resting = selected ? AppTheme.Surface : AppTheme.Canvas;
             Color fill = enabled ? UiMotion.Blend(resting,
                                                  UiMotion.ButtonFill(false, true, interaction),
                                                  Math.Min(1, interaction / .65F)
-                                                ) : AppTheme.badge;
+                                                ) : AppTheme.Badge;
             using SolidBrush background = new SolidBrush(fill);
             graphics.FillPath(background, outline);
-            using Pen border = new Pen(AppTheme.line, scale);
+            using Pen border = new Pen(AppTheme.Line, scale);
             graphics.DrawPath(border, outline);
             if (bounds.Left > stripBounds.Left)
                 graphics.DrawLine(border, bounds.Left, bounds.Top + 8 * scale, bounds.Left, bounds.Bottom - 8 * scale);
 
             if (selected)
             {
-                using SolidBrush indicator = new SolidBrush(enabled ? AppTheme.blue : AppTheme.muted);
+                using SolidBrush indicator = new SolidBrush(enabled ? AppTheme.Blue : AppTheme.Muted);
                 graphics.FillRectangle(indicator,
                                        bounds.Left,
                                        bounds.Bottom - 3 * scale,

@@ -84,6 +84,7 @@ namespace RustDeskHop.Tests
                       NetworkField(form, "Profile name").Text = "Unsaved public network";
                       Find<ListBox>(form, "Networks").SelectedIndex = 1;
                       EditName(grid, 0, "Private draft only");
+                      form.AskAboutUnsavedChanges = _ => DialogResult.No;
                       form.Close();
                       Assert.Equal(settings.Targets.Select(target => target.Name),
                                    form.Targets.Select(target => target.Name)

@@ -6,15 +6,17 @@ namespace RustDeskHop.Connections
         : IPrivateNetworkAccess
     {
         #region Methods
-        public async Task<bool> EnsureAvailableAsync(ServerProfile profile, IConnectionInteraction interaction)
+        public async Task<bool> EnsureAvailableAsync(ServerProfile profile,
+                                                     IConnectionInteraction interaction,
+                                                     CancellationToken cancellation = default)
         {
-            interaction.ReportStatus($"Checking access to {profile.Name}…");
-            bool reachable = await probe.CanReachAsync(profile);
+            interaction.ReportStatus($"Checking whether {profile.Name} answers, 3 seconds at most.");
+            bool reachable = await probe.CanReachAsync(profile, cancellation);
             if (!reachable && !vpn.IsRunning() && vpn.TryStart())
             {
-                interaction.ReportStatus("Starting Tailscale and retrying…");
-                await delay(TimeSpan.FromSeconds(2));
-                reachable = await probe.CanReachAsync(profile);
+                interaction.ReportStatus("No answer yet. Starting Tailscale and trying again, 5 seconds at most.");
+                await delay(TimeSpan.FromSeconds(2)).WaitAsync(cancellation);
+                reachable = await probe.CanReachAsync(profile, cancellation);
             }
 
             if (reachable)

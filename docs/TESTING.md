@@ -2,6 +2,14 @@
 
 Automated checks are evidence for specific behaviors, not a substitute for a human connection test or a clean consumer Windows installation.
 
+## v0.1.1-beta.11 editing, dark mode and scaling per monitor (2026-12-24)
+
+- Automated tests cover the unsaved-changes question (save, discard, keep editing, failed save), messages below their field, ID correction, repair of missing networks, search and its keyboard use, tray connections, cancelling a wait, the remembered network question, the update check (once a day, switched off, offline, version order) and text contrast in the light and dark palettes.
+- Driven in the published single-file executable with `--test-stand` and fictional data, in light and dark: search, connect, network question, waiting, cancel, new network, field messages and the unsaved-changes question. Every window was photographed and inspected at 150%.
+- The main window was moved by a script between a 150% and a 100% monitor and back, and management was opened on the second monitor: sizes, fonts and placement followed each monitor, also when the window was maximized on one monitor and restored on the other. This is partial evidence for the mixed-monitor row below; dragging by hand remains to be confirmed.
+- The change of app mode while the window is open is rendered in both directions by the documentation preview test. The live Windows setting itself was not switched.
+- Not covered: a real screen reader, a real private server or account, and the other hands-on checks below.
+
 ## v0.1.1-beta.10 minimize and taskbar behavior (2026-11-10)
 
 - Minimize now leaves the window visible to Windows and represented in the taskbar. It does not hide the window to the notification area.

@@ -16,7 +16,7 @@ namespace RustDeskHop.UI
         private bool _testing;
         private bool _rebuilding;
         private int? _testingRow;
-        private readonly Label _feedback = AppTheme.Label("", AppTheme.small, AppTheme.muted);
+        private readonly Label _feedback = AppTheme.Label("", AppTheme.small, AppTheme.Muted);
         private readonly ContentTransition _listTransition;
         private NetworkEditorDraft? _activeDraft;
         #endregion
@@ -58,7 +58,7 @@ namespace RustDeskHop.UI
         internal bool TrySave(out string? error, Func<List<TargetDefinition>, bool>? persist = null)
         {
             EndEdit();
-            if (!ValidateRows(true))
+            if (!ValidateRows())
             {
                 error = _feedback.Text;
                 return false;
@@ -66,9 +66,38 @@ namespace RustDeskHop.UI
             bool saved = _drafts.TrySave(_targets, out error, persist);
             if (saved)
                 RefreshSavedRows();
-            ShowFeedback(error ?? "");
+            ShowFeedback(error ?? "", !saved);
             return saved;
         }
+
+        // Takes over text that is still being typed, so that it counts as a change.
+        internal void CommitPendingEdit() => EndEdit();
+
+        private void StartEditingId(int rowIndex, int columnIndex)
+        {
+            if (_testing || rowIndex < 0 || columnIndex < 0
+                || _grid.Rows[rowIndex].Cells[columnIndex] is not ComputerEditorCell { OffersIdEditing: true } cell
+                || _grid.Rows[rowIndex].Tag is not ComputerDraft draft)
+                return;
+
+            draft.StartEditingId();
+            cell.ReadOnly = false;
+            ApplyUiScale();
+            _grid.CurrentCell = cell;
+            EditCurrentCell();
+        }
+
+        private void EditCurrentCell()
+        {
+            _grid.Focus();
+            _grid.BeginEdit(true);
+            // The grid may have opened the field itself already; then the cursor would stay in the grid.
+            _grid.EditingControl?.Focus();
+            (_grid.EditingControl as TextBox)?.SelectAll();
+        }
+
+        private void OnEditorTextChanged(object? sender, EventArgs e) =>
+            ClearFixedProblem((sender as Control)?.Text ?? "");
 
         private void AddComputer()
         {
@@ -95,12 +124,12 @@ namespace RustDeskHop.UI
                 _grid.CurrentCell = _grid.Rows[_drafts.Items.IndexOf(added)].Cells[0];
             }
             ShowFeedback("");
-            _grid.Focus();
-            _grid.BeginEdit(true);
+            EditCurrentCell();
         }
 
-        internal void ShowFeedback(string message)
+        internal void ShowFeedback(string message, bool problem = false)
         {
+            _feedback.ForeColor = problem ? AppTheme.Danger : AppTheme.Muted;
             _feedback.Text = message;
             _feedback.Visible = message.Length > 0;
             ContentHeightChanged?.Invoke(this, EventArgs.Empty);
@@ -130,8 +159,7 @@ namespace RustDeskHop.UI
             string? error = _drafts.Validate(draft);
             if (error is not null)
             {
-                ShowFeedback(error);
-                ValidateRows(true);
+                ValidateRows();
                 return;
             }
 
@@ -139,7 +167,7 @@ namespace RustDeskHop.UI
             _testingRow = rowIndex;
             _grid.Enabled = false;
             UpdateActions();
-            ShowFeedback("Opening a test in RustDesk. This does not save the computer.");
+            ShowFeedback("Opening a test in RustDesk. This does not save the computer. Press Esc to stop.");
             try
             {
                 ConnectionOutcome? outcome = await _testConnection(_drafts.Snapshot(draft));
@@ -151,13 +179,14 @@ namespace RustDeskHop.UI
                                          "Opened in RustDesk. Check the remote screen there; connection success isn't verified here.",
                                      ConnectionOutcome.CANCELLED => "Test cancelled. No computer changes were saved.",
                                      _ => "Test could not start. Resolve the reported problem, then try again."
-                                 }
+                                 },
+                                 outcome is ConnectionOutcome.BLOCKED or ConnectionOutcome.FAILED
                                 );
                 }
             }
             catch (Exception ex)
             {
-                ShowFeedback($"Test could not start: {ex.Message}");
+                ShowFeedback($"Test could not start: {ex.Message}", true);
             }
             finally
             {
@@ -182,18 +211,20 @@ namespace RustDeskHop.UI
                 RebuildRows();
                 return;
             }
-            if (MessageBox.Show(this,
-                                $"Remove “{draft.Name}” from this network?\n\nThis only removes the saved entry in RustDeskHop.",
-                                "Remove computer",
-                                MessageBoxButtons.YesNo,
-                                MessageBoxIcon.Question
-                               )
+            if (PromptDialog.Ask(FindForm(),
+                                 $"Remove {draft.Name}?",
+                                 "It leaves this list now and is gone after you choose Save network. RustDesk on " +
+                                 "that computer stays as it is.",
+                                 new PromptChoice("Remove", DialogResult.Yes, true),
+                                 new PromptChoice("Keep", DialogResult.No)
+                                )
                 != DialogResult.Yes)
                 return;
 
             _grid.CancelEdit();
             _drafts.Items.Remove(draft);
             RebuildRows();
+            ShowFeedback($"{draft.Name} is removed when you choose Save network.");
         }
         #endregion
     }

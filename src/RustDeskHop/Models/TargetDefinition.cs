@@ -7,5 +7,9 @@ namespace RustDeskHop.Models
         public string RustDeskId { get; set; } = "";
         public string ProfileId { get; set; } = "";
         #endregion
+
+        #region Methods
+        internal TargetDefinition Clone() => (TargetDefinition)MemberwiseClone();
+        #endregion
     }
 }

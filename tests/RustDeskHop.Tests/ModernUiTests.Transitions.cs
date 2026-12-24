@@ -13,7 +13,7 @@ namespace RustDeskHop.Tests
             OnSta(() =>
                   {
                       using Form host = new Form();
-                      using ListBox list = new ListBox { Dock = DockStyle.Fill, BackColor = AppTheme.canvas };
+                      using ListBox list = new ListBox { Dock = DockStyle.Fill, BackColor = AppTheme.Canvas };
                       host.Controls.Add(list);
                       ServerProfile first = new ServerProfile { Name = "First" };
                       ServerProfile second = new ServerProfile { Name = "Second" };
@@ -27,7 +27,7 @@ namespace RustDeskHop.Tests
                       TransitionRow newRow = Assert.Single(after.Rows);
                       Assert.Same(second, newRow.Key);
                       Assert.True(newRow.Bounds.Top < oldRow.Bounds.Top);
-                      Assert.Equal(AppTheme.canvas, after.Background);
+                      Assert.Equal(AppTheme.Canvas, after.Background);
                   }
                  );
         }

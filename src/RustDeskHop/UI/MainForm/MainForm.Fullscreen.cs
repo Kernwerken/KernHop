@@ -9,15 +9,34 @@ namespace RustDeskHop.UI
         private Size _windowMinimum;
         #endregion
 
+        #region Properties and Indexers
+        protected override bool IsChangingWindowMode => _changingWindowMode;
+        #endregion
+
         #region Methods
         protected override bool ProcessCmdKey(ref Message message, Keys keyData)
         {
+            if (keyData == (Keys.Control | Keys.F) && _searchShown)
+            {
+                _search.Focus();
+                _search.SelectAll();
+                return true;
+            }
+            if (keyData == Keys.Escape && (CancelConnecting() || ClearSearch()))
+                return true;
             if (keyData == Keys.F11 || (_fullscreen && keyData == Keys.Escape))
             {
                 ToggleFullscreen();
                 return true;
             }
             return base.ProcessCmdKey(ref message, keyData);
+        }
+
+        protected override void OnDpiChanged(DpiChangedEventArgs e)
+        {
+            base.OnDpiChanged(e);
+            if (_fullscreen)
+                Bounds = Screen.FromControl(this).Bounds;
         }
 
         private void ToggleFullscreen()
@@ -50,10 +69,19 @@ namespace RustDeskHop.UI
             }
             else
             {
+                bool rescaled = IsSizeOutdated;
                 _fullscreen = false;
                 FormBorderStyle = FormBorderStyle.Sizable;
-                MinimumSize = _windowMinimum;
-                Bounds = _windowBounds;
+                if (rescaled)
+                {
+                    Location = _windowBounds.Location;
+                    ApplyUiScale();
+                }
+                else
+                {
+                    MinimumSize = _windowMinimum;
+                    Bounds = _windowBounds;
+                }
                 WindowState = _windowState;
             }
         }

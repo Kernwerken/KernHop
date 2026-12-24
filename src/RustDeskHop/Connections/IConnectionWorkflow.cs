@@ -14,6 +14,7 @@ namespace RustDeskHop.Connections
     {
         Task<ConnectionOutcome> ConnectAsync(TargetDefinition target,
                                              AppSettings settings,
-                                             IConnectionInteraction interaction);
+                                             IConnectionInteraction interaction,
+                                             CancellationToken cancellation = default);
     }
 }

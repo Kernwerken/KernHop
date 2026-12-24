@@ -6,7 +6,30 @@ namespace RustDeskHop.UI.Controls
         private bool _keyboardNavigation;
         #endregion
 
+        #region Delegates and Events
+        // Typing in the list starts a search with that character.
+        internal event Action<char>? SearchTyped;
+        #endregion
+
         #region Methods
+        protected override void OnKeyPress(KeyPressEventArgs e)
+        {
+            if (char.IsLetterOrDigit(e.KeyChar) && SearchTyped is not null)
+            {
+                e.Handled = true;
+                SearchTyped(e.KeyChar);
+                return;
+            }
+            base.OnKeyPress(e);
+        }
+
+        internal void FocusFirst()
+        {
+            Focus();
+            _keyboardNavigation = true;
+            FocusConnect(0);
+        }
+
         protected override void SetSelectedCellCore(int columnIndex, int rowIndex, bool selected) =>
             base.SetSelectedCellCore(columnIndex, rowIndex, false);
 

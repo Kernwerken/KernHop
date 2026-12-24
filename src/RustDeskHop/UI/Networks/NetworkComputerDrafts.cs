@@ -26,6 +26,15 @@ namespace RustDeskHop.UI
         #endregion
 
         #region Methods
+        // Whether closing now would lose something the user did.
+        internal bool HasChanges => _original.Any(target => Items.All(draft => draft.Target != target))
+            || Items.Any(draft => draft.IsNew
+                             ? !draft.IsBlank
+                             : draft.Name.Trim() != draft.Target.Name.Trim()
+                               || ComputerAddress.Normalize(draft.RustDeskId)
+                               != ComputerAddress.Normalize(draft.Target.RustDeskId)
+                        );
+
         internal ComputerDraft AddBlank()
         {
             ComputerDraft draft = new ComputerDraft(new TargetDefinition { Name = "", ProfileId = _profileId }, true);
@@ -80,7 +89,7 @@ namespace RustDeskHop.UI
             foreach (ComputerDraft draft in Items)
             {
                 draft.Target.Name = draft.Name.Trim();
-                if (draft.IsNew)
+                if (draft.CanEditId)
                     draft.Target.RustDeskId = ComputerAddress.Normalize(draft.RustDeskId);
                 if (!targets.Contains(draft.Target))
                     targets.Add(draft.Target);
@@ -104,7 +113,7 @@ namespace RustDeskHop.UI
                 saved.Add(new TargetDefinition
                 {
                     Name = draft?.Name.Trim() ?? target.Name,
-                    RustDeskId = draft is { IsNew: true }
+                    RustDeskId = draft is { CanEditId: true }
                         ? ComputerAddress.Normalize(draft.RustDeskId) : target.RustDeskId,
                     ProfileId = target.ProfileId
                 });
@@ -122,17 +131,30 @@ namespace RustDeskHop.UI
             string? error = ComputerAddress.Validate(draft.RustDeskId);
             if (error is not null)
                 return error;
-            if (draft.IsNew
+            return IsDuplicate(draft) ? "This RustDesk ID is already saved in this network." : null;
+        }
+
+        // Short enough to stand below the field itself.
+        internal static string FindNameProblem(ComputerDraft draft) =>
+            string.IsNullOrWhiteSpace(draft.Name) ? "Enter a name." : "";
+
+        internal string FindIdProblem(ComputerDraft draft)
+        {
+            if (string.IsNullOrWhiteSpace(draft.RustDeskId))
+                return "Enter the RustDesk ID.";
+            if (ComputerAddress.Validate(draft.RustDeskId) is not null)
+                return "ID only, no address or link.";
+            return IsDuplicate(draft) ? "Already in this network." : "";
+        }
+
+        private bool IsDuplicate(ComputerDraft draft) =>
+            draft.CanEditId
                 && Items.Any(other => other != draft
                                       && string.Equals(ComputerAddress.Normalize(other.RustDeskId),
                                                        ComputerAddress.Normalize(draft.RustDeskId),
                                                        StringComparison.OrdinalIgnoreCase
                                                       )
-                            ))
-                return "This RustDesk ID is already saved in this network.";
-
-            return null;
-        }
+                            );
 
         internal TargetDefinition Snapshot(ComputerDraft draft) => new TargetDefinition
         {
@@ -148,11 +170,20 @@ namespace RustDeskHop.UI
         public string Name { get; set; } = target.Name;
         internal bool IsNew { get; private set; } = isNew;
         public string RustDeskId { get; set; } = target.RustDeskId;
+        internal bool CanEditId { get; private set; } = isNew;
+        internal string NameProblem { get; set; } = "";
+        internal string IdProblem { get; set; } = "";
+        internal bool IsBlank => string.IsNullOrWhiteSpace(Name) && string.IsNullOrWhiteSpace(RustDeskId);
         #endregion
 
         #region Methods
+        internal void StartEditingId() => CanEditId = true;
+
         internal void AcceptSaved()
         {
+            CanEditId = false;
+            NameProblem = "";
+            IdProblem = "";
             Name = Target.Name;
             RustDeskId = Target.RustDeskId;
             IsNew = false;

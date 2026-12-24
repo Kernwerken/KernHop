@@ -77,7 +77,7 @@ namespace RustDeskHop.Tests
         }
 
         [Fact]
-        public async Task ClosedPortAndCancellationReturnFalse()
+        public async Task ClosedPortReturnsFalseAndCancellationIsReported()
         {
             TcpListener listener = new TcpListener(IPAddress.Loopback, 0);
             listener.Start();
@@ -92,7 +92,9 @@ namespace RustDeskHop.Tests
             Assert.False(await NetworkProbe.CanReachAsync(profile));
             using CancellationTokenSource cancel = new CancellationTokenSource();
             cancel.Cancel();
-            Assert.False(await NetworkProbe.CanReachAsync(profile, cancel.Token));
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => NetworkProbe.CanReachAsync(profile,
+                                                                         cancel.Token
+                                                                        ));
         }
 
         [Fact]

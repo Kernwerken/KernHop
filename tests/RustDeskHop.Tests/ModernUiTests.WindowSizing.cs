@@ -56,6 +56,48 @@ namespace RustDeskHop.Tests
             });
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void ScalingKeepsMaximizedAndFullscreenWindowsFilled(bool fullscreen)
+        {
+            OnSta(() =>
+            {
+                using UiScaleState scale = new UiScaleState(100);
+                using MainForm form = TestApplication.CreateMainForm(Settings(3));
+                form.UseScaleState(scale);
+                form.Show();
+                Size normal = form.ClientSize;
+                if (fullscreen)
+                    PressWindowKey(form, Keys.F11);
+                else
+                    form.WindowState = FormWindowState.Maximized;
+                Application.DoEvents();
+                Rectangle filled = form.Bounds;
+                scale.SetPercent(75);
+                Application.DoEvents();
+                Assert.Equal(filled, form.Bounds);
+                if (fullscreen)
+                    PressWindowKey(form, Keys.F11);
+                else
+                    form.WindowState = FormWindowState.Normal;
+                Application.DoEvents();
+                Assert.InRange(form.ClientSize.Width, normal.Width * 0.75 - 2, normal.Width * 0.75 + 2);
+                Assert.InRange(form.ClientSize.Height, normal.Height * 0.75 - 2, normal.Height * 0.75 + 2);
+                Assert.True(form.MinimumSize.Width <= form.Width);
+            });
+        }
+
+        [Fact]
+        public void ComputerIdsWrittenByHandDoNotCountAsUnsavedChanges()
+        {
+            TargetDefinition target = new TargetDefinition
+            {
+                Name = "Studio ", RustDeskId = "123 456 789", ProfileId = "home"
+            };
+            Assert.False(new NetworkComputerDrafts("home", [target]).HasChanges);
+        }
+
         [Fact]
         public void ClickingAnUnfocusedNetworkListPreservesItsViewport()
         {
