@@ -58,7 +58,7 @@ namespace RustDeskHop.UI
             _statusLabel.Text = "Waiting for RustDesk sign-in…";
             _statusLabel.AutoSize = true;
             _statusLabel.MaximumSize = new Size(520, 0);
-            _statusLabel.ForeColor = AppTheme.muted;
+            _statusLabel.ForeColor = AppTheme.Muted;
             layout.Controls.Add(_statusLabel);
             FlowLayoutPanel buttons = new FlowLayoutPanel
             {

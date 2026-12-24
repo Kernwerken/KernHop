@@ -7,15 +7,23 @@ namespace RustDeskHop.UI.Controls
     internal sealed class ModernButton : Button
     {
         #region Constants and Fields
+        private const int CONFIRM_PULSE = 420;
+        private const int CONFIRM_DURATION = 1600;
         private readonly InteractionMotion _motion;
+        private readonly MotionTween _pulse;
+        private readonly System.Windows.Forms.Timer _confirmTimer =
+            new System.Windows.Forms.Timer { Interval = CONFIRM_DURATION };
+        private Action? _restore;
         #endregion
 
         #region Constructors and Destructors
         public ModernButton()
         {
             _motion = new InteractionMotion(this);
+            _pulse = new MotionTween(_ => Invalidate());
+            _confirmTimer.Tick += (_, _) => EndConfirmation();
             Font = AppTheme.body;
-            ForeColor = AppTheme.ink;
+            ForeColor = AppTheme.Ink;
             Cursor = Cursors.Hand;
             Height = UiMetrics.BUTTON_HEIGHT;
             FlatStyle = FlatStyle.Flat;
@@ -52,6 +60,33 @@ namespace RustDeskHop.UI.Controls
         #endregion
 
         #region Methods
+        // The button itself shows success, without changing its place or width.
+        internal void Confirm(string text)
+        {
+            EndConfirmation();
+            (string Text, UiGlyph Glyph, Size Minimum) resting = (Text, Glyph, MinimumSize);
+            _restore = () => (Text, Glyph, MinimumSize) = resting;
+            MinimumSize = Size;
+            Text = text;
+            Glyph = UiGlyph.CHECK;
+            _pulse.Reset(0);
+            _pulse.To(1, CONFIRM_PULSE);
+            _confirmTimer.Start();
+            AccessibilityObject.RaiseAutomationNotification(System.Windows.Forms.Automation.AutomationNotificationKind
+                                                                  .ActionCompleted,
+                                                            System.Windows.Forms.Automation
+                                                                  .AutomationNotificationProcessing.MostRecent,
+                                                            text
+                                                           );
+        }
+
+        private void EndConfirmation()
+        {
+            _confirmTimer.Stop();
+            _restore?.Invoke();
+            _restore = null;
+        }
+
         protected override AccessibleObject CreateAccessibilityInstance() =>
             TabSegment ? new SegmentAccessibleObject(this) : base.CreateAccessibilityInstance();
 
@@ -71,7 +106,11 @@ namespace RustDeskHop.UI.Controls
         protected override void Dispose(bool disposing)
         {
             if (disposing)
+            {
                 _motion.Dispose();
+                _pulse.Dispose();
+                _confirmTimer.Dispose();
+            }
             base.Dispose(disposing);
         }
 
@@ -96,17 +135,17 @@ namespace RustDeskHop.UI.Controls
         protected override void OnPaint(PaintEventArgs e)
         {
             float scale = UiScale.Factor(this);
-            e.Graphics.Clear(Parent?.BackColor ?? AppTheme.canvas);
+            e.Graphics.Clear(Parent?.BackColor ?? AppTheme.Canvas);
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             Color fill = UiMotion.ButtonFill(Primary, Enabled, _motion.Value, TabSegment && SelectedTab);
             if (Quiet && !Primary)
-                fill = UiMotion.Blend(Parent?.BackColor ?? AppTheme.canvas, fill, _motion.Value);
-            Color ink = !Enabled ? AppTheme.muted : Primary ? Color.White
-                : Accent ? AppTheme.blue : Quiet ? AppTheme.muted : ForeColor;
+                fill = UiMotion.Blend(Parent?.BackColor ?? AppTheme.Canvas, fill, _motion.Value);
+            Color ink = !Enabled ? AppTheme.Muted : Primary ? Color.White
+                : Accent ? AppTheme.Blue : Quiet ? AppTheme.Muted : ForeColor;
             using GraphicsPath shape =
                 AppTheme.Round(new RectangleF(.75F, .75F, Width - 1.5F, Height - 1.5F), 7 * scale);
             using SolidBrush brush = new SolidBrush(fill);
-            using Pen border = new Pen(Primary && Enabled ? fill : Accent && Enabled ? AppTheme.blue : AppTheme.line,
+            using Pen border = new Pen(Primary && Enabled ? fill : Accent && Enabled ? AppTheme.Blue : AppTheme.Line,
                                       scale
                                      );
             if (TabSegment)
@@ -149,9 +188,17 @@ namespace RustDeskHop.UI.Controls
                                   | TextFormatFlags.SingleLine
                                   | TextFormatFlags.NoPadding
                                  );
+            if (_restore is not null && _pulse.Value is > 0 and < 1)
+            {
+                float inset = (1 - _pulse.Value) * 10 * scale + scale;
+                using Pen wave = new Pen(Color.FromArgb((int)(220 * (1 - _pulse.Value)), ink), 2 * scale);
+                using GraphicsPath ring =
+                    AppTheme.Round(RectangleF.Inflate(ClientRectangle, -inset, -inset), 6 * scale);
+                e.Graphics.DrawPath(wave, ring);
+            }
             if (Focused && ShowFocusCues)
             {
-                using Pen focus = new Pen(Primary ? Color.White : AppTheme.blue, scale)
+                using Pen focus = new Pen(Primary ? Color.White : AppTheme.Blue, scale)
                 {
                     DashStyle = DashStyle.Dot
                 };

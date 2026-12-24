@@ -2,7 +2,8 @@ using System.Text.Json;
 
 namespace RustDeskHop.Settings
 {
-    internal sealed record WindowPlacement(double ClientWidth, double ClientHeight, bool Maximized);
+    internal sealed record WindowPlacement(double ClientWidth, double ClientHeight, bool Maximized,
+                                            int? Left = null, int? Top = null);
 
     internal interface IWindowPlacementStore
     {

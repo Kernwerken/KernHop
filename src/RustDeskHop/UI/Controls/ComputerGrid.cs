@@ -27,8 +27,8 @@ namespace RustDeskHop.UI.Controls
                                                );
             DoubleBuffered = true;
             BorderStyle = BorderStyle.None;
-            BackgroundColor = Color.White;
-            GridColor = Color.White;
+            BackgroundColor = AppTheme.Surface;
+            GridColor = AppTheme.Surface;
             CellBorderStyle = DataGridViewCellBorderStyle.None;
             AdvancedCellBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
             ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
@@ -51,10 +51,10 @@ namespace RustDeskHop.UI.Controls
             Font = AppTheme.body;
             DefaultCellStyle = new DataGridViewCellStyle
             {
-                BackColor = Color.White,
-                ForeColor = AppTheme.ink,
-                SelectionBackColor = Color.White,
-                SelectionForeColor = AppTheme.ink,
+                BackColor = AppTheme.Surface,
+                ForeColor = AppTheme.Ink,
+                SelectionBackColor = AppTheme.Surface,
+                SelectionForeColor = AppTheme.Ink,
                 WrapMode = DataGridViewTriState.True,
                 Alignment = DataGridViewContentAlignment.MiddleLeft,
                 Padding = new Padding(UiMetrics.CELL_INSET, 8, UiMetrics.CELL_INSET, 8),
@@ -87,6 +87,7 @@ namespace RustDeskHop.UI.Controls
                        );
             Columns.Add(new DataGridViewButtonColumn
                         {
+                            CellTemplate = new ConnectCell(),
                             Name = "Connect",
                             HeaderText = "Connect",
                             Text = "Connect",
@@ -235,7 +236,7 @@ namespace RustDeskHop.UI.Controls
                                                e.RowBounds.Height - 1
                                               );
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            using Pen separator = new Pen(AppTheme.line);
+            using Pen separator = new Pen(AppTheme.Line);
             e.Graphics.DrawLine(separator, bounds.Left, bounds.Bottom, bounds.Right, bounds.Bottom);
 
             e.Graphics.Restore(graphicsState);
@@ -333,7 +334,7 @@ namespace RustDeskHop.UI.Controls
                                       text,
                                       AppTheme.small,
                                       headerBounds,
-                                      AppTheme.muted,
+                                      AppTheme.Muted,
                                       TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix
                                      );
             }
@@ -364,14 +365,14 @@ namespace RustDeskHop.UI.Controls
                     bool opening = _openingRow == rowIndex;
                     Color fill = UiMotion.ButtonFill(true, Enabled, _motion.Cell(rowIndex, columnIndex));
                     using SolidBrush brush = new SolidBrush(fill);
-                    using Pen outline = new Pen(Enabled ? fill : AppTheme.line);
+                    using Pen outline = new Pen(Enabled ? fill : AppTheme.Line);
                     graphics.FillPath(brush, shape);
                     graphics.DrawPath(outline, shape);
                     TextRenderer.DrawText(graphics,
                                           opening ? "Opening…" : "Connect",
                                           Font,
                                           button,
-                                          Enabled ? Color.White : AppTheme.muted,
+                                          Enabled ? Color.White : AppTheme.Muted,
                                           TextFormatFlags.HorizontalCenter
                                           | TextFormatFlags.VerticalCenter
                                           | TextFormatFlags.NoPadding
@@ -382,7 +383,7 @@ namespace RustDeskHop.UI.Controls
                         ControlPaint.DrawFocusRectangle(graphics,
                                                         Rectangle.Inflate(button, -Px(4), -Px(4)),
                                                         Color.White,
-                                                        AppTheme.blue
+                                                        AppTheme.Blue
                                                        );
                     return;
                 }
@@ -391,7 +392,7 @@ namespace RustDeskHop.UI.Controls
                                       text,
                                       columnIndex == 0 ? AppTheme.strong : Font,
                                       textBounds,
-                                      columnIndex == 1 ? AppTheme.muted : AppTheme.ink,
+                                      columnIndex == 1 ? AppTheme.Muted : AppTheme.Ink,
                                       TextFormatFlags.Left
                                       | TextFormatFlags.VerticalCenter
                                       | TextFormatFlags.WordBreak

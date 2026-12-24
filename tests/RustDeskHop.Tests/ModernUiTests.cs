@@ -36,6 +36,32 @@ namespace RustDeskHop.Tests
                       content.DrawToBitmap(bitmap, content.ClientRectangle);
                       bitmap.Save(Path.Combine(output, "dashboard.png"), System.Drawing.Imaging.ImageFormat.Png);
                       Assert.True(bitmap.Width >= 700);
+
+                      // The same open window after Windows switches to dark apps, and back.
+                      using TrayController tray = new TrayController(form, false, form.ListForTray,
+                                                                     new TrayUpdates("0.1.1", () => true, _ => { })
+                                                                    );
+                      try
+                      {
+                          WindowsTheme.Use(true);
+                          Application.DoEvents();
+                          content.DrawToBitmap(bitmap, content.ClientRectangle);
+                          bitmap.Save(Path.Combine(output, "dashboard-dark.png"));
+                          Assert.Equal(AppTheme.Surface.ToArgb(), bitmap.GetPixel(bitmap.Width / 2, 4).ToArgb());
+                          tray.Menu.Show(form, 0, 0);
+                          Application.DoEvents();
+                          using Bitmap menu = new Bitmap(tray.Menu.Width, tray.Menu.Height);
+                          tray.Menu.DrawToBitmap(menu, tray.Menu.ClientRectangle);
+                          menu.Save(Path.Combine(output, "tray-menu.png"));
+                          tray.Menu.Close();
+                      }
+                      finally
+                      {
+                          WindowsTheme.Use(false);
+                      }
+                      Application.DoEvents();
+                      content.DrawToBitmap(bitmap, content.ClientRectangle);
+                      Assert.Equal(Color.White.ToArgb(), bitmap.GetPixel(bitmap.Width / 2, 4).ToArgb());
                   }
                  );
         }
@@ -70,7 +96,12 @@ namespace RustDeskHop.Tests
                       Assert.Equal("Computer 2, RustDesk ID 123 456 002", grid.Rows[1].Cells["Computer"].Value);
                       Assert.Equal("Test private network", grid.Rows[1].Cells["Network"].Value);
                       Assert.All(grid.Rows.Cast<DataGridViewRow>(),
-                                 row => Assert.IsType<DataGridViewButtonCell>(row.Cells["Connect"])
+                                 row =>
+                                 {
+                                     DataGridViewCell cell = row.Cells["Connect"];
+                                     Assert.IsAssignableFrom<DataGridViewButtonCell>(cell);
+                                     Assert.Equal(cell.ToolTipText, cell.AccessibilityObject.Name);
+                                 }
                                 );
                       Assert.Equal(DataGridViewCellBorderStyle.None, grid.CellBorderStyle);
                       Assert.Equal(Color.White, grid.DefaultCellStyle.SelectionBackColor);
@@ -170,7 +201,7 @@ namespace RustDeskHop.Tests
                       Assert.True(viewportHeight >= expectedHeight);
                       for (int attempt = 0; attempt < 3; attempt++)
                       {
-                          refresh.Invoke(form, null);
+                          refresh.Invoke(form, [true]);
                           Application.DoEvents();
                           Assert.Equal(3, grid.Rows.Count);
                           Assert.Equal(expectedHeight, grid.ContentHeight);
@@ -191,7 +222,7 @@ namespace RustDeskHop.Tests
                       Assert.Equal("ManageNetworks", toolbar.Name);
                       Assert.False(toolbar.Quiet);
                       Assert.False(toolbar.Primary);
-                      Assert.Equal(AppTheme.blue, toolbar.ForeColor);
+                      Assert.Equal(AppTheme.Blue, toolbar.ForeColor);
                       SurfacePanel card = Assert.Single(Descendants(form).OfType<SurfacePanel>());
                       ComputerGrid grid = Find<ComputerGrid>(form, "Computers");
                       Assert.Same(card, grid.Parent);
@@ -381,7 +412,9 @@ namespace RustDeskHop.Tests
                       Load(dashboard);
                       Assert.Equal(new[]
                                    {
-                                       "ManageNetworks"
+                                       "CancelConnecting",
+                                       "ManageNetworks",
+                                       "NewVersion"
                                    },
                                    Descendants(dashboard).OfType<ModernButton>().Select(b => b.Name).Order().ToArray()
                                   );
@@ -476,6 +509,7 @@ namespace RustDeskHop.Tests
                       form.Show();
                       Find<SectionTabs>(form, "NetworkSections").SelectedIndex = 1;
                       EditName(Find<DataGridView>(form, "NetworkComputers"), 0, "Discard me");
+                      form.AskAboutUnsavedChanges = _ => DialogResult.No;
                       form.Close();
                       Assert.Equal("Computer 1", form.Targets[0].Name);
                       Assert.Equal("Computer 1", settings.Targets[0].Name);

@@ -63,7 +63,7 @@ namespace RustDeskHop.Tests
                       NetworkField(form, "Server address").Text = "";
                       NetworkField(form, "Public key").Text = "fictional-key";
                       NetworkField(form, "Probe host").Text = "probe.example.invalid";
-                      Descendants(form).OfType<CheckBox>().Single().Checked = true;
+                      Descendants(form).OfType<CheckBox>().First().Checked = true;
                       Descendants(form).OfType<NumericUpDown>().Single().Value = 22222;
                       networks.SelectedIndex = 1;
                       EditName(grid, 0, "Private saved name");
@@ -75,7 +75,7 @@ namespace RustDeskHop.Tests
                       Assert.Equal("", NetworkField(form, "Server address").Text);
                       Assert.Equal("fictional-key", NetworkField(form, "Public key").Text);
                       Assert.Equal("probe.example.invalid", NetworkField(form, "Probe host").Text);
-                      Assert.True(Descendants(form).OfType<CheckBox>().Single().Checked);
+                      Assert.True(Descendants(form).OfType<CheckBox>().First().Checked);
                       Assert.Equal(22222, Descendants(form).OfType<NumericUpDown>().Single().Value);
                       Assert.Equal("Test public", form.Profiles[0].Name);
                       Assert.Equal("Computer 1", form.Targets[0].Name);

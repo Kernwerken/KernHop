@@ -10,6 +10,7 @@ namespace RustDeskHop.UI
         private bool _rememberPlacement;
         private bool _changingWindowMode;
         private SizeF _normalClientSize;
+        private Point _normalLocation;
         private bool _wasMaximized;
         private WindowPlacement? _savedPlacement;
         #endregion
@@ -21,6 +22,10 @@ namespace RustDeskHop.UI
             WindowPlacement? placement = _windowPlacementStore?.Load();
             if (placement is not null)
             {
+                // Go to the remembered screen first: its scaling decides the size in pixels.
+                Point? saved = FindVisiblePosition(placement);
+                if (saved is Point start)
+                    Location = start;
                 Rectangle work = Screen.FromControl(this).WorkingArea;
                 Size frame = Size - ClientSize;
                 double dpi = DeviceDpi / 96D;
@@ -30,11 +35,15 @@ namespace RustDeskHop.UI
                                                       Math.Min(ClientSize.Width, maxWidth), maxWidth),
                                       (int)Math.Clamp(placement.ClientHeight * dpi,
                                                       Math.Min(ClientSize.Height, maxHeight), maxHeight));
-                // The previous monitor may be gone; always open on a usable screen.
-                Location = new Point(work.Left + Math.Max(0, (work.Width - Width) / 2),
-                                     work.Top + Math.Max(0, (work.Height - Height) / 2));
+                // The previous monitor may be gone; always open completely on a usable screen.
+                Location = saved is Point position
+                    ? new Point(Math.Clamp(position.X, work.Left, Math.Max(work.Left, work.Right - Width)),
+                                Math.Clamp(position.Y, work.Top, Math.Max(work.Top, work.Bottom - Height)))
+                    : new Point(work.Left + Math.Max(0, (work.Width - Width) / 2),
+                                work.Top + Math.Max(0, (work.Height - Height) / 2));
             }
             CaptureNormalClientSize();
+            _normalLocation = Location;
             _wasMaximized = placement?.Maximized == true;
             if (_wasMaximized)
                 WindowState = FormWindowState.Maximized;
@@ -57,6 +66,17 @@ namespace RustDeskHop.UI
             _placementTimer.Start();
         }
 
+        protected override void OnMove(EventArgs e)
+        {
+            base.OnMove(e);
+            if (!_rememberPlacement || _fullscreen || _changingWindowMode || WindowState == FormWindowState.Minimized)
+                return;
+
+            _normalLocation = WindowState == FormWindowState.Normal ? Location : RestoreBounds.Location;
+            _placementTimer.Stop();
+            _placementTimer.Start();
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             PersistWindowPlacement();
@@ -66,8 +86,26 @@ namespace RustDeskHop.UI
         protected override void Dispose(bool disposing)
         {
             if (disposing)
+            {
                 _placementTimer.Dispose();
+                _statusTimer.Dispose();
+                _connectCancellation?.Dispose();
+            }
             base.Dispose(disposing);
+        }
+
+        // The title bar must be within reach on a screen that is connected now.
+        private static Point? FindVisiblePosition(WindowPlacement placement)
+        {
+            if (placement.Left is not int left || placement.Top is not int top)
+                return null;
+
+            Rectangle titleBar = new Rectangle(left, top, 200, 24);
+            return Screen.AllScreens.Any(screen =>
+            {
+                Rectangle visible = Rectangle.Intersect(screen.WorkingArea, titleBar);
+                return visible.Width >= 100 && visible.Height >= 12;
+            }) ? new Point(left, top) : null;
         }
 
         private void CaptureNormalClientSize()
@@ -85,7 +123,9 @@ namespace RustDeskHop.UI
             // Fullscreen and minimized windows retain the last normal size and maximized preference.
             WindowPlacement placement = new WindowPlacement(_normalClientSize.Width,
                                                             _normalClientSize.Height,
-                                                            _wasMaximized);
+                                                            _wasMaximized,
+                                                            _normalLocation.X,
+                                                            _normalLocation.Y);
             if (placement == _savedPlacement)
                 return;
             _windowPlacementStore.Save(placement);

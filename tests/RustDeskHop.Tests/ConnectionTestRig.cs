@@ -124,10 +124,11 @@ namespace RustDeskHop.Tests
         #endregion
 
         #region Methods
-        public Task<bool> CanReachAsync(ServerProfile profile)
+        public Task<bool> CanReachAsync(ServerProfile profile, CancellationToken cancellation = default)
         {
             events.Add("probe");
             OnProbe?.Invoke();
+            cancellation.ThrowIfCancellationRequested();
             return Task.FromResult(Responses.Count == 0 || Responses.Dequeue());
         }
         #endregion

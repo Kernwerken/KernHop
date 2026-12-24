@@ -45,9 +45,9 @@ namespace RustDeskHop.Tests
                           for (int x = 0; x < bitmap.Width; x++)
                           {
                               Color pixel = bitmap.GetPixel(x, y);
-                              if (Math.Abs(pixel.R - AppTheme.blue.R) < 10
-                                  && Math.Abs(pixel.G - AppTheme.blue.G) < 10
-                                  && Math.Abs(pixel.B - AppTheme.blue.B) < 10)
+                              if (Math.Abs(pixel.R - AppTheme.Blue.R) < 10
+                                  && Math.Abs(pixel.G - AppTheme.Blue.G) < 10
+                                  && Math.Abs(pixel.B - AppTheme.Blue.B) < 10)
                                   bluePixels++;
                           }
                       }

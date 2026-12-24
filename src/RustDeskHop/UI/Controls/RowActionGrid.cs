@@ -15,6 +15,7 @@ namespace RustDeskHop.UI.Controls
             _motion = new GridInteractionMotion(this,
                                                 (row, column) =>
                                                     Rows[row].Cells[column] is RowActionCell { ActionEnabled: true }
+                                                        or ComputerEditorCell { OffersIdEditing: true }
                                                );
         }
         #endregion
@@ -50,6 +51,13 @@ namespace RustDeskHop.UI.Controls
 
         private bool TryActivateCurrentAction(Keys keyData)
         {
+            if (CurrentCell is ComputerEditorCell { OffersIdEditing: true } id
+                && keyData is Keys.Enter or Keys.Space or Keys.F2)
+            {
+                if (Enabled)
+                    OnCellClick(new DataGridViewCellEventArgs(id.ColumnIndex, id.RowIndex));
+                return true;
+            }
             if (keyData is not (Keys.Enter or Keys.Space) || CurrentCell is not RowActionCell cell)
                 return false;
 

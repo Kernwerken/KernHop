@@ -19,13 +19,17 @@ namespace RustDeskHop.UI
                 if (row.Tag is not ComputerDraft draft)
                     continue;
 
+                // As a form, the row makes room for a message below the field that needs attention.
+                bool form = draft.CanEditId;
+                int message = form && draft.NameProblem.Length + draft.IdProblem.Length > 0 ? 20 : 0;
+                row.MinimumHeight = Px(UiMetrics.COMPUTER_ROW_HEIGHT + message);
                 row.Cells["ComputerName"].Style.Font = UiScale.FontFor(this,
-                                                                    draft.IsNew ? AppTheme.body : AppTheme.strong
+                                                                    form ? AppTheme.body : AppTheme.strong
                                                                    );
-                row.Cells["ComputerName"].Style.Padding = draft.IsNew
-                    ? new Padding(Px(UiMetrics.IDENTITY_INSET + 8), Px(18), Px(16), Px(18))
+                row.Cells["ComputerName"].Style.Padding = form
+                    ? new Padding(Px(UiMetrics.IDENTITY_INSET + 8), Px(18), Px(16), Px(18 + message))
                     : new Padding(Px(UiMetrics.IDENTITY_INSET), Px(8), Px(8), Px(28));
-                row.Cells["RustDeskId"].Style.Padding = new Padding(Px(12), Px(18), Px(12), Px(18));
+                row.Cells["RustDeskId"].Style.Padding = new Padding(Px(12), Px(18), Px(12), Px(18 + message));
             }
             _grid.AutoResizeRows(DataGridViewAutoSizeRowsMode.AllCells);
             if (_grid.EditingControl is Control editor && _grid.CurrentCell is DataGridViewCell current)
@@ -74,9 +78,10 @@ namespace RustDeskHop.UI
                     int index = _grid.Rows.Add(draft.Name, draft.RustDeskId, "Test", "Remove");
                     DataGridViewRow row = _grid.Rows[index];
                     row.Tag = draft;
-                    row.Cells["RustDeskId"].ReadOnly = !draft.IsNew;
-                    row.Cells["TestComputer"].ToolTipText = $"Test connection to {draft.Name}";
-                    row.Cells["RemoveComputer"].ToolTipText = $"Remove {draft.Name} from this network";
+                    row.Cells["RustDeskId"].ReadOnly = !draft.CanEditId;
+                    row.Cells["ComputerName"].ErrorText = draft.NameProblem;
+                    row.Cells["RustDeskId"].ErrorText = draft.IdProblem;
+                    NameActions(row, draft);
                 }
                 DataGridViewRow addRow = _grid.Rows[_grid.Rows.Add()];
                 addRow.ReadOnly = true;
@@ -86,7 +91,7 @@ namespace RustDeskHop.UI
                 };
                 for (int column = 1; column < _grid.ColumnCount; column++)
                 {
-                    addRow.Cells[column] = new DataGridViewTextBoxCell { Value = "" };
+                    addRow.Cells[column] = new EmptyCell { Value = "" };
                 }
                 ApplyUiScale();
                 UpdateActions();
@@ -100,14 +105,70 @@ namespace RustDeskHop.UI
                 _listTransition.End(true);
         }
 
-        private void CommitCell(int rowIndex)
+        private void CommitCell(int rowIndex, int columnIndex)
         {
-            if (_rebuilding)
+            if (_rebuilding || rowIndex < 0 || _grid.Rows[rowIndex].Tag is not ComputerDraft draft)
                 return;
 
             SynchronizeRow(rowIndex);
-            ValidateRows(false);
-            ShowFeedback("");
+            // Only the field the user leaves is checked, and a row that is still untouched is left in peace.
+            if (_grid.Columns[columnIndex].Name == "ComputerName")
+                draft.NameProblem = draft.IsBlank ? "" : NetworkComputerDrafts.FindNameProblem(draft);
+            else
+                draft.IdProblem = draft.IsBlank ? "" : _drafts.FindIdProblem(draft);
+            ShowProblems(_grid.Rows[rowIndex], draft);
+            if (_drafts.Items.All(d => d.NameProblem.Length + d.IdProblem.Length == 0))
+                ShowFeedback("");
+        }
+
+        // A message disappears as soon as the text is right, not only after leaving the field.
+        private void ClearFixedProblem(string text)
+        {
+            if (_rebuilding || _grid.CurrentCell is not ComputerEditorCell cell || cell.ErrorText.Length == 0
+                || cell.OwningRow?.Tag is not ComputerDraft draft)
+                return;
+
+            bool name = cell.OwningColumn?.Name == "ComputerName";
+            string saved = name ? draft.Name : draft.RustDeskId;
+            if (name)
+                draft.Name = text;
+            else
+                draft.RustDeskId = text;
+            bool solved = (name ? NetworkComputerDrafts.FindNameProblem(draft) : _drafts.FindIdProblem(draft)).Length
+                == 0;
+            if (name)
+                draft.Name = saved;
+            else
+                draft.RustDeskId = saved;
+            if (!solved)
+                return;
+
+            if (name)
+                draft.NameProblem = "";
+            else
+                draft.IdProblem = "";
+            ShowProblems(cell.OwningRow, draft);
+        }
+
+        private void ShowProblems(DataGridViewRow row, ComputerDraft draft)
+        {
+            if (row.Cells["ComputerName"].ErrorText == draft.NameProblem
+                && row.Cells["RustDeskId"].ErrorText == draft.IdProblem)
+                return;
+
+            row.Cells["ComputerName"].ErrorText = draft.NameProblem;
+            row.Cells["RustDeskId"].ErrorText = draft.IdProblem;
+            if (_grid.EditingControl is Control editor)
+                editor.AccessibleDescription = _grid.CurrentCell?.ErrorText;
+            ApplyUiScale();
+            _grid.InvalidateRow(row.Index);
+        }
+
+        private static void NameActions(DataGridViewRow row, ComputerDraft draft)
+        {
+            string name = string.IsNullOrWhiteSpace(draft.Name) ? "the new computer" : draft.Name.Trim();
+            row.Cells["TestComputer"].ToolTipText = $"Test connection to {name}";
+            row.Cells["RemoveComputer"].ToolTipText = $"Remove {name} from this network";
         }
 
         private void SynchronizeRow(int rowIndex)
@@ -117,13 +178,12 @@ namespace RustDeskHop.UI
 
             DataGridViewRow row = _grid.Rows[rowIndex];
             draft.Name = row.Cells["ComputerName"].Value?.ToString() ?? "";
-            if (draft.IsNew)
+            if (draft.CanEditId)
                 draft.RustDeskId = row.Cells["RustDeskId"].Value?.ToString() ?? "";
-            row.Cells["TestComputer"].ToolTipText = $"Test connection to {draft.Name}";
-            row.Cells["RemoveComputer"].ToolTipText = $"Remove {draft.Name} from this network";
+            NameActions(row, draft);
         }
 
-        private bool ValidateRows(bool focusError)
+        private bool ValidateRows()
         {
             DataGridViewRow? firstError = null;
             foreach (DataGridViewRow row in _grid.Rows)
@@ -131,20 +191,19 @@ namespace RustDeskHop.UI
                 if (row.Tag is not ComputerDraft draft)
                     continue;
 
-                row.ErrorText = _drafts.Validate(draft) ?? "";
-                if (row.ErrorText.Length > 0)
+                draft.NameProblem = NetworkComputerDrafts.FindNameProblem(draft);
+                draft.IdProblem = _drafts.FindIdProblem(draft);
+                ShowProblems(row, draft);
+                if (draft.NameProblem.Length + draft.IdProblem.Length > 0)
                     firstError ??= row;
             }
-            if (focusError && firstError is not null)
-            {
-                ShowFeedback(firstError.ErrorText);
-                _grid.CurrentCell =
-                    firstError.Cells[string.IsNullOrWhiteSpace(((ComputerDraft)firstError.Tag!).Name)
-                                         ? "ComputerName"
-                                         : "RustDeskId"];
-                _grid.Focus();
-            }
-            return firstError is null;
+            if (firstError?.Tag is not ComputerDraft wrong)
+                return true;
+
+            ShowFeedback(_drafts.Validate(wrong) ?? "", true);
+            _grid.CurrentCell = firstError.Cells[wrong.NameProblem.Length > 0 ? "ComputerName" : "RustDeskId"];
+            EditCurrentCell();
+            return false;
         }
         #endregion
     }

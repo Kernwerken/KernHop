@@ -265,6 +265,57 @@ namespace RustDeskHop.Tests
             Assert.DoesNotContain("prepare", rig.Events);
             Assert.Equal(before, JsonSerializer.Serialize(rig.Settings));
         }
+
+        [Fact]
+        public async Task ANetworkCanConnectWithoutAskingEachTime()
+        {
+            ConnectionTestRig rig = new ConnectionTestRig();
+            rig.Private.AskBeforeRouting = false;
+            Assert.Equal(ConnectionOutcome.STARTED, await rig.Connect(rig.Private));
+            Assert.DoesNotContain("confirm-route", rig.Events);
+            Assert.Single(rig.RustDesk.LaunchedTargets);
+        }
+
+        [Fact]
+        public async Task CancellingWhileWaitingOpensNothingAndIsNotAnError()
+        {
+            ConnectionTestRig rig = new ConnectionTestRig();
+            using CancellationTokenSource cancellation = new CancellationTokenSource();
+            rig.Probe.OnProbe = cancellation.Cancel;
+            ConnectionOutcome outcome = await rig.Workflow.ConnectAsync(new TargetDefinition
+                                                                        {
+                                                                            Name = "Test", RustDeskId = "123456789",
+                                                                            ProfileId = rig.Private.Id
+                                                                        },
+                                                                        rig.Settings,
+                                                                        rig.Interaction,
+                                                                        cancellation.Token
+                                                                       );
+            Assert.Equal(ConnectionOutcome.CANCELLED, outcome);
+            Assert.Empty(rig.RustDesk.LaunchedTargets);
+            Assert.Empty(rig.Interaction.Messages);
+            Assert.DoesNotContain("start-vpn", rig.Events);
+            Assert.Equal("Cancelled. Nothing was opened.", rig.Interaction.Statuses[^1]);
+        }
+
+        [Fact]
+        public async Task CancellingDuringPublicPreparationDoesNotAskToSignIn()
+        {
+            ConnectionTestRig rig = new ConnectionTestRig();
+            using CancellationTokenSource cancellation = new CancellationTokenSource();
+            rig.RustDesk.Route = RustDeskDefaultRoute.PRIVATE;
+            rig.Preparation.OnPrepare = cancellation.Cancel;
+            TargetDefinition target = new TargetDefinition
+            {
+                Name = "Test", RustDeskId = "123456789", ProfileId = rig.Public.Id
+            };
+            ConnectionOutcome outcome =
+                await rig.Workflow.ConnectAsync(target, rig.Settings, rig.Interaction, cancellation.Token);
+            Assert.Equal(ConnectionOutcome.CANCELLED, outcome);
+            Assert.Contains("prepare", rig.Events);
+            Assert.DoesNotContain(rig.Events, entry => entry.Contains("sign", StringComparison.OrdinalIgnoreCase));
+            Assert.Empty(rig.RustDesk.LaunchedTargets);
+        }
         #endregion
     }
 }

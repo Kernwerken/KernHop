@@ -1,8 +1,9 @@
 using RustDeskHop.Branding;
+using RustDeskHop.UI.Theme;
 
 namespace RustDeskHop.UI
 {
-    internal sealed class TrayController : IDisposable
+    internal sealed partial class TrayController : IDisposable
     {
         #region Constants and Fields
         private readonly Form _window;
@@ -16,14 +17,20 @@ namespace RustDeskHop.UI
         #endregion
 
         #region Constructors and Destructors
-        internal TrayController(Form window, bool showNotifications = true)
+        internal TrayController(Form window,
+                                bool showNotifications = true,
+                                Func<IReadOnlyList<TrayComputer>>? computers = null,
+                                TrayUpdates? updates = null)
         {
+            _computers = computers;
+            _updates = updates;
+            Menu.Renderer = new MenuRenderer();
             _window = window;
             _showNotifications = showNotifications;
             Menu.Items.Add("&Open RustDeskHop", null, (_, _) => OpenWindow());
             Menu.Items.Add(new ToolStripSeparator());
             _exitItem = (ToolStripMenuItem)Menu.Items.Add("E&xit", null, (_, _) => Exit());
-            Menu.Opening += (_, _) => _exitItem.Enabled = window.Enabled;
+            Menu.Opening += (_, _) => RefreshMenu();
             NotificationIcon = new NotifyIcon
             {
                 Text = "RustDeskHop — click to open",
@@ -47,6 +54,9 @@ namespace RustDeskHop.UI
         #region Properties and Indexers
         internal NotifyIcon NotificationIcon { get; }
         internal ContextMenuStrip Menu { get; } = new ContextMenuStrip();
+
+        // Windows blocks the owner of an open dialog without changing its Enabled property.
+        private bool IsBusy => !_window.Enabled || _window.OwnedForms.Any(form => form.Modal);
         #endregion
 
         #region Methods
@@ -104,7 +114,7 @@ namespace RustDeskHop.UI
                 return;
 
             // An editor/confirmation must be finished or cancelled by its user first.
-            if (!_window.Enabled)
+            if (IsBusy)
             {
                 OpenWindow();
                 return;
@@ -141,7 +151,7 @@ namespace RustDeskHop.UI
 
         private void HideWindow()
         {
-            if (_disposed || !_window.Enabled)
+            if (_disposed || IsBusy)
                 return;
 
             _window.Hide();

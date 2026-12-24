@@ -51,7 +51,7 @@ namespace RustDeskHop.UI.Theme
         #region Methods
         internal float Cell(int row, int column) => _values.GetValueOrDefault((row, column));
         internal Color RowColor(int row, bool selected = false) =>
-            UiMotion.Blend(selected ? AppTheme.selection : Color.White, AppTheme.selection, Cell(row, -1));
+            UiMotion.Blend(selected ? AppTheme.Selection : AppTheme.Surface, AppTheme.Selection, Cell(row, -1));
 
         private void Update()
         {

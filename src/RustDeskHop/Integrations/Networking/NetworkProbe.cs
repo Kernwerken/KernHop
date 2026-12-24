@@ -26,7 +26,7 @@ namespace RustDeskHop.Integrations.Networking
                 await client.ConnectAsync(host, port, timeout.Token).ConfigureAwait(false);
                 return true;
             }
-            catch
+            catch when (!cancellationToken.IsCancellationRequested)
             {
                 return false;
             }

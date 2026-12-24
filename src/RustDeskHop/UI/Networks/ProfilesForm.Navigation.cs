@@ -1,3 +1,4 @@
+using RustDeskHop.UI.Theme;
 using RustDeskHop.Models;
 
 namespace RustDeskHop.UI
@@ -23,7 +24,7 @@ namespace RustDeskHop.UI
             {
                 if (!_drafts.TryGetValue(profile.Id, out NetworkEditorDraft? draft))
                 {
-                    draft = new NetworkEditorDraft(Clone(profile), Targets);
+                    draft = new NetworkEditorDraft(profile.Clone(), Targets);
                     _drafts.Add(profile.Id, draft);
                 }
                 _activeDraft = draft;
@@ -43,6 +44,7 @@ namespace RustDeskHop.UI
             draft.ServerAddress = _addressBox.Text;
             draft.PublicKey = _keyBox.Text;
             draft.RequiresPrivateNetwork = _privateNetworkBox.Checked;
+            draft.AskBeforeRouting = _askRouteBox.Checked;
             draft.ProbeHost = _probeHostBox.Text;
             draft.ProbePort = (int)_probePortBox.Value;
         }
@@ -53,8 +55,37 @@ namespace RustDeskHop.UI
             _addressBox.Text = profile.ServerAddress;
             _keyBox.Text = profile.PublicKey;
             _privateNetworkBox.Checked = profile.RequiresPrivateNetwork;
+            _askRouteBox.Checked = profile.AskBeforeRouting;
             _probeHostBox.Text = profile.ProbeHost;
             _probePortBox.Value = Math.Clamp(profile.ProbePort, 1, 65535);
+            _nameField.Error = _addressField.Error = _probeHostField.Error = "";
+        }
+
+        // Computers of a network that no longer exists stay visible, so they can be repaired or deleted.
+        private void AddMissingNetworks()
+        {
+            foreach (string id in Targets.Select(target => target.ProfileId).Distinct().ToList())
+            {
+                if (_profiles.Any(profile => profile.Id == id))
+                    continue;
+
+                _profiles.Add(new ServerProfile { Id = id, Name = "Missing network", RequiresPrivateNetwork = true });
+                _newProfileIds.Add(id);
+                _missingProfileIds.Add(id);
+            }
+        }
+
+        private void ShowFullName(int index)
+        {
+            string name = index >= 0 && index < _profiles.Count ? _profiles[index].Name : "";
+            float scale = UiScale.Factor(this);
+            Size available = new Size(_profileList.ClientSize.Width - (int)(24 * scale), int.MaxValue);
+            bool cut = TextRenderer.MeasureText(name, _profileList.Font, available,
+                                                TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height
+                > _profileList.ItemHeight - (int)(8 * scale);
+            string tip = cut ? name : "";
+            if (_nameTip.GetToolTip(_profileList) != tip)
+                _nameTip.SetToolTip(_profileList, tip);
         }
 
         private void RebindProfiles(int index, Action? update = null)

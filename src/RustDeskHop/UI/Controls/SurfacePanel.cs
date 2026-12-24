@@ -10,7 +10,7 @@ namespace RustDeskHop.UI.Controls
         public SurfacePanel()
         {
             DoubleBuffered = true;
-            BackColor = Color.White;
+            BackColor = AppTheme.Surface;
             SetStyle(ControlStyles.ResizeRedraw, true);
         }
         #endregion
@@ -23,7 +23,7 @@ namespace RustDeskHop.UI.Controls
         #region Methods
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            e.Graphics.Clear(Parent?.BackColor ?? AppTheme.canvas);
+            e.Graphics.Clear(Parent?.BackColor ?? AppTheme.Canvas);
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             using GraphicsPath path = AppTheme.Round(new RectangleF(.5F, .5F, Width - 1, Height - 1),
                                                      UiMetrics.RADIUS * UiScale.Factor(this)
@@ -42,7 +42,7 @@ namespace RustDeskHop.UI.Controls
             using GraphicsPath path = AppTheme.Round(new RectangleF(.5F, .5F, Width - 1, Height - 1),
                                                      UiMetrics.RADIUS * UiScale.Factor(this)
                                                     );
-            using Pen pen = new Pen(AppTheme.line);
+            using Pen pen = new Pen(AppTheme.Line);
             e.Graphics.DrawPath(pen, path);
         }
         #endregion

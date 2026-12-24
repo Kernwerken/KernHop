@@ -28,7 +28,9 @@ This companion app provides a simple client-and-network launcher:
 - Associate each client with the network where its ID exists.
 - Route each new connection through its assigned network, even when RustDesk's default is different.
 - Keep existing RustDesk sessions open while connecting through another server.
-- Confirm the route in a clear popup when it differs from RustDesk's default.
+- Confirm the route in a clear popup when it differs from RustDesk's default, with an option not to ask again for that network.
+- Find a computer by name, network or ID, and connect straight from the tray menu.
+- Follow the light or dark app mode of Windows and the scaling of each monitor.
 - Check private-server reachability before launching the connection.
 - Detect an existing RustDesk account login and continue automatically.
 - Guide the one-time public-server sign-in and resume the pending connection afterwards.
@@ -43,7 +45,7 @@ The intended workflow is:
 
 1. Click **Connect** beside a saved computer.
 2. The companion identifies the required network.
-3. If it differs from the current RustDesk default, a confirmation explains that only the new connection is being routed differently.
+3. If it differs from the current RustDesk default, a confirmation explains that only the new connection is being routed differently. **Don't ask again** remembers your choice for that network; switch the question back on under **Network settings**.
 4. Existing sessions remain connected.
 5. The companion checks private-network reachability and opens the connection.
 
@@ -79,21 +81,23 @@ After those one-time steps, click **Connect** beside the computer you want to op
 
 ![RustDeskHop dashboard with fictional sample computers](docs/images/dashboard.png)
 
+![The same dashboard in dark mode](docs/images/dashboard-dark.png)
+
 *Production controls rendered with fictional data at the fixed 90% interface density and 100% Windows display scaling; this preview is not evidence of a live connection.*
 
-The main screen is a flat computer list with no title or column headings: each name sits above its muted RustDesk ID, with the saved network and solid-blue **Connect** button on the same row. Thin dividers separate computers. **Manage computers & networks** is an outlined blue-text button at the bottom right, with a small settings symbol inside it. Rows do not stay selected, and clicking or double-clicking a computer name does not connect. Use its **Connect** button. Tab/Shift+Tab move between Connect buttons and the management action; arrow keys navigate the list, and Enter or Space activates the focused connection. Hover feedback is temporary and keyboard focus stays visible on the button. Longer names wrap and longer lists scroll.
+The main screen is a flat computer list with no title or column headings: each name sits above its muted RustDesk ID, with the saved network and solid-blue **Connect** button on the same row. Thin dividers separate computers. **Manage computers & networks** is an outlined blue-text button at the bottom right, with a small settings symbol inside it. Rows do not stay selected, and clicking or double-clicking a computer name does not connect. Use its **Connect** button. Tab/Shift+Tab move between Connect buttons and the management action; arrow keys navigate the list, and Enter or Space activates the focused connection. Hover feedback is temporary and keyboard focus stays visible on the button. Longer names wrap and longer lists scroll. From five computers on, a search field appears at the bottom left: press Ctrl+F or just start typing in the list, Enter connects when one computer is left, and Escape shows all of them again.
 
 ![Computer management with fictional sample data](docs/images/management.png)
 
-Management has a quiet network sidebar and **Computers / Network settings** page tabs in one continuous, full-width strip. A shared frame with rounded outer corners joins both tabs; a blue underline identifies the active page. The blue text and hover feedback use the Test action's palette. Their tab roles, visible keyboard focus, arrow-key navigation and Ctrl+Tab shortcuts remain available. Saved computers use the same grouped name-and-ID layout; new computers get inline name and ID fields. Test and Remove stay beside their own computer, with **+ Add computer** as the final row. Each window keeps a fixed size; longer lists scroll inside it. Both previews use production controls and fictional data, not live remote sessions.
+Management has a quiet network sidebar and **Computers / Network settings** page tabs in one continuous, full-width strip. A shared frame with rounded outer corners joins both tabs; a blue underline identifies the active page. The blue text and hover feedback use the Test action's palette. Their tab roles, visible keyboard focus, arrow-key navigation and Ctrl+Tab shortcuts remain available. Saved computers use the same grouped name-and-ID layout; new computers get inline name and ID fields. Test and Remove stay beside their own computer, with **+ Add computer** as the final row. The management window keeps a fixed size; longer lists scroll inside it. A mistake is explained below the field itself, and the message leaves as soon as it is fixed. Both previews use production controls and fictional data, not live remote sessions.
 
-The interface uses the former slider's **90%** size as its fixed design density. The experimental slider is removed, and old saved slider values are ignored without rewriting settings at startup. Windows display scaling still applies independently. Windows cannot be manually resized or maximized; their matching minimum/maximum sizes keep the layout consistent. Unsaved computer/network edits remain drafts until **Save network**.
+The interface uses the former slider's **90%** size as its fixed design density. The experimental slider is removed, and old saved slider values are ignored without rewriting settings at startup. Windows display scaling still applies independently, for each monitor. The main window can be resized and maximized and reopens in the same place, unless that monitor is gone; other windows have a fixed size. Colors follow the light or dark app mode of Windows, also while the app is running. Unsaved computer/network edits remain drafts until **Save network**.
 
 Buttons, computer rows, network items and editable fields have short hover/focus feedback. Computer and network lists animate changes by item identity, and management pages use a brief fade/slide transition. Keyboard or scroll input ends a content transition immediately; clicks on moving rows dismiss the transition without activating a different row. Motion is disabled when Windows client-area animations are disabled or high contrast is active. Timers stop when idle and animation resources are disposed with their controls.
 
-**Opening…** appears on the clicked row only while the companion prepares and launches RustDesk. It does not claim that the remote session has connected; authentication and session status belong to RustDesk. RustDesk's default can still change outside the companion, so route checks and relevant safety/consent dialogs remain active.
+**Opening…** appears on the clicked row only while the companion prepares and launches RustDesk. It does not claim that the remote session has connected; authentication and session status belong to RustDesk. When this takes longer, the line at the bottom says what it is waiting for and how long that can take; **Cancel** or Escape stops it. RustDesk's default can still change outside the companion, so route checks and relevant safety/consent dialogs remain active.
 
-The rabbit icon stays in the title bar and taskbar, without a second oversized logo in the content. Windows retains ownership of the title bar, permitted caption actions and system menu; resize/maximize actions are disabled. On Windows 11, the title bar blends into the app's light canvas using [Windows' supported caption-colour attributes](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute); older Windows versions retain standard system chrome, and high-contrast mode retains system caption colours. The dashboard, management window and sign-in view use the same outer spacing, with shared inner spacing for fields and actions. Adding a computer happens inline rather than in a separate dialog. These presentation changes do not change RustDesk routing or close existing sessions.
+The rabbit icon stays in the title bar and taskbar, without a second oversized logo in the content. Windows retains ownership of the title bar, permitted caption actions and system menu. On Windows 11, the title bar blends into the app's light or dark canvas using [Windows' supported caption-colour attributes](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute); older Windows versions retain standard system chrome, and high-contrast mode retains system caption colours. The dashboard, management window and sign-in view use the same outer spacing, with shared inner spacing for fields and actions. Adding a computer happens inline rather than in a separate dialog. These presentation changes do not change RustDesk routing or close existing sessions.
 
 ### What adding and testing actually do
 
@@ -106,6 +110,10 @@ Each computer row has its own **Test** and **Remove** actions. **+ Add computer*
 ### System tray
 
 Minimizing the main window keeps it in the Windows taskbar, where you can click it to restore it. Closing the main window with **X** hides it to the Windows notification area while RustDeskHop stays running. Click its tray icon (or right-click and choose **Open RustDeskHop**) to reopen it. Launching the application again also restores the existing window instead of creating a second tray icon. If Windows places it in the hidden-icons overflow, look under the **^** arrow beside the clock.
+
+Right-click the icon to connect to a saved computer without opening the window first. The window only comes forward when there is something to answer or to wait for.
+
+The same menu shows the installed version and **Tell me about new versions**. While that is on, RustDeskHop asks GitHub at most once a day whether a newer release exists, and shows **Get version …** at the bottom of the main window. That button opens the release page; nothing is downloaded or installed for you. See the [privacy policy](PRIVACY.md).
 
 To quit completely, right-click the tray icon and choose **Exit**. Finish or cancel any open editor/confirmation first. Exiting RustDeskHop does not stop RustDesk or disconnect its sessions. Windows shutdown and sign-out still close the companion normally.
 
@@ -120,8 +128,9 @@ For reliable unattended incoming access, keep the RustDesk background service in
 - **Public connection asks for login:** complete or renew RustDesk's browser sign-in, then retry from RustDeskHop. A cached token is not proof that RustDesk's server accepts the account. The companion's sign-in dialog waits for a changed saved login, or lets you explicitly choose **Retry connection** after finishing; an unchanged cached token cannot automatically dismiss it.
 - **Private server is unreachable:** confirm the required VPN or Tailscale connection is active and the server is online.
 - **Password prompt appears:** enter the remote computer's password and choose RustDesk's remember option if desired.
-- **Add, rename or remove a saved computer:** open **Manage computers & networks**, select its network, and open **Computers**. Choose the **+ Add computer** row to insert a computer, enter its name and RustDesk ID, edit an existing name, or choose **Remove** on the relevant row. A new row's ID is editable; saved IDs stay read-only. Choose **Save network**, then **Close**. Add automatically uses the selected network; you do not choose it again. Pasted numeric IDs with spaces are normalized. Missing names/IDs, connection links and new duplicate IDs are rejected inline. Removing an entry does not uninstall RustDesk or disconnect a session.
-- **Unsaved edits:** adding, renaming, removing and network-field changes remain drafts until **Save network**. Switching tabs or networks keeps each network's draft while management stays open; clicking the already-selected network does not reload it. Saving applies only to the selected network, without resetting its computer list or saving other networks' drafts. Closing management still discards anything not saved, so choose **Save network** for each edited network before closing. Renaming changes only the RustDeskHop label, not the ID, route, remote hostname or saved authentication.
+- **“Missing network” in management:** its computers belonged to a network that no longer exists. Fill in its server under **Network settings** and choose **Save network**, or delete it together with those computers.
+- **Add, rename or remove a saved computer:** open **Manage computers & networks**, select its network, and open **Computers**. Choose the **+ Add computer** row to insert a computer, enter its name and RustDesk ID, edit an existing name, or choose **Remove** on the relevant row. A new row's ID is editable; choose **Edit ID** to correct a saved one. Choose **Save network**, then **Close**. Add automatically uses the selected network; you do not choose it again. Pasted numeric IDs with spaces are normalized. Missing names/IDs, connection links and new duplicate IDs are rejected inline. Removing an entry does not uninstall RustDesk or disconnect a session.
+- **Unsaved edits:** adding, renaming, removing and network-field changes remain drafts until **Save network**. Switching tabs or networks keeps each network's draft while management stays open; clicking the already-selected network does not reload it. Saving applies only to the selected network, without resetting its computer list or saving other networks' drafts. Closing management with unsaved changes asks whether to save them, discard them or keep editing. Renaming changes only the RustDeskHop label, not the ID, route, remote hostname or saved authentication.
 - **Wrong network is shown:** add the computer under its correct network, save, then remove the old entry from the previous network and save again. An ID can exist in different networks, but Add rejects duplicates within one network. Remove and save a network's computers before deleting that network.
 
 ## Configuration
@@ -142,7 +151,7 @@ Public sign-in preparation also requires successful RustDesk configuration backu
 
 If UAC starts preparation as a different administrator, the helper refuses to change configuration. Ask an administrator to configure RustDesk, then sign in from your own Windows account. Routine outgoing connections require no elevation. Public preparation is not a harmless route switch: it can change incoming/default registration, so do not use it while relying on that private registration as your only access route.
 
-Private-server probes support DNS names, IPv4 and IPv6 (including `[IPv6]:port` server addresses). An explicit probe host overrides the server hostname, and **Probe port** remains the port used for the reachability check.
+Private-server probes support DNS names, IPv4 and IPv6 (including `[IPv6]:port` server addresses). Leave **Probe host** empty to check the server address itself; an explicit probe host overrides it, and **Probe port** remains the port used for the reachability check.
 
 ## Build
 
@@ -201,7 +210,7 @@ Compatibility contracts are intentional: the executable remains `RustDeskHop.exe
 
 ### Test stand
 
-`RustDeskHop.exe --test-stand <folder>` opens the real windows with the `settings.json` and `window.json` of that folder. It runs beside an installed RustDeskHop, without a tray icon, and never reads or changes your own computers, networks or RustDesk. **Connect** and **Test** only show which computer would open through which network. Use it to check the interface by hand or with an automation tool.
+`RustDeskHop.exe --test-stand <folder>` opens the real windows with the `settings.json` and `window.json` of that folder. It runs beside an installed RustDeskHop, without a tray icon, and never reads or changes your own computers, networks or RustDesk. **Connect** and **Test** only show which computer would open through which network. Use it to check the interface by hand or with an automation tool. Add `light` or `dark` to choose the colors, and put a file `new-version.txt` with a version number in the folder to see the update notice.
 
 ### Code conventions
 
@@ -237,7 +246,7 @@ Use the **Bug report** template for reproducible defects. Anyone with a GitHub a
 
 ## Downloads
 
-The current public-testing version is [RustDeskHop v0.1.1-beta.5](https://github.com/Deucarian/RustDeskHop/releases/tag/v0.1.1-beta.5), a test and build-toolchain maintenance update that retains the interface, preserved management drafts and sidebar flicker fix from beta.4. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation and branding limitations above still apply. See the [changelog](docs/CHANGELOG.md) for the dependency changes.
+The current public-testing version is [RustDeskHop v0.1.1-beta.11](https://github.com/Kernwerken/RustDeskHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation and branding limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
 
 GitHub's stable-release link below excludes beta releases and may therefore point to an older version:
 
