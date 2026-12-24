@@ -20,7 +20,7 @@ namespace RustDeskHop
             PublicSignInService publicSignIn = new PublicSignInService(rustDesk, new PublicProfilePreparation());
             ConnectionCoordinator connections =
                 new ConnectionCoordinator(rustDesk, rustDesk, privateNetwork, publicSignIn);
-            return new MainForm(new JsonSettingsStore(),
+            return new MainForm(new JsonSettingsStore(ConfigStore.FilePath, ConfigStore.LocalSeedPath),
                                 connections,
                                 owner => new WinFormsConnectionInteraction(owner,
                                                                            path => new PublicSignInForm(path,
@@ -34,6 +34,18 @@ namespace RustDeskHop
                                     : null
                                );
         }
+
+        // The real windows with settings of their own. Connect reports what it would do and never reaches RustDesk.
+        internal static MainForm CreateTestForm(string directory) =>
+            new MainForm(new JsonSettingsStore(Path.Combine(directory, "settings.json")),
+                         new TestStandConnections(),
+                         owner => new WinFormsConnectionInteraction(owner,
+                                                                    _ => throw new InvalidOperationException(
+                                                                         "The test stand has no sign-in."
+                                                                        )
+                                                                   ),
+                         windowPlacementStore: new WindowPlacementStore(Path.Combine(directory, "window.json"))
+                        );
         #endregion
     }
 }

@@ -199,6 +199,10 @@ Pure data/routing rules do not need interfaces. Interfaces are used at workflow 
 
 Compatibility contracts are intentional: the executable remains `RustDeskHop.exe`, the settings schema and `%APPDATA%\SimultriaRustDeskCompanion\settings.json` location remain unchanged, and `Assets/RustDeskHop.svg` remains the only editable icon. Internal namespace/project renaming must not become an accidental user-data migration.
 
+### Test stand
+
+`RustDeskHop.exe --test-stand <folder>` opens the real windows with the `settings.json` and `window.json` of that folder. It runs beside an installed RustDeskHop, without a tray icon, and never reads or changes your own computers, networks or RustDesk. **Connect** and **Test** only show which computer would open through which network. Use it to check the interface by hand or with an automation tool.
+
 ### Code conventions
 
 C# code uses the maintainer's portable conventions: explicit types, block-scoped namespaces, consistent naming and class sections, and a 120-character formatting target with aligned wrapped arguments. The rules are checked in as `.editorconfig` and `RustDeskHop.slnx.DotSettings`; no extra formatter installation or wrapping while typing is required. See [contributing: C# conventions](CONTRIBUTING.md#c-conventions) for examples of naming, compatibility exceptions and editor support.
