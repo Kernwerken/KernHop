@@ -9,7 +9,7 @@ Entries before 25 December 2026 use the former name, RustDeskHop, and describe i
 - [x] Let the installer replace RustDeskHop and keep settings, startup choice and taskbar pin.
 - [x] Release v0.1.1-beta.12 as KernHop, approved by the maintainer. See [Releases](https://github.com/Kernwerken/KernHop/releases).
 - [x] Rename the repository to `Kernwerken/KernHop`, approved by the maintainer, and change the addresses in the code and documentation. GitHub forwards the old address, which the update notice of RustDeskHop needs, so never reuse the old repository name.
-- [ ] Update the maintainer's own installation; approved, follows the release.
+- [x] Update the maintainer's own installation to v0.1.1-beta.12.
 
 ## Interface improvements (2026-12-24)
 
