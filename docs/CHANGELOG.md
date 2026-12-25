@@ -1,5 +1,18 @@
 # Changelog
 
+Up to 0.1.1-beta.11 this app was called RustDeskHop. Older entries keep that name.
+
+## 0.1.1-beta.12 — 2026-12-25
+
+**RustDeskHop is now called KernHop**, in full: KernHop for RustDesk. It also has a logo of its own. The former icon resembled RustDesk's logo, and permission for that was never asked. See the [branding record](BRANDING.md).
+
+- **The colors of the logo are now inside the app too.** Main buttons, computer icons, the active tab and the chosen network run from blue to turquoise, in light and dark mode. White text on a button stays readable on every point of it.
+- The installer replaces RustDeskHop. Computers, networks, window settings, the update choice and starting with Windows are kept, and a taskbar pin opens the new app.
+- The installer stops with an explanation while RustDeskHop or KernHop is still running.
+- KernHop asks you to exit RustDeskHop first, so the two do not use the same settings at once.
+- The project moved to `github.com/Kernwerken/KernHop`. The old address forwards to it, so RustDeskHop still finds new versions.
+- The program is now `KernHop.exe`. The settings stay in the same folder and format.
+
 ## 0.1.1-beta.11 — 2026-12-24
 
 Easier editing, clearer waiting and an interface that adapts to Windows.

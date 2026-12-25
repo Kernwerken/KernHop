@@ -17,19 +17,19 @@ jobs:
         with:
           global-json-file: global.json
       - name: Test routing, recovery and UI logic
-        run: dotnet test tests/RustDeskHop.Tests/RustDeskHop.Tests.csproj -c Release --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+        run: dotnet test tests/KernHop.Tests/KernHop.Tests.csproj -c Release --logger "trx;LogFileName=tests.trx" --results-directory TestResults
       - name: Publish self-contained build
-        run: dotnet publish src/RustDeskHop/RustDeskHop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -p:Version=0.0.0-ci.${{ github.run_number }} --output publish
+        run: dotnet publish src/KernHop/KernHop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -p:Version=0.0.0-ci.${{ github.run_number }} --output publish
       - name: Package and validate distribution
         shell: pwsh
         run: |
-          ./tools/Collect-ReleaseNotices.ps1 -AssetsFile src/RustDeskHop/obj/project.assets.json -PublishDirectory publish -InnoCompilerDirectory "${env:ProgramFiles(x86)}\Inno Setup 6"
+          ./tools/Collect-ReleaseNotices.ps1 -AssetsFile src/KernHop/obj/project.assets.json -PublishDirectory publish -InnoCompilerDirectory "${env:ProgramFiles(x86)}\Inno Setup 6"
           ./tools/Test-ReleaseTools.ps1 -PublishDirectory publish
           ./tools/Build-Installer.ps1 -PublishDirectory publish -OutputDirectory artifacts -Version "0.0.0-ci.${{ github.run_number }}"
-          Compress-Archive -Path publish/* -DestinationPath artifacts/RustDeskHop-build.zip
+          Compress-Archive -Path publish/* -DestinationPath artifacts/KernHop-build.zip
       - name: Disposable-runner install, upgrade, launch and uninstall smoke test
         shell: pwsh
-        run: ./tools/Test-Installer.ps1 -Installer "artifacts/RustDeskHop-v0.0.0-ci.${{ github.run_number }}-win-x64-setup.exe"
+        run: ./tools/Test-Installer.ps1 -Installer "artifacts/KernHop-v0.0.0-ci.${{ github.run_number }}-win-x64-setup.exe"
       - name: Exercise versioned release packaging without publication
         shell: pwsh
         run: |
@@ -42,9 +42,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: RustDeskHop-build-${{ github.run_number }}
+          name: KernHop-build-${{ github.run_number }}
           path: |
             artifacts/*
             TestResults/*.trx
-            ${{ runner.temp }}/rustdeskhop-install-test-*/*.log
+            ${{ runner.temp }}/kernhop-install-test-*/*.log
           retention-days: 30

@@ -10,8 +10,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $Source) { $Source = Join-Path $PSScriptRoot '..\Assets\RustDeskHop.svg' }
-if (-not $Destination) { $Destination = Join-Path $PSScriptRoot '..\obj\branding\RustDeskHop.ico' }
+if (-not $Source) { $Source = Join-Path $PSScriptRoot '..\Assets\KernHop.svg' }
+if (-not $Destination) { $Destination = Join-Path $PSScriptRoot '..\obj\branding\KernHop.ico' }
 Add-Type -AssemblyName System.Drawing
 
 if ([System.IO.Path]::GetExtension($Source) -ieq '.svg') {
@@ -24,7 +24,7 @@ if ([System.IO.Path]::GetExtension($Source) -ieq '.svg') {
 }
 
 # One master image supplies all outputs. Never write back to that master.
-if (-not ('RustDeskHopIconBounds' -as [type])) {
+if (-not ('KernHopIconBounds' -as [type])) {
     $drawingAssemblies = @(
         [System.Drawing.Bitmap].Assembly.Location
         [System.Drawing.Rectangle].Assembly.Location
@@ -39,7 +39,7 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Collections.Generic;
-public static class RustDeskHopIconBounds
+public static class KernHopIconBounds
 {
     public static Bitmap Load(string path)
     {
@@ -96,11 +96,11 @@ public static class RustDeskHopIconBounds
 
 # Only crop transparent padding and uniformly resize/encode; never redraw or recolor.
 $sizes = @(16, 20, 24, 32, 40, 48, 64, 128, 256)
-$sourceImage = [RustDeskHopIconBounds]::Load((Resolve-Path -LiteralPath $Source).Path)
+$sourceImage = [KernHopIconBounds]::Load((Resolve-Path -LiteralPath $Source).Path)
 $frames = [System.Collections.Generic.List[byte[]]]::new()
 try {
     if ($sourceImage.Width -ne $sourceImage.Height) { throw 'The application icon source must be square.' }
-    $artBounds = [RustDeskHopIconBounds]::Measure($sourceImage, $AlphaThreshold)
+    $artBounds = [KernHopIconBounds]::Measure($sourceImage, $AlphaThreshold)
     # Fill the icon frame without an added transparent margin. Retain only a
     # source-pixel guard for antialiasing; never stretch or clip the artwork.
     $artBounds.Inflate(1, 1)

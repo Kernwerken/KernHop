@@ -11,10 +11,10 @@ function Assert-Rejected([scriptblock]$Action, [string]$Expected) {
 & (Join-Path $PSScriptRoot 'Test-ReleaseGate.ps1') -Version '0.1.1-beta.1'
 $passed++
 Assert-Rejected { & (Join-Path $PSScriptRoot 'Test-ReleaseGate.ps1') -Version 'not-a-version' } 'Invalid release version'
-Assert-Rejected { & (Join-Path $PSScriptRoot 'Test-Signature.ps1') -Path (Join-Path $PublishDirectory 'RustDeskHop.exe') } 'Expected a valid timestamped'
+Assert-Rejected { & (Join-Path $PSScriptRoot 'Test-Signature.ps1') -Path (Join-Path $PublishDirectory 'KernHop.exe') } 'Expected a valid timestamped'
 & (Join-Path $PSScriptRoot 'Test-Publish.ps1') -PublishDirectory $PublishDirectory
 $passed++
-$root = Join-Path ([IO.Path]::GetTempPath()) ('RustDeskHop-release-tests-' + [guid]::NewGuid().ToString('N'))
+$root = Join-Path ([IO.Path]::GetTempPath()) ('KernHop-release-tests-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $root | Out-Null
 $readinessPath = Join-Path $root 'release-readiness.json'
 # Signing must never replace evidence or become an enrollment requirement.

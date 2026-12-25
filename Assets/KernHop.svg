@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+  <title>KernHop</title>
+  <desc>Single editable icon master: the Kernwerken K in one blue gradient on a white rounded tile. Original artwork, not a RustDesk logo.</desc>
+  <defs>
+    <linearGradient id="hopBlue" gradientUnits="userSpaceOnUse" x1="4" y1="60" x2="63" y2="3">
+      <stop offset="0" stop-color="#0071FF"/>
+      <stop offset="1" stop-color="#00BFE1"/>
+    </linearGradient>
+  </defs>
+  <rect id="tile" x=".75" y=".75" width="98.5" height="98.5" rx="22.5" fill="#FFFFFF" stroke="#14112B" stroke-opacity=".14" stroke-width="1.5"/>
+  <g id="kernK" transform="translate(9.5 11.5) scale(1.22)" fill="url(#hopBlue)">
+    <path d="M4 13L20 3V35L45 3H63L18 60H4Z"/>
+    <path d="M33 47L43.26 34L63 60H43Z"/>
+  </g>
+</svg>

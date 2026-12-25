@@ -1,6 +1,6 @@
 # Third-party components and notices
 
-RustDeskHop's original code is GPL-3.0-only; see `LICENSE`. This does not relicense third-party components or grant rights to trademarks.
+KernHop's original code is GPL-3.0-only; see `LICENSE`. This does not relicense third-party components or grant rights to trademarks.
 
 ## Distributed Windows runtime
 
@@ -26,4 +26,4 @@ The SVG renderer is a separate build process; its MS-PL library is neither linke
 
 ## RustDesk and branding
 
-RustDesk is separately installed and is not included in the downloads. It retains [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). RustDesk's name, logo and trademarks are not licensed by RustDeskHop. The companion artwork's provenance and unresolved clearance are tracked in [BRANDING.md](docs/BRANDING.md).
+RustDesk is separately installed and is not included in the downloads. It retains [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). RustDesk's name, logo and trademarks are not licensed by KernHop. The origin of KernHop's own name and logo is recorded in [BRANDING.md](docs/BRANDING.md).

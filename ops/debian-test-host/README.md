@@ -1,7 +1,7 @@
 # Debian private RustDesk test host
 
 This deployment lets `j-hoef-debian` serve as both the Tailscale-only RustDesk
-OSS server and RustDeskHop's private remote-desktop test target.
+OSS server and KernHop's private remote-desktop test target.
 
 The server containers are pinned to RustDesk Server OSS `1.1.16`. Their ports
 bind only to the Debian machine's Tailscale address (`100.108.6.62`), so they
@@ -27,3 +27,6 @@ Generated server keys and databases live only in
 `/opt/rustdeskhop/rustdesk-server/data` on Debian and must not be committed.
 Client configuration backups live in
 `/var/lib/rustdeskhop/rustdesk-client/backups`.
+
+The container, command and folder names on the host keep the former name of the
+app. Renaming them would only interrupt a working test host.
