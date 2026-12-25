@@ -11,12 +11,12 @@
 
 KernHop is an independent, community-driven companion for RustDesk, maintained as a hobby project. Official downloads are free of charge, and the source is licensed under [GNU GPLv3](LICENSE) (`GPL-3.0-only`). Contributions are welcome, including potential future collaboration with the RustDesk project. It is not currently affiliated with or endorsed by RustDesk.
 
-**Public testing, not a broad production-readiness claim.** Everyone is welcome to test, [report bugs or request features](https://github.com/Kernwerken/RustDeskHop/issues/new/choose), and contribute. Read the [remaining validation and known limitations](docs/TESTING.md). Code signing is optional, not a GPL requirement; current downloads are unsigned and Windows may warn or block them. See the [code signing policy](docs/CODE_SIGNING.md), [branding record](docs/BRANDING.md) and [privacy policy](PRIVACY.md). Do not disable Windows security to run a download.
+**Public testing, not a broad production-readiness claim.** Everyone is welcome to test, [report bugs or request features](https://github.com/Kernwerken/KernHop/issues/new/choose), and contribute. Read the [remaining validation and known limitations](docs/TESTING.md). Code signing is optional, not a GPL requirement; current downloads are unsigned and Windows may warn or block them. See the [code signing policy](docs/CODE_SIGNING.md), [branding record](docs/BRANDING.md) and [privacy policy](PRIVACY.md). Do not disable Windows security to run a download.
 
 ## Quick start
 
 1. Use **Windows 11 x64** with a separately installed RustDesk. Other operating systems/architectures are not supported by this companion release; a .NET installation is not needed for self-contained downloads.
-2. Open [Releases](https://github.com/Kernwerken/RustDeskHop/releases). Prefer the versioned **installer** or **portable ZIP** from the same release. Installer support is introduced by the readiness changes; old releases do not gain it retroactively.
+2. Open [Releases](https://github.com/Kernwerken/KernHop/releases). Prefer the versioned **installer** or **portable ZIP** from the same release. Installer support is introduced by the readiness changes; old releases do not gain it retroactively.
 3. The installer creates a Start Menu shortcut for your account. Startup/desktop shortcuts are optional and default off. It does not install or stop RustDesk. Choose your install directory during setup.
 4. Open **Manage computers & networks**, select a network (RustDesk Public is included by default), then choose the **+ Add computer** row in **Computers**. Type its name and RustDesk ID directly in the new row. Optionally choose **Test** on that row before saving. Choose **Save network**, then **Close**.
 5. Click **Connect** beside that computer on the main screen. Private networks also need a working VPN or other route to their server.
@@ -257,21 +257,21 @@ Because this is a desktop utility, the automated deployment target is a download
 
 Feature ideas can be submitted through the repository's **Feature request** issue template.
 
-Use the **Bug report** template for reproducible defects. Anyone with a GitHub account can participate; no invitation is needed. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security vulnerabilities [privately](https://github.com/Kernwerken/RustDeskHop/security/advisories/new), not in public issues.
+Use the **Bug report** template for reproducible defects. Anyone with a GitHub account can participate; no invitation is needed. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security vulnerabilities [privately](https://github.com/Kernwerken/KernHop/security/advisories/new), not in public issues.
 
 ## Downloads
 
-The current public-testing version is [v0.1.1-beta.11, still called RustDeskHop](https://github.com/Kernwerken/RustDeskHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
+The current public-testing version is [v0.1.1-beta.11, still called RustDeskHop](https://github.com/Kernwerken/KernHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
 
 GitHub's stable-release link below excludes beta releases and may therefore point to an older version:
 
-<https://github.com/Kernwerken/RustDeskHop/releases/latest>
+<https://github.com/Kernwerken/KernHop/releases/latest>
 
 Release files use versioned names such as `KernHop-v0.1.1-win-x64.exe` and `KernHop-v0.1.1-win-x64.zip`; up to 0.1.1-beta.11 they start with `RustDeskHop`. Stable releases are created automatically when a version tag such as `v0.1.0` is pushed; tags such as `v0.1.0-beta.1` become prereleases.
 
 New readiness-enabled releases include `LICENSE`, `KernHop-v<version>-notices.zip`, `SHA256SUMS.txt` and a matching `KernHop-v<version>-source.zip` alongside the Windows downloads. Installer/portable ZIP distributions include the notices, license and usage guide; standalone EXE users should retain the matching notices archive, especially when redistributing. Download the source archive from the same release as your executable to inspect, modify, or rebuild that version; the **Build** section above describes the build commands. Versioned names are retained even when navigating from the stable latest-release link.
 
-Verify a download with `Get-FileHash <file> -Algorithm SHA256` against the matching checksum file. For releases with attestations, use `gh attestation verify <file> --repo Kernwerken/RustDeskHop`. A checksum detects changed bytes; provenance identifies the build; neither substitutes for reviewing code or a Windows publisher signature. See [Code signing policy](docs/CODE_SIGNING.md) for the exact status.
+Verify a download with `Get-FileHash <file> -Algorithm SHA256` against the matching checksum file. For releases with attestations, use `gh attestation verify <file> --repo Kernwerken/KernHop`; for downloads up to 0.1.1-beta.11, use `--repo Kernwerken/RustDeskHop`, the name the repository had when they were built. A checksum detects changed bytes; provenance identifies the build; neither substitutes for reviewing code or a Windows publisher signature. See [Code signing policy](docs/CODE_SIGNING.md) for the exact status.
 
 ## License
 

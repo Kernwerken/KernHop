@@ -1,6 +1,6 @@
 # Contributing and testing
 
-Anyone can test KernHop, [report a bug](https://github.com/Kernwerken/RustDeskHop/issues/new?template=bug_report.yml), propose a feature, or submit a pull request. A GitHub account is needed to file an issue or PR; no membership or tester registration is required.
+Anyone can test KernHop, [report a bug](https://github.com/Kernwerken/KernHop/issues/new?template=bug_report.yml), propose a feature, or submit a pull request. A GitHub account is needed to file an issue or PR; no membership or tester registration is required.
 
 Start with a prerelease and non-critical machines. Keep a working fallback connection. Never change a remote machine's incoming/default network while it is your only access route.
 

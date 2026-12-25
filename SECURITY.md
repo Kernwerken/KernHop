@@ -2,7 +2,7 @@
 
 ## Report privately
 
-Please use [Report a vulnerability](https://github.com/Kernwerken/RustDeskHop/security/advisories/new).
+Please use [Report a vulnerability](https://github.com/Kernwerken/KernHop/security/advisories/new).
 Private vulnerability reporting is enabled. Do not disclose exploitable problems or credentials in public issues.
 Describe the affected version, impact and minimal reproduction using fictional configuration. Never send passwords, access tokens, private keys or another person's data.
 

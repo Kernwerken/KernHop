@@ -9,6 +9,7 @@ Up to 0.1.1-beta.11 this app was called RustDeskHop. Older entries keep that nam
 - The installer replaces RustDeskHop. Computers, networks, window settings, the update choice and starting with Windows are kept, and a taskbar pin opens the new app.
 - The installer stops with an explanation while RustDeskHop or KernHop is still running.
 - KernHop asks you to exit RustDeskHop first, so the two do not use the same settings at once.
+- The project moved to `github.com/Kernwerken/KernHop`. The old address forwards to it, so RustDeskHop still finds new versions.
 - The program is now `KernHop.exe`. The settings stay in the same folder and format.
 
 ## 0.1.1-beta.11 — 2026-12-24

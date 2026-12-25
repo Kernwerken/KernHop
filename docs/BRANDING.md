@@ -20,7 +20,9 @@ The gradient belongs in the K, never in the field behind it. White text on `#00B
 
 Up to 0.1.1-beta.11 the app was called RustDeskHop. Its icon, a rabbit inside a blue ring with two slanted openings, was deliberately made to resemble RustDesk's logo. **Permission for that logo was never asked and never given.** A letter was drafted in September 2026, but the maintainer cancelled it and it was not sent.
 
-That is why the name and logo were replaced. Do not use the ring, the rabbit or the former name in anything new. The former name remains only where it is a fact: in the history of this project, in published releases, in the address of the repository until that is renamed, and in the code that replaces an existing RustDeskHop installation.
+That is why the name and logo were replaced. Do not use the ring, the rabbit or the former name in anything new. The former name remains only where it is a fact: in the history of this project, in published releases and their build provenance, and in the code that replaces an existing RustDeskHop installation.
+
+The repository was renamed from `Kernwerken/RustDeskHop` to `Kernwerken/KernHop` on 25 December 2026. GitHub forwards the old address, and the update check of RustDeskHop relies on that. **Never create a new repository with the former name:** that ends the forwarding.
 
 The maintainer does not want RustDesk to be contacted about this.
 

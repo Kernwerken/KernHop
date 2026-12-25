@@ -27,12 +27,12 @@ $limitations
 
 Free open-source software under GPL-3.0-only. Matching source and build instructions are in $prefix-source.zip. Prefer the installer or portable ZIP: they include licenses, notices and usage documentation. Standalone EXE users must also retain $prefix-notices.zip when redistributing. RustDesk is installed separately.
 
-Code signing policy: https://github.com/Kernwerken/RustDeskHop/blob/v$Version/docs/CODE_SIGNING.md
-Testing and known limitations: https://github.com/Kernwerken/RustDeskHop/blob/v$Version/docs/TESTING.md
-Bug reports and feature ideas: https://github.com/Kernwerken/RustDeskHop/issues/new/choose
-Security reports: https://github.com/Kernwerken/RustDeskHop/security/advisories/new
+Code signing policy: https://github.com/Kernwerken/KernHop/blob/v$Version/docs/CODE_SIGNING.md
+Testing and known limitations: https://github.com/Kernwerken/KernHop/blob/v$Version/docs/TESTING.md
+Bug reports and feature ideas: https://github.com/Kernwerken/KernHop/issues/new/choose
+Security reports: https://github.com/Kernwerken/KernHop/security/advisories/new
 
-SHA256SUMS.txt covers every attached binary/archive/license. GitHub build provenance is available using: gh attestation verify <downloaded-file> --repo Kernwerken/RustDeskHop
+SHA256SUMS.txt covers every attached binary/archive/license. GitHub build provenance is available using: gh attestation verify <downloaded-file> --repo Kernwerken/KernHop
 "@
 $notes | Set-Content -LiteralPath 'release-notes.md' -Encoding utf8
 $notes | Set-Content -LiteralPath (Join-Path $OutputDirectory 'RELEASE-INFO.txt') -Encoding utf8
