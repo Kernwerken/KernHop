@@ -6,6 +6,8 @@
 
 The maintainer chose the name and logo on 25 December 2026. The mark is the split K that all Kernwerken apps share, drawn for Kernwerken. It contains no RustDesk artwork.
 
+In a Kernwerken logo every color has a meaning. When an app works with someone else's software, the whole K takes the colors of that software, on the background it uses. That is why this K is blue on white. The shape stays that of Kernwerken: never copy the other logo's shape, and never put its name in ours. Write "for RustDesk" beside it.
+
 | File | Use |
 | --- | --- |
 | `Assets/KernHop.svg` | The only editable icon: the whole K in a gradient from `#0071FF` (bottom left) to `#00BFE1` (top right), on a white rounded tile. Every Windows size is generated from it. |
