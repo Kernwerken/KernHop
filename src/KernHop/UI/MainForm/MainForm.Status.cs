@@ -117,7 +117,7 @@ namespace KernHop.UI
                 PromptDialog.Tell(this,
                                   "The download page could not be opened",
                                   "Windows found no browser for it. Open this address yourself:\n\n" +
-                                  "https://github.com/Kernwerken/RustDeskHop/releases"
+                                  "https://github.com/Kernwerken/KernHop/releases"
                                  );
             }
         }

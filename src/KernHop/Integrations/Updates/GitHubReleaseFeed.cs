@@ -8,8 +8,8 @@ namespace KernHop.Integrations.Updates
     internal sealed class GitHubReleaseFeed : IReleaseFeed
     {
         #region Constants and Fields
-        private const string LIST_ADDRESS = "https://api.github.com/repos/Kernwerken/RustDeskHop/releases?per_page=30";
-        private const string PAGE_ADDRESS = "https://github.com/Kernwerken/RustDeskHop/releases/tag/v";
+        private const string LIST_ADDRESS = "https://api.github.com/repos/Kernwerken/KernHop/releases?per_page=30";
+        private const string PAGE_ADDRESS = "https://github.com/Kernwerken/KernHop/releases/tag/v";
         #endregion
 
         #region Methods

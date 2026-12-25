@@ -50,7 +50,7 @@ Write-Output 'PASS: install, Start Menu, startup opt-in, published EXE/form self
 
 # The app was called RustDeskHop up to 0.1.1-beta.11. Updating that real release must leave one app,
 # with the same settings, startup choice and taskbar pin.
-$formerUrl = 'https://github.com/Kernwerken/RustDeskHop/releases/download/v0.1.1-beta.11/RustDeskHop-v0.1.1-beta.11-win-x64-setup.exe'
+$formerUrl = 'https://github.com/Kernwerken/KernHop/releases/download/v0.1.1-beta.11/RustDeskHop-v0.1.1-beta.11-win-x64-setup.exe'
 $formerSha256 = 'EB27557A66E0B0E2D26EC4E4898D2C2B57B8EF7748CDDCE0E9F2A1B296B89080'
 $formerSetup = Join-Path $testRoot 'former-setup.exe'
 Invoke-WebRequest -Uri $formerUrl -OutFile $formerSetup
