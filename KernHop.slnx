@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KernHop/KernHop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KernHop.Tests/KernHop.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="Assets/RustDeskHop.svg" alt="RustDeskHop rabbit icon" width="144" height="144">
+  <img src="Assets/KernHop.svg" alt="KernHop rabbit icon" width="144" height="144">
 </p>
 
-# RustDeskHop — RustDesk Network Companion
+# KernHop — RustDesk Network Companion
 
-RustDeskHop is an independent, community-driven companion for RustDesk, maintained as a hobby project. Official downloads are free of charge, and the source is licensed under [GNU GPLv3](LICENSE) (`GPL-3.0-only`). Contributions are welcome, including potential future collaboration with the RustDesk project. It is not currently affiliated with or endorsed by RustDesk.
+KernHop is an independent, community-driven companion for RustDesk, maintained as a hobby project. Official downloads are free of charge, and the source is licensed under [GNU GPLv3](LICENSE) (`GPL-3.0-only`). Contributions are welcome, including potential future collaboration with the RustDesk project. It is not currently affiliated with or endorsed by RustDesk.
 
-**Public testing, not a broad production-readiness claim.** Everyone is welcome to test, [report bugs or request features](https://github.com/Deucarian/RustDeskHop/issues/new/choose), and contribute. Read the [remaining validation and known limitations](docs/TESTING.md). Branding clearance is still pending. Code signing is optional, not a GPL requirement; current downloads are unsigned and Windows may warn or block them. See the [code signing policy](docs/CODE_SIGNING.md), [branding record](docs/BRANDING.md) and [privacy policy](PRIVACY.md). Do not disable Windows security to run a download.
+**Public testing, not a broad production-readiness claim.** Everyone is welcome to test, [report bugs or request features](https://github.com/Kernwerken/RustDeskHop/issues/new/choose), and contribute. Read the [remaining validation and known limitations](docs/TESTING.md). Branding clearance is still pending. Code signing is optional, not a GPL requirement; current downloads are unsigned and Windows may warn or block them. See the [code signing policy](docs/CODE_SIGNING.md), [branding record](docs/BRANDING.md) and [privacy policy](PRIVACY.md). Do not disable Windows security to run a download.
 
 ## Quick start
 
 1. Use **Windows 11 x64** with a separately installed RustDesk. Other operating systems/architectures are not supported by this companion release; a .NET installation is not needed for self-contained downloads.
-2. Open [Releases](https://github.com/Deucarian/RustDeskHop/releases). Prefer the versioned **installer** or **portable ZIP** from the same release. Installer support is introduced by the readiness changes; old releases do not gain it retroactively.
+2. Open [Releases](https://github.com/Kernwerken/RustDeskHop/releases). Prefer the versioned **installer** or **portable ZIP** from the same release. Installer support is introduced by the readiness changes; old releases do not gain it retroactively.
 3. The installer creates a Start Menu shortcut for your account. Startup/desktop shortcuts are optional and default off. It does not install or stop RustDesk. Choose your install directory during setup.
 4. Open **Manage computers & networks**, select a network (RustDesk Public is included by default), then choose the **+ Add computer** row in **Computers**. Type its name and RustDesk ID directly in the new row. Optionally choose **Test** on that row before saving. Choose **Save network**, then **Close**.
 5. Click **Connect** beside that computer on the main screen. Private networks also need a working VPN or other route to their server.
 
-Resize or maximize the main window to show more computers. RustDeskHop remembers the last normal window size and maximized state across restarts and reboots. The existing compact size is used on first launch or when saved window preferences are unavailable or invalid; restored sizes fit the current screen. Press **F11** to enter fullscreen, and press **Escape** or F11 to return. Fullscreen and minimization do not replace your saved normal size. Window preferences are stored separately in `window.json` beside the existing computer/network settings.
+Resize or maximize the main window to show more computers. KernHop remembers the last normal window size and maximized state across restarts and reboots. The existing compact size is used on first launch or when saved window preferences are unavailable or invalid; restored sizes fit the current screen. Press **F11** to enter fullscreen, and press **Escape** or F11 to return. Fullscreen and minimization do not replace your saved normal size. Window preferences are stored separately in `window.json` beside the existing computer/network settings.
 
-Exit RustDeskHop from its tray menu before upgrading; leave RustDesk running. Uninstall via Windows **Installed apps**. Settings and backups are retained. For a portable ZIP, exit the companion, remove only the extracted app folder and any shortcuts you created; retained settings are described below. Never remove RustDesk's own folders as part of companion uninstall.
+Exit KernHop from its tray menu before upgrading; leave RustDesk running. Uninstall via Windows **Installed apps**. Settings and backups are retained. For a portable ZIP, exit the companion, remove only the extracted app folder and any shortcuts you created; retained settings are described below. Never remove RustDesk's own folders as part of companion uninstall.
 
 RustDesk is excellent at connecting to devices, but it becomes awkward when one operator regularly uses more than one RustDesk network—for example, RustDesk's public network and a private self-hosted server.
 
@@ -49,21 +49,21 @@ The intended workflow is:
 4. Existing sessions remain connected.
 5. The companion checks private-network reachability and opens the connection.
 
-After the one-time RustDesk public-account setup, this is a single selection and confirmation. If public sign-in has never been completed, RustDeskHop can prepare the public profile with Windows administrator approval, open RustDesk, wait for the user to finish the browser login, and then continue the original connection automatically. Backups of any RustDesk configuration touched by this recovery flow are kept in a `RustDeskHop Backups` folder beside the original configuration.
+After the one-time RustDesk public-account setup, this is a single selection and confirmation. If public sign-in has never been completed, KernHop can prepare the public profile with Windows administrator approval, open RustDesk, wait for the user to finish the browser login, and then continue the original connection automatically. Backups of any RustDesk configuration touched by this recovery flow are kept in a `KernHop Backups` folder beside the original configuration.
 
-Public outgoing connections require RustDesk's default network to be public. RustDeskHop uses the normal computer ID to retain RustDesk's account login; RustDesk 1.4.9 drops that login for an explicit `@public` target. Private connections still use an explicit server/key route. If the default is private, changing it requires a separate confirmation because it changes incoming registration and closes visible RustDesk sessions. If the default cannot be read, the public connection stops without changing anything.
+Public outgoing connections require RustDesk's default network to be public. KernHop uses the normal computer ID to retain RustDesk's account login; RustDesk 1.4.9 drops that login for an explicit `@public` target. Private connections still use an explicit server/key route. If the default is private, changing it requires a separate confirmation because it changes incoming registration and closes visible RustDesk sessions. If the default cannot be read, the public connection stops without changing anything.
 
-## How to use RustDeskHop
+## How to use KernHop
 
 For normal day-to-day use:
 
-1. Open **RustDeskHop**.
+1. Open **KernHop**.
 2. Find the computer you want to reach.
 3. Check that the displayed network is the one you expect.
 4. Click its **Connect** button, or use Tab to focus it and press Enter or Space.
 5. Approve the route confirmation if one appears.
 
-That is the complete switching workflow. RustDeskHop routes the new connection through the network assigned to that computer. You do not need to edit RustDesk's server settings, restart RustDesk, or manually switch between public and private servers. Existing sessions on other networks stay open.
+That is the complete switching workflow. KernHop routes the new connection through the network assigned to that computer. You do not need to edit RustDesk's server settings, restart RustDesk, or manually switch between public and private servers. Existing sessions on other networks stay open.
 
 ### One-time setup
 
@@ -79,7 +79,7 @@ After those one-time steps, click **Connect** beside the computer you want to op
 
 ### The desktop interface
 
-![RustDeskHop dashboard with fictional sample computers](docs/images/dashboard.png)
+![KernHop dashboard with fictional sample computers](docs/images/dashboard.png)
 
 ![The same dashboard in dark mode](docs/images/dashboard-dark.png)
 
@@ -109,28 +109,28 @@ Each computer row has its own **Test** and **Remove** actions. **+ Add computer*
 
 ### System tray
 
-Minimizing the main window keeps it in the Windows taskbar, where you can click it to restore it. Closing the main window with **X** hides it to the Windows notification area while RustDeskHop stays running. Click its tray icon (or right-click and choose **Open RustDeskHop**) to reopen it. Launching the application again also restores the existing window instead of creating a second tray icon. If Windows places it in the hidden-icons overflow, look under the **^** arrow beside the clock.
+Minimizing the main window keeps it in the Windows taskbar, where you can click it to restore it. Closing the main window with **X** hides it to the Windows notification area while KernHop stays running. Click its tray icon (or right-click and choose **Open KernHop**) to reopen it. Launching the application again also restores the existing window instead of creating a second tray icon. If Windows places it in the hidden-icons overflow, look under the **^** arrow beside the clock.
 
 Right-click the icon to connect to a saved computer without opening the window first. The window only comes forward when there is something to answer or to wait for.
 
-The same menu shows the installed version and **Tell me about new versions**. While that is on, RustDeskHop asks GitHub at most once a day whether a newer release exists, and shows **Get version …** at the bottom of the main window. That button opens the release page; nothing is downloaded or installed for you. See the [privacy policy](PRIVACY.md).
+The same menu shows the installed version and **Tell me about new versions**. While that is on, KernHop asks GitHub at most once a day whether a newer release exists, and shows **Get version …** at the bottom of the main window. That button opens the release page; nothing is downloaded or installed for you. See the [privacy policy](PRIVACY.md).
 
-To quit completely, right-click the tray icon and choose **Exit**. Finish or cancel any open editor/confirmation first. Exiting RustDeskHop does not stop RustDesk or disconnect its sessions. Windows shutdown and sign-out still close the companion normally.
+To quit completely, right-click the tray icon and choose **Exit**. Finish or cancel any open editor/confirmation first. Exiting KernHop does not stop RustDesk or disconnect its sessions. Windows shutdown and sign-out still close the companion normally.
 
 ### Incoming connections to this PC
 
-RustDeskHop controls the route used by **new outgoing connections**. It does not change this PC's incoming/default RustDesk registration during normal use. This means the PC can remain available through RustDesk's public service while it opens a separate connection through a private server.
+KernHop controls the route used by **new outgoing connections**. It does not change this PC's incoming/default RustDesk registration during normal use. This means the PC can remain available through RustDesk's public service while it opens a separate connection through a private server.
 
-For reliable unattended incoming access, keep the RustDesk background service installed and running, configure a permanent password, and give the connecting user this PC's RustDesk ID. The controlling computer must be signed in when RustDesk's public service requires it. RustDeskHop does not store remote-desktop passwords or account credentials.
+For reliable unattended incoming access, keep the RustDesk background service installed and running, configure a permanent password, and give the connecting user this PC's RustDesk ID. The controlling computer must be signed in when RustDesk's public service requires it. KernHop does not store remote-desktop passwords or account credentials.
 
 ### Troubleshooting
 
-- **Public connection asks for login:** complete or renew RustDesk's browser sign-in, then retry from RustDeskHop. A cached token is not proof that RustDesk's server accepts the account. The companion's sign-in dialog waits for a changed saved login, or lets you explicitly choose **Retry connection** after finishing; an unchanged cached token cannot automatically dismiss it.
+- **Public connection asks for login:** complete or renew RustDesk's browser sign-in, then retry from KernHop. A cached token is not proof that RustDesk's server accepts the account. The companion's sign-in dialog waits for a changed saved login, or lets you explicitly choose **Retry connection** after finishing; an unchanged cached token cannot automatically dismiss it.
 - **Private server is unreachable:** confirm the required VPN or Tailscale connection is active and the server is online.
 - **Password prompt appears:** enter the remote computer's password and choose RustDesk's remember option if desired.
 - **“Missing network” in management:** its computers belonged to a network that no longer exists. Fill in its server under **Network settings** and choose **Save network**, or delete it together with those computers.
 - **Add, rename or remove a saved computer:** open **Manage computers & networks**, select its network, and open **Computers**. Choose the **+ Add computer** row to insert a computer, enter its name and RustDesk ID, edit an existing name, or choose **Remove** on the relevant row. A new row's ID is editable; choose **Edit ID** to correct a saved one. Choose **Save network**, then **Close**. Add automatically uses the selected network; you do not choose it again. Pasted numeric IDs with spaces are normalized. Missing names/IDs, connection links and new duplicate IDs are rejected inline. Removing an entry does not uninstall RustDesk or disconnect a session.
-- **Unsaved edits:** adding, renaming, removing and network-field changes remain drafts until **Save network**. Switching tabs or networks keeps each network's draft while management stays open; clicking the already-selected network does not reload it. Saving applies only to the selected network, without resetting its computer list or saving other networks' drafts. Closing management with unsaved changes asks whether to save them, discard them or keep editing. Renaming changes only the RustDeskHop label, not the ID, route, remote hostname or saved authentication.
+- **Unsaved edits:** adding, renaming, removing and network-field changes remain drafts until **Save network**. Switching tabs or networks keeps each network's draft while management stays open; clicking the already-selected network does not reload it. Saving applies only to the selected network, without resetting its computer list or saving other networks' drafts. Closing management with unsaved changes asks whether to save them, discard them or keep editing. Renaming changes only the KernHop label, not the ID, route, remote hostname or saved authentication.
 - **Wrong network is shown:** add the computer under its correct network, save, then remove the old entry from the previous network and save again. An ID can exist in different networks, but Add rejects duplicates within one network. Remove and save a network's computers before deleting that network.
 
 ## Configuration
@@ -145,7 +145,7 @@ The public repository intentionally contains only generic defaults. A developer-
 
 Developer seed files are explicitly excluded from `dotnet publish`. Distribution validation rejects settings/TOML files, private-key containers and test-only assemblies.
 
-Opening RustDeskHop does not rewrite your settings. If the file is damaged or unreadable, the app warns you and shows temporary default profiles while leaving the original untouched. An explicit save must first preserve a damaged file in `Settings Backups` beside `settings.json`; if the backup or save fails, the original is kept and the app reports the failure. Restore or repair the original before saving if you want to recover its saved computers.
+Opening KernHop does not rewrite your settings. If the file is damaged or unreadable, the app warns you and shows temporary default profiles while leaving the original untouched. An explicit save must first preserve a damaged file in `Settings Backups` beside `settings.json`; if the backup or save fails, the original is kept and the app reports the failure. Restore or repair the original before saving if you want to recover its saved computers.
 
 Public sign-in preparation also requires successful RustDesk configuration backups before it sends any server-setting commands. If a later step fails, it attempts to restore only the options it tried to change, then restores the original user/service files. An incomplete restore reports the actual backup locations.
 
@@ -158,17 +158,17 @@ Private-server probes support DNS names, IPv4 and IPv6 (including `[IPv6]:port` 
 Install the .NET 10 LTS SDK selected by `global.json`. No signing account, certificate, proprietary license, RustDesk artwork download, or paid tool is required to build from source.
 
 ```powershell
-dotnet build src/RustDeskHop/RustDeskHop.csproj -c Release
-dotnet test tests\RustDeskHop.Tests\RustDeskHop.Tests.csproj -c Release
+dotnet build src/KernHop/KernHop.csproj -c Release
+dotnet test tests\KernHop.Tests\KernHop.Tests.csproj -c Release
 ```
 
-The executable is produced under `src\RustDeskHop\bin\Release\net10.0-windows\`. Open `RustDeskHop.slnx` to work on the app and tests together; `dotnet test RustDeskHop.slnx -c Release` runs the suite from the repository root.
+The executable is produced under `src\KernHop\bin\Release\net10.0-windows\`. Open `KernHop.slnx` to work on the app and tests together; `dotnet test KernHop.slnx -c Release` runs the suite from the repository root.
 
 To build a self-contained distribution with notices:
 
 ```powershell
-dotnet publish src/RustDeskHop/RustDeskHop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false --output publish
-./tools/Collect-ReleaseNotices.ps1 -AssetsFile src/RustDeskHop/obj/project.assets.json -PublishDirectory publish
+dotnet publish src/KernHop/KernHop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false --output publish
+./tools/Collect-ReleaseNotices.ps1 -AssetsFile src/KernHop/obj/project.assets.json -PublishDirectory publish
 ./tools/Test-Publish.ps1 -PublishDirectory publish
 ```
 
@@ -179,7 +179,7 @@ For an installer, install the open-source Inno Setup compiler (6.4+), rerun the 
 One application project produces one executable. There is no dependency-injection framework, service locator or extra background service.
 
 ```text
-src/RustDeskHop/
+src/KernHop/
   Program.cs                   Startup and command dispatch
   ApplicationComposition.cs   Wires the production dependencies
   Models/                      Saved computers and network profiles
@@ -206,27 +206,27 @@ Normal launch operations and disruptive public-profile preparation have separate
 
 Pure data/routing rules do not need interfaces. Interfaces are used at workflow and external-side-effect boundaries where tests need substitution. UI tests use in-memory settings and fake clients, while workflow tests compose the real services with fake probes, VPN state, preparation and user decisions. They do not authenticate, change live RustDesk configuration or close real sessions.
 
-Compatibility contracts are intentional: the executable remains `RustDeskHop.exe`, the settings schema and `%APPDATA%\SimultriaRustDeskCompanion\settings.json` location remain unchanged, and `Assets/RustDeskHop.svg` remains the only editable icon. Internal namespace/project renaming must not become an accidental user-data migration.
+Compatibility contracts are intentional: the executable remains `KernHop.exe`, the settings schema and `%APPDATA%\SimultriaRustDeskCompanion\settings.json` location remain unchanged, and `Assets/KernHop.svg` remains the only editable icon. Internal namespace/project renaming must not become an accidental user-data migration.
 
 ### Test stand
 
-`RustDeskHop.exe --test-stand <folder>` opens the real windows with the `settings.json` and `window.json` of that folder. It runs beside an installed RustDeskHop, without a tray icon, and never reads or changes your own computers, networks or RustDesk. **Connect** and **Test** only show which computer would open through which network. Use it to check the interface by hand or with an automation tool. Add `light` or `dark` to choose the colors, and put a file `new-version.txt` with a version number in the folder to see the update notice.
+`KernHop.exe --test-stand <folder>` opens the real windows with the `settings.json` and `window.json` of that folder. It runs beside an installed KernHop, without a tray icon, and never reads or changes your own computers, networks or RustDesk. **Connect** and **Test** only show which computer would open through which network. Use it to check the interface by hand or with an automation tool. Add `light` or `dark` to choose the colors, and put a file `new-version.txt` with a version number in the folder to see the update notice.
 
 ### Code conventions
 
-C# code uses the maintainer's portable conventions: explicit types, block-scoped namespaces, consistent naming and class sections, and a 120-character formatting target with aligned wrapped arguments. The rules are checked in as `.editorconfig` and `RustDeskHop.slnx.DotSettings`; no extra formatter installation or wrapping while typing is required. See [contributing: C# conventions](CONTRIBUTING.md#c-conventions) for examples of naming, compatibility exceptions and editor support.
+C# code uses the maintainer's portable conventions: explicit types, block-scoped namespaces, consistent naming and class sections, and a 120-character formatting target with aligned wrapped arguments. The rules are checked in as `.editorconfig` and `KernHop.slnx.DotSettings`; no extra formatter installation or wrapping while typing is required. See [contributing: C# conventions](CONTRIBUTING.md#c-conventions) for examples of naming, compatibility exceptions and editor support.
 
 ### Application icon
 
-**Edit only `Assets/RustDeskHop.svg`.** This is the single master, including the README. It preserves the user-selected **A / earlier thin-ring bunny** as an embedded image, with a precise vector ring and a white rounded tile. Do not maintain separate title-bar, taskbar, tray or shortcut artwork.
+**Edit only `Assets/KernHop.svg`.** This is the single master, including the README. It preserves the user-selected **A / earlier thin-ring bunny** as an embedded image, with a precise vector ring and a white rounded tile. Do not maintain separate title-bar, taskbar, tray or shortcut artwork.
 
 Every Windows build automatically runs `tools/Build-ApplicationIcon.ps1` when the master or renderer changes. The build-only .NET SVG renderer renders the master at its native resolution, then derives the multi-resolution ICO and preview PNG with no added transparent margin and no non-uniform stretching. No Node, Python, RustDesk installation or artwork download is needed. Outputs go under the build's intermediate `branding` directory, are embedded in the executable and copied into release `Assets/`; generated files are not committed. The release preview PNG is exactly the 256px frame contained in the ICO, not a second editable master.
 
 The embedded approved artwork has SHA-256 `B4AAFD2C037A37C279283FDA94BA92511FE92CA29B2E68A47F99CB1C82DC1378`; its original bunny pixels and colours are retained, not approximated by a new drawing. A clip selects the bunny and excludes its former ring. The ring's outer/inner radii are 414/338 (76-unit thin band). One half is reused with exactly `rotate(180)`, then the pair is aligned at -45/135 degrees to match RustDesk's diagonal opening direction. Both openings therefore have identical width and rounded endings by construction. The bunny's foreground clearance intentionally overlaps the left ring; the overall bunny logo is not rotationally symmetric. The tile uses RustDesk's 160/1024 corner-radius proportion. This is distinct companion artwork, not the original RustDesk logo. Regression tests protect the original embedded image, shared ring geometry, rendered openings, thin band, balanced frame coverage and shared Windows assets.
 
-For local deployment, `tools/Update-LocalBranding.ps1 -InstallDirectory <installed app folder>` refreshes only existing RustDeskHop shortcuts targeting that installation. Its cache-keyed icon copy is derived automatically from the generated ICO, never edited independently. The updater also refreshes the executable's own icon entry with [Windows' targeted shell notification](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shupdateimagew), because newly pinned shortcuts may use that entry instead. It does not clear the global icon cache or restart Explorer. RustDesk itself retains its own icon. Use `-WhatIf` for a no-change preview.
+For local deployment, `tools/Update-LocalBranding.ps1 -InstallDirectory <installed app folder>` refreshes only existing KernHop shortcuts targeting that installation. Its cache-keyed icon copy is derived automatically from the generated ICO, never edited independently. The updater also refreshes the executable's own icon entry with [Windows' targeted shell notification](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shupdateimagew), because newly pinned shortcuts may use that entry instead. It does not clear the global icon cache or restart Explorer. RustDesk itself retains its own icon. Use `-WhatIf` for a no-change preview.
 
-To update an existing local installation, choose **Exit** from RustDeskHop's tray menu (leave RustDesk running), publish, then run `tools/Install-Local.ps1 -PublishDirectory <publish folder> -InstallDirectory <app folder> -BackupDirectory <new backup folder>`. This backs up the previous files and matching shortcuts, installs the generated assets, and automatically refreshes the shortcut icons. It does not create startup items or change saved computers, network settings, or RustDesk services.
+To update an existing local installation, choose **Exit** from KernHop's tray menu (leave RustDesk running), publish, then run `tools/Install-Local.ps1 -PublishDirectory <publish folder> -InstallDirectory <app folder> -BackupDirectory <new backup folder>`. This backs up the previous files and matching shortcuts, installs the generated assets, and automatically refreshes the shortcut icons. It does not create startup items or change saved computers, network settings, or RustDesk services.
 
 ## Branches and automation
 
@@ -242,36 +242,36 @@ Because this is a desktop utility, the automated deployment target is a download
 
 Feature ideas can be submitted through the repository's **Feature request** issue template.
 
-Use the **Bug report** template for reproducible defects. Anyone with a GitHub account can participate; no invitation is needed. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security vulnerabilities [privately](https://github.com/Deucarian/RustDeskHop/security/advisories/new), not in public issues.
+Use the **Bug report** template for reproducible defects. Anyone with a GitHub account can participate; no invitation is needed. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security vulnerabilities [privately](https://github.com/Kernwerken/RustDeskHop/security/advisories/new), not in public issues.
 
 ## Downloads
 
-The current public-testing version is [RustDeskHop v0.1.1-beta.11](https://github.com/Kernwerken/RustDeskHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation and branding limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
+The current public-testing version is [KernHop v0.1.1-beta.11](https://github.com/Kernwerken/RustDeskHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation and branding limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
 
 GitHub's stable-release link below excludes beta releases and may therefore point to an older version:
 
-<https://github.com/Deucarian/RustDeskHop/releases/latest>
+<https://github.com/Kernwerken/RustDeskHop/releases/latest>
 
-Release files use versioned names such as `RustDeskHop-v0.1.0-win-x64.exe` and `RustDeskHop-v0.1.0-win-x64.zip`. Stable releases are created automatically when a version tag such as `v0.1.0` is pushed; tags such as `v0.1.0-beta.1` become prereleases.
+Release files use versioned names such as `KernHop-v0.1.0-win-x64.exe` and `KernHop-v0.1.0-win-x64.zip`. Stable releases are created automatically when a version tag such as `v0.1.0` is pushed; tags such as `v0.1.0-beta.1` become prereleases.
 
-New readiness-enabled releases include `LICENSE`, `RustDeskHop-v<version>-notices.zip`, `SHA256SUMS.txt` and a matching `RustDeskHop-v<version>-source.zip` alongside the Windows downloads. Installer/portable ZIP distributions include the notices, license and usage guide; standalone EXE users should retain the matching notices archive, especially when redistributing. Download the source archive from the same release as your executable to inspect, modify, or rebuild that version; the **Build** section above describes the build commands. Versioned names are retained even when navigating from the stable latest-release link.
+New readiness-enabled releases include `LICENSE`, `KernHop-v<version>-notices.zip`, `SHA256SUMS.txt` and a matching `KernHop-v<version>-source.zip` alongside the Windows downloads. Installer/portable ZIP distributions include the notices, license and usage guide; standalone EXE users should retain the matching notices archive, especially when redistributing. Download the source archive from the same release as your executable to inspect, modify, or rebuild that version; the **Build** section above describes the build commands. Versioned names are retained even when navigating from the stable latest-release link.
 
-Verify a download with `Get-FileHash <file> -Algorithm SHA256` against the matching checksum file. For releases with attestations, use `gh attestation verify <file> --repo Deucarian/RustDeskHop`. A checksum detects changed bytes; provenance identifies the build; neither substitutes for reviewing code or a Windows publisher signature. See [Code signing policy](docs/CODE_SIGNING.md) for the exact status.
+Verify a download with `Get-FileHash <file> -Algorithm SHA256` against the matching checksum file. For releases with attestations, use `gh attestation verify <file> --repo Kernwerken/RustDeskHop`. A checksum detects changed bytes; provenance identifies the build; neither substitutes for reviewing code or a Windows publisher signature. See [Code signing policy](docs/CODE_SIGNING.md) for the exact status.
 
 ## License
 
 ### Community commitment
 
-Official RustDeskHop downloads will remain free of charge. This is the project's distribution policy, not a noncommercial restriction: [GPL permits others to charge for redistribution](https://www.gnu.org/licenses/gpl-faq.html.en#DoesTheGPLAllowMoney) while preserving recipients' rights under the license.
+Official KernHop downloads will remain free of charge. This is the project's distribution policy, not a noncommercial restriction: [GPL permits others to charge for redistribution](https://www.gnu.org/licenses/gpl-faq.html.en#DoesTheGPLAllowMoney) while preserving recipients' rights under the license.
 
 Future upstream contributions or a friendly repository handover to RustDesk are welcome subjects for discussion, not an agreement already made. A [GitHub repository transfer](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository) changes repository administration; it is not a copyright assignment. Any copyright transfer would need a separate agreement with the relevant rights holders. Contributing here does not assign copyright, and this statement does not change the GPL rights already granted.
 
 ### License terms
 
-RustDeskHop's original code, documentation, and included original artwork are licensed under the **GNU General Public License, version 3 only** (`GPL-3.0-only`). See [LICENSE](LICENSE) for the full terms.
+KernHop's original code, documentation, and included original artwork are licensed under the **GNU General Public License, version 3 only** (`GPL-3.0-only`). See [LICENSE](LICENSE) for the full terms.
 
-You may use, study, modify, and redistribute RustDeskHop. If you distribute modified versions, you must license those versions under GPLv3 and make the corresponding source code available to recipients under its terms. Private modifications do not have to be published. Commercial use and redistribution are permitted; the official RustDeskHop downloads are provided free of charge.
+You may use, study, modify, and redistribute KernHop. If you distribute modified versions, you must license those versions under GPLv3 and make the corresponding source code available to recipients under its terms. Private modifications do not have to be published. Commercial use and redistribution are permitted; the official KernHop downloads are provided free of charge.
 
-RustDeskHop is provided without warranty, including without any implied warranty of merchantability or fitness for a particular purpose, to the extent permitted by law.
+KernHop is provided without warranty, including without any implied warranty of merchantability or fitness for a particular purpose, to the extent permitted by law.
 
-RustDesk is a separate application, is not bundled here, and remains under [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). Third-party dependencies retain their respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the resolved runtime notices in downloads. RustDesk's name and logo are not licensed by this repository, and RustDeskHop does not claim affiliation with or endorsement by RustDesk. No logo-use permission or signing approval is implied by this license; see the open [branding gate](docs/BRANDING.md).
+RustDesk is a separate application, is not bundled here, and remains under [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). Third-party dependencies retain their respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the resolved runtime notices in downloads. RustDesk's name and logo are not licensed by this repository, and KernHop does not claim affiliation with or endorsement by RustDesk. No logo-use permission or signing approval is implied by this license; see the open [branding gate](docs/BRANDING.md).

@@ -3,17 +3,17 @@ param([Parameter(Mandatory)][string]$InstallDirectory, [string]$BackupDirectory)
 
 $ErrorActionPreference = 'Stop'
 $installPath = (Resolve-Path -LiteralPath $InstallDirectory).Path
-$executable = Join-Path $installPath 'RustDeskHop.exe'
-$icon = Join-Path $installPath 'Assets\RustDeskHop.ico'
+$executable = Join-Path $installPath 'KernHop.exe'
+$icon = Join-Path $installPath 'Assets\KernHop.ico'
 if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw "Missing $executable" }
 if (-not (Test-Path -LiteralPath $icon -PathType Leaf)) { throw "Missing generated icon: $icon" }
 
-if (-not ('RustDeskHopShellIcons' -as [type])) {
+if (-not ('KernHopShellIcons' -as [type])) {
     Add-Type -TypeDefinition @'
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
-public static class RustDeskHopShellIcons
+public static class KernHopShellIcons
 {
     [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
     private struct FileInfo {
@@ -76,15 +76,15 @@ try {
     # Direct read works under -WhatIf in both Windows PowerShell 5.1 and PS7.
     $hash = ([BitConverter]::ToString($hashAlgorithm.ComputeHash([IO.File]::ReadAllBytes($icon))) -replace '-', '').Substring(0, 16)
 } finally { $hashAlgorithm.Dispose() }
-$cachedIcon = Join-Path $installPath "Assets\RustDeskHop-$hash.ico"
+$cachedIcon = Join-Path $installPath "Assets\KernHop-$hash.ico"
 if ($PSCmdlet.ShouldProcess($cachedIcon, 'Refresh generated icon cache entry')) {
     Copy-Item -LiteralPath $icon -Destination $cachedIcon -Force
 }
 
 $shortcutPaths = @(
-    (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\RustDeskHop.lnk'),
-    (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Startup\RustDeskHop.lnk'),
-    (Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\RustDeskHop.lnk')
+    (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\KernHop.lnk'),
+    (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Startup\KernHop.lnk'),
+    (Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\KernHop.lnk')
 )
 $shell = New-Object -ComObject WScript.Shell
 for ($index = 0; $index -lt $shortcutPaths.Count; $index++) {
@@ -96,16 +96,16 @@ for ($index = 0; $index -lt $shortcutPaths.Count; $index++) {
         if ($BackupDirectory) { Copy-Item -LiteralPath $path -Destination (Join-Path $BackupDirectory "shortcut-$index.lnk") }
         $shortcut.IconLocation = "$cachedIcon,0"
         $shortcut.Save()
-        [RustDeskHopShellIcons]::NotifyItem($path)
-        Write-Output "Updated RustDeskHop icon: $path"
+        [KernHopShellIcons]::NotifyItem($path)
+        Write-Output "Updated KernHop icon: $path"
     }
 }
 
 # New pins use the executable rather than our explicit shortcut icon path.
 # Refresh its own shell-cache entry too; never reset all icons or restart Explorer.
 if ($PSCmdlet.ShouldProcess($executable, 'Refresh this executable''s Windows shell icon')) {
-    if ([RustDeskHopShellIcons]::RefreshExecutable($executable)) {
-        Write-Output "Refreshed RustDeskHop executable icon: $executable"
+    if ([KernHopShellIcons]::RefreshExecutable($executable)) {
+        Write-Output "Refreshed KernHop executable icon: $executable"
     } else {
         Write-Warning 'Could not identify the executable-specific shell icon; no shared icon cache was changed.'
     }
