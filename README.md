@@ -273,6 +273,17 @@ New readiness-enabled releases include `LICENSE`, `KernHop-v<version>-notices.zi
 
 Verify a download with `Get-FileHash <file> -Algorithm SHA256` against the matching checksum file. For releases with attestations, use `gh attestation verify <file> --repo Kernwerken/KernHop`; for downloads up to 0.1.1-beta.11, use `--repo Kernwerken/RustDeskHop`, the name the repository had when they were built. A checksum detects changed bytes; provenance identifies the build; neither substitutes for reviewing code or a Windows publisher signature. See [Code signing policy](docs/CODE_SIGNING.md) for the exact status.
 
+## Support KernHop
+
+Does KernHop save you some time? Then a coffee is very welcome.
+
+<a href="https://github.com/sponsors/JorisHoef">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/coffee-dark.svg">
+    <img src="docs/images/coffee-light.svg" alt="Buy me a coffee through GitHub Sponsors" height="44">
+  </picture>
+</a>
+
 ## License
 
 ### Community commitment

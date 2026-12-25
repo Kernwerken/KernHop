@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buy me a coffee" width="196" height="44" viewBox="0 0 196 44">
+  <rect x="1" y="1" width="194" height="42" rx="21" fill="none" stroke="rgb(0 0 0 / .5)" stroke-width="1.5"/>
+  <g fill="none" stroke="#005CE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 19h15v7a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/>
+    <path d="M35 21h1.500a3 3 0 0 1 0 6H35"/>
+    <path d="M25 11v3M30 11v3"/>
+  </g>
+  <text x="50" y="27.500" fill="#14112B" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" textLength="126" lengthAdjust="spacingAndGlyphs">Buy me a coffee</text>
+</svg>
