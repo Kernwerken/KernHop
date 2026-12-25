@@ -2,6 +2,16 @@
 
 Automated checks are evidence for specific behaviors, not a substitute for a human connection test or a clean consumer Windows installation.
 
+Up to 0.1.1-beta.11 this app was called RustDeskHop, and older sections keep that name.
+
+## KernHop: new name, logo and the move from RustDeskHop (2026-12-25)
+
+- All 354 .NET tests pass. New ones cover the shape, colors and small Windows sizes of the icon, the unchanged settings folder, and the question to exit RustDeskHop first.
+- `tools/Test-Installer.ps1` installs the published RustDeskHop 0.1.1-beta.11 on a disposable runner and updates it. Setup stops while RustDeskHop runs and changes nothing. Afterwards one app is left: the former program, artwork and shortcuts are gone, Windows lists one app, and the settings files are byte for byte the same. A startup shortcut that was made by hand and switched off in Windows stays off, a taskbar shortcut opens KernHop, and a shortcut to another copy is left alone. This passed in [the first build of the change](https://github.com/Kernwerken/RustDeskHop/actions/runs/51817055809).
+- The published executable was driven with `--test-stand` and fictional data in light and dark. It also opened a copy of the maintainer's own settings with the same computer and networks, and left `settings.json` unchanged.
+- Started normally beside a running RustDeskHop, it showed the question instead of a second app, asked again while RustDeskHop kept running, and closed on **Cancel**.
+- Not covered: a real taskbar pin and tray icon after an update on a daily-used PC, the visible pages of the installer, and the hands-on checks below.
+
 ## v0.1.1-beta.11 editing, dark mode and scaling per monitor (2026-12-24)
 
 - Automated tests cover the unsaved-changes question (save, discard, keep editing, failed save), messages below their field, ID correction, repair of missing networks, search and its keyboard use, tray connections, cancelling a wait, the remembered network question, the update check (once a day, switched off, offline, version order) and text contrast in the light and dark palettes.
