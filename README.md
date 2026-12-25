@@ -275,7 +275,7 @@ Verify a download with `Get-FileHash <file> -Algorithm SHA256` against the match
 
 ## Support KernHop
 
-KernHop is free and stays free. Does it save you some time? Then a coffee is very welcome. There are no extras for sponsors: everyone gets the same KernHop.
+Does KernHop save you some time? Then a coffee is very welcome.
 
 <a href="https://github.com/sponsors/JorisHoef">
   <picture>
