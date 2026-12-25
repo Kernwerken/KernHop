@@ -19,7 +19,7 @@ git archive --format=zip "--prefix=$prefix/" "--output=$(Join-Path $OutputDirect
 if ($LASTEXITCODE -ne 0) { throw 'Matching source archive failed' }
 Copy-Item -LiteralPath (Join-Path $PublishDirectory 'LICENSE') -Destination $OutputDirectory
 $signatureStatus = if ($SigningEnabled -eq 'true') { 'Application and setup EXE: Authenticode signed and timestamped. The installer-generated uninstaller is not separately signed.' } else { 'UNSIGNED BUILD: no trusted Authenticode publisher signature. Signing is optional, not a GPL requirement. Windows may warn or block this download. Do not disable Windows security protections.' }
-$limitations = if ($Version.Contains('-')) { 'Opt-in beta: real mixed-DPI/alternate-account and cross-version end-to-end checks are not complete; branding clearance is still pending. Not a broad production-readiness claim.' } else { 'Public release gates passed; see the versioned testing evidence and branding record.' }
+$limitations = if ($Version.Contains('-')) { 'Opt-in beta: real mixed-DPI/alternate-account and cross-version end-to-end checks are not complete. Not a broad production-readiness claim.' } else { 'Public release gates passed; see the versioned testing evidence and branding record.' }
 $notes = @"
 $signatureStatus
 

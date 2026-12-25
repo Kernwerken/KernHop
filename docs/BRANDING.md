@@ -1,30 +1,27 @@
-# Branding provenance and public-release gate
+# Name and logo
 
-The sole editable icon source is `Assets/RustDeskHop.svg`. It combines the user-approved bunny artwork with a vector ring and white rounded tile. Earlier experiments used RustDesk artwork as a reference; the current mark intentionally resembles RustDesk. The README describes the embedded image hash and construction. Build outputs are derived from this file, not separate original works.
+**KernHop for RustDesk** is the full name of this app, **KernHop** the short one. It is an independent companion: not made by, affiliated with or endorsed by RustDesk. "For RustDesk" only says which program it works with. Keep that sentence wherever the app is introduced.
 
-The original RustDesk logo is not licensed by this repository. GPL source licensing does not by itself grant trademark permission, endorsement, or rights to every reference image. User approval of the design is not upstream legal clearance. **Clearance has not been obtained.** Preserve the approved design while resolving this; do not silently substitute another logo.
+## The logo
 
-The maintainer's latest instruction on 2026-09-29 is to **keep the current logo and not contact RustDesk**. The earlier outreach plan is cancelled: do not send an email, create a mailbox draft, post a permission request, or ask for a sending account. The text below is retained only as a cancelled repository draft. No message was sent and no mailbox draft was created. This decision does not establish branding permission; do not set `brandingCleared` in `release-readiness.json` without actual evidence.
+The maintainer chose the name and logo on 25 December 2026. The mark is the split K that all Kernwerken apps share, drawn for Kernwerken. It contains no RustDesk artwork.
 
-## Cancelled reference draft — do not send
+| File | Use |
+| --- | --- |
+| `Assets/KernHop.svg` | The only editable icon: the whole K in a gradient from `#0071FF` (bottom left) to `#00BFE1` (top right), on a white rounded tile. Every Windows size is generated from it. |
+| `Assets/KernHop-name-light.svg` | The drawn name for light backgrounds. |
+| `Assets/KernHop-name-dark.svg` | The drawn name for dark backgrounds. |
 
-**Subject:** Friendly name/logo permission request for RustDeskHop, an independent open-source companion
+The gradient belongs in the K, never in the field behind it. White text on `#00BFE1` is hard to read, so do not place text on the gradient.
 
-> Hello RustDesk team,
->
-> I maintain RustDeskHop as a personal, noncommercial hobby project. It is a small GPL-3.0-only companion that launches a separately installed RustDesk with per-connection public/private server routing. Official downloads are free of charge. It is not a RustDesk fork, and the README clearly says it is independent and not affiliated with or endorsed by RustDesk.
->
-> Repository: https://github.com/Deucarian/RustDeskHop
->
-> Current icon: https://github.com/Deucarian/RustDeskHop/blob/main/Assets/RustDeskHop.svg
->
-> The bunny represents hopping between networks; the surrounding design intentionally evokes RustDesk. Would you be comfortable giving written permission to use the RustDeskHop name and this icon in our application, public downloads, screenshots and repository branding? Please let me know any attribution, visual-distinction or other conditions, or point me to the right person to ask. I will not treat permission as an endorsement or as broader than the uses you approve.
->
-> I would also be happy to discuss future upstream collaboration if this is useful to RustDesk, without presuming any agreement.
->
-> Thanks for making RustDesk available!
-> Deucarian
+## The former name and logo
 
-Earlier contact research (historical only): RustDesk's [official support page](https://rustdesk.com/support/) lists `support@rustdesk.com` for Pro support and Discord for community help. No dedicated branding-permission address was verified. These details are not an instruction to contact anyone.
+Up to 0.1.1-beta.11 the app was called RustDeskHop. Its icon, a rabbit inside a blue ring with two slanted openings, was deliberately made to resemble RustDesk's logo. **Permission for that logo was never asked and never given.** A letter was drafted in September 2026, but the maintainer cancelled it and it was not sent.
 
-This draft has **not been sent and must not be sent**. There is no pending sender/channel decision. Branding status remains unresolved; no permission or endorsement is claimed.
+That is why the name and logo were replaced. Do not use the ring, the rabbit or the former name in anything new. The former name remains only where it is a fact: in the history of this project, in published releases, in the address of the repository until that is renamed, and in the code that replaces an existing RustDeskHop installation.
+
+The maintainer does not want RustDesk to be contacted about this.
+
+## Release gate
+
+`brandingCleared` in `release-readiness.json` still blocks a stable release. It was added for the former logo. The maintainer decides whether the new name and logo settle it; do not change it without that decision. The source license does not grant rights to RustDesk's name or logo.

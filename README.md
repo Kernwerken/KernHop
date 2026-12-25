@@ -1,12 +1,17 @@
 <p align="center">
-  <img src="Assets/KernHop.svg" alt="KernHop rabbit icon" width="144" height="144">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Assets/KernHop-name-dark.svg">
+    <img src="Assets/KernHop-name-light.svg" alt="KernHop" height="80">
+  </picture>
 </p>
 
-# KernHop — RustDesk Network Companion
+# KernHop for RustDesk
+
+> KernHop is the new name of **RustDeskHop**. The [installer](#moving-from-rustdeskhop) replaces an existing RustDeskHop and keeps your computers, networks and choices.
 
 KernHop is an independent, community-driven companion for RustDesk, maintained as a hobby project. Official downloads are free of charge, and the source is licensed under [GNU GPLv3](LICENSE) (`GPL-3.0-only`). Contributions are welcome, including potential future collaboration with the RustDesk project. It is not currently affiliated with or endorsed by RustDesk.
 
-**Public testing, not a broad production-readiness claim.** Everyone is welcome to test, [report bugs or request features](https://github.com/Kernwerken/RustDeskHop/issues/new/choose), and contribute. Read the [remaining validation and known limitations](docs/TESTING.md). Branding clearance is still pending. Code signing is optional, not a GPL requirement; current downloads are unsigned and Windows may warn or block them. See the [code signing policy](docs/CODE_SIGNING.md), [branding record](docs/BRANDING.md) and [privacy policy](PRIVACY.md). Do not disable Windows security to run a download.
+**Public testing, not a broad production-readiness claim.** Everyone is welcome to test, [report bugs or request features](https://github.com/Kernwerken/RustDeskHop/issues/new/choose), and contribute. Read the [remaining validation and known limitations](docs/TESTING.md). Code signing is optional, not a GPL requirement; current downloads are unsigned and Windows may warn or block them. See the [code signing policy](docs/CODE_SIGNING.md), [branding record](docs/BRANDING.md) and [privacy policy](PRIVACY.md). Do not disable Windows security to run a download.
 
 ## Quick start
 
@@ -37,6 +42,18 @@ This companion app provides a simple client-and-network launcher:
 
 Normal connections use RustDesk's per-connection server syntax and do not rewrite its global configuration. The companion does not replace RustDesk, enter Google/Microsoft/GitHub credentials, or force-kill the RustDesk background service. Private profiles still require a working VPN or other route to the private server.
 
+### Moving from RustDeskHop
+
+Up to version 0.1.1-beta.11 this app was called RustDeskHop. To move, choose **Exit** in the tray menu of RustDeskHop and run the KernHop installer. Leave RustDesk running.
+
+- Your computers, networks, window settings and update choice stay. They are read from the same place as before.
+- KernHop takes the place of RustDeskHop, also in Windows' list of installed apps. Its folder keeps the name it had.
+- Starting with Windows stays on or off as it was, and a desktop shortcut comes back under the new name.
+- A taskbar pin opens KernHop. Until KernHop runs, Windows still shows the old name there; unpin and pin it again to change that. A pin in the Start menu has to be made again.
+- Windows treats the tray icon as a new one. If it is hidden, look under the **^** arrow beside the clock and drag it to the taskbar.
+
+With the portable ZIP, exit RustDeskHop, extract KernHop to a new folder and remove the old one. If RustDeskHop is still running, KernHop first asks you to exit it.
+
 ## The problem this solves
 
 Without a network-aware launcher, users have to remember which server owns a RustDesk ID and manually change RustDesk's network settings. That can cause confusing “ID not found” errors and can interrupt existing sessions.
@@ -49,7 +66,7 @@ The intended workflow is:
 4. Existing sessions remain connected.
 5. The companion checks private-network reachability and opens the connection.
 
-After the one-time RustDesk public-account setup, this is a single selection and confirmation. If public sign-in has never been completed, KernHop can prepare the public profile with Windows administrator approval, open RustDesk, wait for the user to finish the browser login, and then continue the original connection automatically. Backups of any RustDesk configuration touched by this recovery flow are kept in a `KernHop Backups` folder beside the original configuration.
+After the one-time RustDesk public-account setup, this is a single selection and confirmation. If public sign-in has never been completed, KernHop can prepare the public profile with Windows administrator approval, open RustDesk, wait for the user to finish the browser login, and then continue the original connection automatically. Backups of any RustDesk configuration touched by this recovery flow are kept in a `KernHop Backups` folder beside the original configuration. Backups made by RustDeskHop stay in `RustDeskHop Backups`.
 
 Public outgoing connections require RustDesk's default network to be public. KernHop uses the normal computer ID to retain RustDesk's account login; RustDesk 1.4.9 drops that login for an explicit `@public` target. Private connections still use an explicit server/key route. If the default is private, changing it requires a separate confirmation because it changes incoming registration and closes visible RustDesk sessions. If the default cannot be read, the public connection stops without changing anything.
 
@@ -97,7 +114,7 @@ Buttons, computer rows, network items and editable fields have short hover/focus
 
 **Opening…** appears on the clicked row only while the companion prepares and launches RustDesk. It does not claim that the remote session has connected; authentication and session status belong to RustDesk. When this takes longer, the line at the bottom says what it is waiting for and how long that can take; **Cancel** or Escape stops it. RustDesk's default can still change outside the companion, so route checks and relevant safety/consent dialogs remain active.
 
-The rabbit icon stays in the title bar and taskbar, without a second oversized logo in the content. Windows retains ownership of the title bar, permitted caption actions and system menu. On Windows 11, the title bar blends into the app's light or dark canvas using [Windows' supported caption-colour attributes](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute); older Windows versions retain standard system chrome, and high-contrast mode retains system caption colours. The dashboard, management window and sign-in view use the same outer spacing, with shared inner spacing for fields and actions. Adding a computer happens inline rather than in a separate dialog. These presentation changes do not change RustDesk routing or close existing sessions.
+The KernHop icon stays in the title bar and taskbar, without a second oversized logo in the content. Windows retains ownership of the title bar, permitted caption actions and system menu. On Windows 11, the title bar blends into the app's light or dark canvas using [Windows' supported caption-colour attributes](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute); older Windows versions retain standard system chrome, and high-contrast mode retains system caption colours. The dashboard, management window and sign-in view use the same outer spacing, with shared inner spacing for fields and actions. Adding a computer happens inline rather than in a separate dialog. These presentation changes do not change RustDesk routing or close existing sessions.
 
 ### What adding and testing actually do
 
@@ -206,7 +223,7 @@ Normal launch operations and disruptive public-profile preparation have separate
 
 Pure data/routing rules do not need interfaces. Interfaces are used at workflow and external-side-effect boundaries where tests need substitution. UI tests use in-memory settings and fake clients, while workflow tests compose the real services with fake probes, VPN state, preparation and user decisions. They do not authenticate, change live RustDesk configuration or close real sessions.
 
-Compatibility contracts are intentional: the executable remains `KernHop.exe`, the settings schema and `%APPDATA%\SimultriaRustDeskCompanion\settings.json` location remain unchanged, and `Assets/KernHop.svg` remains the only editable icon. Internal namespace/project renaming must not become an accidental user-data migration.
+Compatibility contracts are intentional: the settings schema, the `%APPDATA%\SimultriaRustDeskCompanion\settings.json` location and the installer's `AppId` stay as they are, through every name this app has had. Renaming must not become an accidental user-data migration. `RustDeskHop.exe` became `KernHop.exe` after 0.1.1-beta.11; the installer and `FormerApplication` make sure the two are never used side by side.
 
 ### Test stand
 
@@ -218,11 +235,9 @@ C# code uses the maintainer's portable conventions: explicit types, block-scoped
 
 ### Application icon
 
-**Edit only `Assets/KernHop.svg`.** This is the single master, including the README. It preserves the user-selected **A / earlier thin-ring bunny** as an embedded image, with a precise vector ring and a white rounded tile. Do not maintain separate title-bar, taskbar, tray or shortcut artwork.
+**Edit only `Assets/KernHop.svg`.** It is the single master of the icon: the Kernwerken K in a blue gradient on a white rounded tile. Do not maintain separate title-bar, taskbar, tray or shortcut artwork. The two drawn names, `Assets/KernHop-name-light.svg` and `Assets/KernHop-name-dark.svg`, are used where there is room for the name, such as at the top of this page. See the [branding record](docs/BRANDING.md).
 
-Every Windows build automatically runs `tools/Build-ApplicationIcon.ps1` when the master or renderer changes. The build-only .NET SVG renderer renders the master at its native resolution, then derives the multi-resolution ICO and preview PNG with no added transparent margin and no non-uniform stretching. No Node, Python, RustDesk installation or artwork download is needed. Outputs go under the build's intermediate `branding` directory, are embedded in the executable and copied into release `Assets/`; generated files are not committed. The release preview PNG is exactly the 256px frame contained in the ICO, not a second editable master.
-
-The embedded approved artwork has SHA-256 `B4AAFD2C037A37C279283FDA94BA92511FE92CA29B2E68A47F99CB1C82DC1378`; its original bunny pixels and colours are retained, not approximated by a new drawing. A clip selects the bunny and excludes its former ring. The ring's outer/inner radii are 414/338 (76-unit thin band). One half is reused with exactly `rotate(180)`, then the pair is aligned at -45/135 degrees to match RustDesk's diagonal opening direction. Both openings therefore have identical width and rounded endings by construction. The bunny's foreground clearance intentionally overlaps the left ring; the overall bunny logo is not rotationally symmetric. The tile uses RustDesk's 160/1024 corner-radius proportion. This is distinct companion artwork, not the original RustDesk logo. Regression tests protect the original embedded image, shared ring geometry, rendered openings, thin band, balanced frame coverage and shared Windows assets.
+Every Windows build automatically runs `tools/Build-ApplicationIcon.ps1` when the master or renderer changes. The build-only .NET SVG renderer draws the master at 1024 pixels, then derives the multi-resolution ICO and preview PNG with no added transparent margin and no non-uniform stretching. No Node, Python, RustDesk installation or artwork download is needed. Outputs go under the build's intermediate `branding` directory, are embedded in the executable and copied into release `Assets/`; generated files are not committed. The release preview PNG is exactly the 256px frame contained in the ICO, not a second editable master. Regression tests check the shape, the colors and every Windows size.
 
 For local deployment, `tools/Update-LocalBranding.ps1 -InstallDirectory <installed app folder>` refreshes only existing KernHop shortcuts targeting that installation. Its cache-keyed icon copy is derived automatically from the generated ICO, never edited independently. The updater also refreshes the executable's own icon entry with [Windows' targeted shell notification](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shupdateimagew), because newly pinned shortcuts may use that entry instead. It does not clear the global icon cache or restart Explorer. RustDesk itself retains its own icon. Use `-WhatIf` for a no-change preview.
 
@@ -246,13 +261,13 @@ Use the **Bug report** template for reproducible defects. Anyone with a GitHub a
 
 ## Downloads
 
-The current public-testing version is [KernHop v0.1.1-beta.11](https://github.com/Kernwerken/RustDeskHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation and branding limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
+The current public-testing version is [v0.1.1-beta.11, still called RustDeskHop](https://github.com/Kernwerken/RustDeskHop/releases/tag/v0.1.1-beta.11): dark mode, search, scaling per monitor, computers in the tray menu and clearer editing. Choose the versioned installer or portable ZIP on that release page. It remains an unsigned beta; the validation limitations above still apply. See the [changelog](docs/CHANGELOG.md) for all changes.
 
 GitHub's stable-release link below excludes beta releases and may therefore point to an older version:
 
 <https://github.com/Kernwerken/RustDeskHop/releases/latest>
 
-Release files use versioned names such as `KernHop-v0.1.0-win-x64.exe` and `KernHop-v0.1.0-win-x64.zip`. Stable releases are created automatically when a version tag such as `v0.1.0` is pushed; tags such as `v0.1.0-beta.1` become prereleases.
+Release files use versioned names such as `KernHop-v0.1.1-win-x64.exe` and `KernHop-v0.1.1-win-x64.zip`; up to 0.1.1-beta.11 they start with `RustDeskHop`. Stable releases are created automatically when a version tag such as `v0.1.0` is pushed; tags such as `v0.1.0-beta.1` become prereleases.
 
 New readiness-enabled releases include `LICENSE`, `KernHop-v<version>-notices.zip`, `SHA256SUMS.txt` and a matching `KernHop-v<version>-source.zip` alongside the Windows downloads. Installer/portable ZIP distributions include the notices, license and usage guide; standalone EXE users should retain the matching notices archive, especially when redistributing. Download the source archive from the same release as your executable to inspect, modify, or rebuild that version; the **Build** section above describes the build commands. Versioned names are retained even when navigating from the stable latest-release link.
 
@@ -274,4 +289,4 @@ You may use, study, modify, and redistribute KernHop. If you distribute modified
 
 KernHop is provided without warranty, including without any implied warranty of merchantability or fitness for a particular purpose, to the extent permitted by law.
 
-RustDesk is a separate application, is not bundled here, and remains under [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). Third-party dependencies retain their respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the resolved runtime notices in downloads. RustDesk's name and logo are not licensed by this repository, and KernHop does not claim affiliation with or endorsement by RustDesk. No logo-use permission or signing approval is implied by this license; see the open [branding gate](docs/BRANDING.md).
+RustDesk is a separate application, is not bundled here, and remains under [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). Third-party dependencies retain their respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the resolved runtime notices in downloads. RustDesk's name and logo are not licensed by this repository, and KernHop does not claim affiliation with or endorsement by RustDesk. No logo-use permission or signing approval is implied by this license; see the [branding record](docs/BRANDING.md).

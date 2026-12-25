@@ -20,7 +20,7 @@ After acceptance, add the provider-required attribution to this policy and the R
 
 ## Maintainer activation checklist
 
-1. Apply, review the agreement, configure project roles and obtain approval. Confirm the [privacy policy](../PRIVACY.md) and [branding clearance](BRANDING.md).
+1. Apply, review the agreement, configure project roles and obtain approval. Confirm the [privacy policy](../PRIVACY.md) and [branding record](BRANDING.md).
 2. Configure GitHub trusted-build origin checks and a manually approved release signing policy restricted to this repository and reviewed version tags. Never grant signing access to fork/PR jobs.
 3. Configure two ZIP artifact definitions: one containing only `KernHop.exe`, the other containing only `KernHop-v<version>-win-x64-setup.exe`. Enforce `ProductName=KernHop` and expected version metadata. Only sign our application and packaged setup, not Microsoft/runtime executables independently.
 4. Add repository secret `SIGNPATH_API_TOKEN` with submit-only privileges. Add variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG`, `SIGNPATH_APP_CONFIGURATION`, `SIGNPATH_INSTALLER_CONFIGURATION` using actual assigned values.

@@ -26,4 +26,4 @@ The SVG renderer is a separate build process; its MS-PL library is neither linke
 
 ## RustDesk and branding
 
-RustDesk is separately installed and is not included in the downloads. It retains [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). RustDesk's name, logo and trademarks are not licensed by KernHop. The companion artwork's provenance and unresolved clearance are tracked in [BRANDING.md](docs/BRANDING.md).
+RustDesk is separately installed and is not included in the downloads. It retains [its own license](https://github.com/rustdesk/rustdesk/blob/master/LICENCE). RustDesk's name, logo and trademarks are not licensed by KernHop. The origin of KernHop's own name and logo is recorded in [BRANDING.md](docs/BRANDING.md).
