@@ -8,8 +8,8 @@ updates:
   - package-ecosystem: nuget
     directories:
       - /
-      - /src/RustDeskHop
-      - /tests/RustDeskHop.Tests
+      - /src/KernHop
+      - /tests/KernHop.Tests
       - /tools/BrandingRenderer
     target-branch: develop
     schedule:

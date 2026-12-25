@@ -1,15 +1,19 @@
-RustDeskHop is a free, independent, open-source companion for RustDesk.
-It is not affiliated with or endorsed by RustDesk.
+KernHop for RustDesk is a free, independent, open-source companion for
+RustDesk. It is not affiliated with or endorsed by RustDesk.
 
-This installer adds RustDeskHop for your current Windows account, creates a
+KernHop is the new name of RustDeskHop. If you have RustDeskHop, this installer
+replaces it. Your computers, networks, window settings and the choice to start
+with Windows are kept.
+
+This installer adds KernHop for your current Windows account, creates a
 Start Menu shortcut, and registers an uninstaller. Startup and desktop
 shortcuts are optional. No administrator rights are requested.
 
-Exit RustDeskHop from its tray menu before upgrading. Leave RustDesk running.
+Exit RustDeskHop or KernHop from its tray menu before upgrading. Leave RustDesk running.
 The installer does not install, configure, stop or uninstall RustDesk and
 does not modify saved computers, network profiles or credentials.
 
-RustDeskHop has no telemetry. Requested connections can probe your configured
+KernHop has no telemetry. Requested connections can probe your configured
 server and launch RustDesk. See the installed PRIVACY.md for details.
 
 Original project code is GPL-3.0-only. The complete license, third-party

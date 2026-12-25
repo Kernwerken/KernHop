@@ -11,5 +11,5 @@ if (!(Test-Path -LiteralPath $Compiler)) { throw 'Install Inno Setup 6.4+ or pas
 $publishPath = (Resolve-Path -LiteralPath $PublishDirectory).Path
 $outputPath = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
-& $Compiler "/DPublishDir=$publishPath" "/DOutputDir=$outputPath" "/DAppVersion=$Version" "/DNumericVersion=$($Version.Split('-')[0]).0" (Join-Path $PSScriptRoot '..\packaging\RustDeskHop.iss')
+& $Compiler "/DPublishDir=$publishPath" "/DOutputDir=$outputPath" "/DAppVersion=$Version" "/DNumericVersion=$($Version.Split('-')[0]).0" (Join-Path $PSScriptRoot '..\packaging\KernHop.iss')
 if ($LASTEXITCODE -ne 0) { throw "Installer compiler failed: $LASTEXITCODE" }

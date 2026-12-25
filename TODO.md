@@ -1,5 +1,15 @@
 # TODO
 
+Entries before 25 December 2026 use the former name, RustDeskHop, and describe its former logo.
+
+## KernHop: new name and logo (2026-12-25)
+
+- [x] Replace the name and logo in the app, tray, installer and documentation.
+- [x] Let the installer replace RustDeskHop and keep settings, startup choice and taskbar pin.
+- [ ] Release a version as KernHop, after the maintainer's approval.
+- [ ] Rename the repository, after the maintainer's approval. GitHub forwards the old address, which the update notice of RustDeskHop needs. Change the addresses in the code and documentation afterwards, and never reuse the old repository name.
+- [ ] Update the maintainer's own installation, after approval.
+
 ## Interface improvements (2026-12-24)
 
 - [x] Ask before unsaved management changes are lost; explain mistakes at their field.
@@ -140,7 +150,7 @@
 - [x] Prepare optional free OSS signing, signature verification and artifact provenance. Stable releases still require recorded branding/manual-validation evidence, but not signing enrollment.
 - [x] Document the hobby/community project statement, free official downloads, GPL-3.0-only and possible future collaboration without automatic copyright transfer. Keep the current logo unchanged.
 - [ ] Optional polish: obtain signing-provider approval, configure real credentials/policies, and verify signed app/setup on a fresh Windows PC. This is not a GPL or stable-release requirement. See `docs/CODE_SIGNING.md`.
-- [ ] Branding status remains unresolved; keep the current logo. RustDesk outreach is cancelled by the maintainer: do not email or otherwise contact RustDesk, and do not ask for a sending account. The cancelled reference draft is in `docs/BRANDING.md`; no email or mailbox draft was created.
+- [x] Branding: solved by the new name and logo of 25 December 2026. Permission for the former logo was never asked; do not contact RustDesk. See `docs/BRANDING.md`.
 - [ ] Complete and record real clean-user, UAC, DPI/mixed-monitor and cross-version connection checks in `docs/TESTING.md`.
 - [ ] Record the short real-connection demo described in `docs/TESTING.md` after those checks.
 - [x] Publish the validated readiness fixes to develop/main and [v0.1.1-beta.1](https://github.com/Deucarian/RustDeskHop/releases/tag/v0.1.1-beta.1). Old assets remain unchanged; the release does not claim unperformed checks passed.
@@ -161,7 +171,7 @@
 - [x] Remove the remaining added transparent icon margin so the unchanged master fills Windows taskbar frames more fully. Keep this follow-up on develop, separate from the desktop-polish promotion to main.
 - [x] Apply the user-approved bunny-inside-RustDesk-style composite, retaining its white background, as the single icon master including tray and shortcut assets. Keep this follow-up develop-only.
 - [x] Replace the generated ring with the actual installed RustDesk SVG path and gradient, preserving exact arc endings. Enlarge the simplified bunny by about 30%, overlap it over the ring with white separation, and use one SVG master for every output.
-- [ ] Verify upstream logo-use terms before public distribution of the RustDesk-style composite; user approval of the design is not trademark clearance.
+- [x] Verify upstream logo-use terms: no longer needed, the RustDesk-style artwork is gone.
 - [x] Compare real RustDesk/RustDeskHop screenshots and replace the handmade title bar (text-symbol caption buttons and padded strip) with native Windows chrome, a matching light caption and compact window sizes. Screenshot-check the dashboard, maximize/restore and both editors at 100%; check native minimize/restore and the right-click system menu. Keep the window theme shared across every form.
 - [x] Rework visual hierarchy after the compact-sizing pass: one primary Connect action, one shared list/action frame, quiet maintenance controls, neutral network badges, consistent spacing tokens and matching framed dialogs.
 - [x] Adopt the approved blue-on-white icon with one editable master (`Assets/RustDeskHop.svg`), the original embedded bunny, precisely opposed diagonal ring openings, automatically generated build assets and automatic local shortcut refresh during deployment.

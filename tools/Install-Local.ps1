@@ -9,14 +9,14 @@ $ErrorActionPreference = 'Stop'
 $publishPath = (Resolve-Path -LiteralPath $PublishDirectory).Path
 $installPath = (Resolve-Path -LiteralPath $InstallDirectory).Path
 if ([StringComparer]::OrdinalIgnoreCase.Equals($publishPath, $installPath)) { throw 'Publish and install directories must differ.' }
-$executable = Join-Path $installPath 'RustDeskHop.exe'
-if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'This updater requires an existing RustDeskHop installation.' }
-if (Get-Process -Name RustDeskHop -ErrorAction SilentlyContinue | Where-Object Path -eq $executable) {
-    throw 'Choose Exit from this installation of RustDeskHop''s tray menu before updating. Do not close RustDesk or its sessions.'
+$executable = Join-Path $installPath 'KernHop.exe'
+if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'This updater requires an existing KernHop installation. Use the installer to move from RustDeskHop to KernHop.' }
+if (Get-Process -Name KernHop -ErrorAction SilentlyContinue | Where-Object Path -eq $executable) {
+    throw 'Choose Exit from this installation of KernHop''s tray menu before updating. Do not close RustDesk or its sessions.'
 }
 if (Test-Path -LiteralPath $BackupDirectory) { throw 'Use a fresh backup directory; existing backups are never overwritten.' }
 & (Join-Path $PSScriptRoot 'Test-Publish.ps1') -PublishDirectory $publishPath
-$files = @('RustDeskHop.exe', 'Assets\RustDeskHop.ico', 'Assets\RustDeskHop.png', 'Assets\RustDeskHop.svg', 'LICENSE', 'README.md', 'PRIVACY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md')
+$files = @('KernHop.exe', 'Assets\KernHop.ico', 'Assets\KernHop.png', 'Assets\KernHop.svg', 'Assets\KernHop-name-light.svg', 'Assets\KernHop-name-dark.svg', 'LICENSE', 'README.md', 'PRIVACY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md')
 $files += @(Get-ChildItem -LiteralPath (Join-Path $publishPath 'licenses') -File | ForEach-Object { 'licenses\' + $_.Name })
 $files += @(Get-ChildItem -LiteralPath (Join-Path $publishPath 'docs') -File -Recurse | ForEach-Object { $_.FullName.Substring($publishPath.TrimEnd('\').Length + 1) })
 foreach ($file in $files) {

@@ -2,7 +2,7 @@
 
 ## Report privately
 
-Please use [Report a vulnerability](https://github.com/Deucarian/RustDeskHop/security/advisories/new).
+Please use [Report a vulnerability](https://github.com/Kernwerken/RustDeskHop/security/advisories/new).
 Private vulnerability reporting is enabled. Do not disclose exploitable problems or credentials in public issues.
 Describe the affected version, impact and minimal reproduction using fictional configuration. Never send passwords, access tokens, private keys or another person's data.
 
@@ -14,7 +14,7 @@ Report problems against the newest release, including prereleases. Older release
 
 ## Trust boundaries
 
-- RustDeskHop launches a separately installed RustDesk. RustDesk handles remote authentication and sessions.
+- KernHop launches a separately installed RustDesk. RustDesk handles remote authentication and sessions.
 - Routine routing neither requires elevation nor changes the default RustDesk registration.
 - Explicit public-login preparation can change user/service configuration after confirmation, backup and UAC. Cancel it if you rely on private incoming registration. Alternate-administrator elevation fails closed.
 - Local settings, server public keys and recovery backups are private operational data even when they are not passwords. Protect them with normal Windows account/file permissions.

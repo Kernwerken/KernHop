@@ -1,0 +1,20 @@
+using KernHop.Models;
+
+namespace KernHop.Connections
+{
+    internal enum ConnectionOutcome
+    {
+        STARTED,
+        CANCELLED,
+        BLOCKED,
+        FAILED
+    }
+
+    internal interface IConnectionWorkflow
+    {
+        Task<ConnectionOutcome> ConnectAsync(TargetDefinition target,
+                                             AppSettings settings,
+                                             IConnectionInteraction interaction,
+                                             CancellationToken cancellation = default);
+    }
+}
