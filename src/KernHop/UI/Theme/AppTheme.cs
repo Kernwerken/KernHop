@@ -29,8 +29,11 @@ namespace KernHop.UI.Theme
         internal static Color FieldBorder => _palette.FieldBorder;
         internal static Color Blue => _palette.Blue;
         internal static Color Primary => _palette.Primary;
+        internal static Color PrimaryEnd => _palette.PrimaryEnd;
         internal static Color PrimaryHover => _palette.PrimaryHover;
         internal static Color PrimaryPressed => _palette.PrimaryPressed;
+        internal static Color AccentStart => _palette.AccentStart;
+        internal static Color AccentEnd => _palette.AccentEnd;
         internal static Color Selection => _palette.Selection;
         internal static Color Pressed => _palette.Pressed;
         internal static Color Chosen => _palette.Chosen;

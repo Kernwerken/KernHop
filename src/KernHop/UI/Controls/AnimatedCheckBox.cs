@@ -33,8 +33,9 @@ namespace KernHop.UI.Controls
                                             glyph.Height - scale);
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             using (GraphicsPath shape = AppTheme.Round(box, 3 * scale))
-            using (SolidBrush fill = new SolidBrush(!Checked ? BackColor : Enabled ? AppTheme.Primary : AppTheme.Muted))
-            using (Pen border = new Pen(Checked ? fill.Color : AppTheme.FieldBorder, scale))
+            using (Brush fill = Checked && Enabled
+                       ? BrandGradient.Button(box, 0) : new SolidBrush(Checked ? AppTheme.Muted : BackColor))
+            using (Pen border = Checked ? new Pen(fill, scale) : new Pen(AppTheme.FieldBorder, scale))
             {
                 e.Graphics.FillPath(fill, shape);
                 e.Graphics.DrawPath(border, shape);

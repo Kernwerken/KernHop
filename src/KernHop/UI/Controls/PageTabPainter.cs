@@ -30,13 +30,9 @@ namespace KernHop.UI.Controls
 
             if (selected)
             {
-                using SolidBrush indicator = new SolidBrush(enabled ? AppTheme.Blue : AppTheme.Muted);
-                graphics.FillRectangle(indicator,
-                                       bounds.Left,
-                                       bounds.Bottom - 3 * scale,
-                                       bounds.Width,
-                                       3 * scale
-                                      );
+                RectangleF underline = new RectangleF(bounds.Left, bounds.Bottom - 3 * scale, bounds.Width, 3 * scale);
+                using Brush indicator = enabled ? BrandGradient.Accent(underline) : new SolidBrush(AppTheme.Muted);
+                graphics.FillRectangle(indicator, underline);
             }
         }
 

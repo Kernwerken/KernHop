@@ -10,6 +10,7 @@ Up to 0.1.1-beta.11 this app was called RustDeskHop, and older sections keep tha
 - `tools/Test-Installer.ps1` installs the published RustDeskHop 0.1.1-beta.11 on a disposable runner and updates it. Setup stops while RustDeskHop runs and changes nothing. Afterwards one app is left: the former program, artwork and shortcuts are gone, Windows lists one app, and the settings files are byte for byte the same. A startup shortcut that was made by hand and switched off in Windows stays off, a taskbar shortcut opens KernHop, and a shortcut to another copy is left alone. This passed in [the first build of the change](https://github.com/Kernwerken/KernHop/actions/runs/51817055809).
 - The published executable was driven with `--test-stand` and fictional data in light and dark. It also opened a copy of the maintainer's own settings with the same computer and networks, and left `settings.json` unchanged.
 - Started normally beside a running RustDeskHop, it showed the question instead of a second app, asked again while RustDeskHop kept running, and closed on **Cancel**.
+- The interface takes the colors of the logo. Contrast is tested along the whole gradient in both themes, and the main and management windows were photographed and inspected in light and dark.
 - Not covered: a real taskbar pin and tray icon after an update on a daily-used PC, the visible pages of the installer, and the hands-on checks below.
 
 ## v0.1.1-beta.11 editing, dark mode and scaling per monitor (2026-12-24)

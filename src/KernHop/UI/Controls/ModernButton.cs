@@ -144,10 +144,10 @@ namespace KernHop.UI.Controls
                 : Accent ? AppTheme.Blue : Quiet ? AppTheme.Muted : ForeColor;
             using GraphicsPath shape =
                 AppTheme.Round(new RectangleF(.75F, .75F, Width - 1.5F, Height - 1.5F), 7 * scale);
-            using SolidBrush brush = new SolidBrush(fill);
-            using Pen border = new Pen(Primary && Enabled ? fill : Accent && Enabled ? AppTheme.Blue : AppTheme.Line,
-                                      scale
-                                     );
+            using Brush brush = Primary && Enabled
+                ? BrandGradient.Button(ClientRectangle, _motion.Value) : new SolidBrush(fill);
+            using Pen border = Primary && Enabled
+                ? new Pen(brush, scale) : new Pen(Accent && Enabled ? AppTheme.Blue : AppTheme.Line, scale);
             if (TabSegment)
             {
                 Rectangle strip = Parent?.ClientRectangle ?? ClientRectangle;

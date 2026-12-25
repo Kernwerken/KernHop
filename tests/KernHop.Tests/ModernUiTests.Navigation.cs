@@ -102,9 +102,9 @@ namespace KernHop.Tests
                   {
                       using Bitmap computers = RenderTabStrip(true);
                       using Bitmap networks = RenderTabStrip(false);
-                      Assert.Equal(AppTheme.Blue.ToArgb(), computers.GetPixel(70, 34).ToArgb());
+                      AssertAccentGradient(computers, 0);
                       Assert.Equal(AppTheme.Canvas.ToArgb(), computers.GetPixel(210, 32).ToArgb());
-                      Assert.Equal(AppTheme.Blue.ToArgb(), networks.GetPixel(210, 34).ToArgb());
+                      AssertAccentGradient(networks, 140);
                       Assert.Equal(AppTheme.Canvas.ToArgb(), networks.GetPixel(70, 32).ToArgb());
                       Assert.Equal(Color.White.ToArgb(), computers.GetPixel(138, 4).ToArgb());
                       Assert.Equal(AppTheme.Canvas.ToArgb(), computers.GetPixel(142, 4).ToArgb());
@@ -153,6 +153,15 @@ namespace KernHop.Tests
         #endregion
 
         #region Methods
+        // Blue on the left and turquoise on the right, as in the logo.
+        private static void AssertAccentGradient(Bitmap strip, int left)
+        {
+            Color start = strip.GetPixel(left + 2, 34);
+            Color end = strip.GetPixel(left + 137, 34);
+            Assert.InRange(Math.Abs(start.G - AppTheme.AccentStart.G), 0, 4);
+            Assert.InRange(Math.Abs(end.G - AppTheme.AccentEnd.G), 0, 4);
+        }
+
         private static Bitmap RenderTabStrip(bool computersSelected)
         {
             Bitmap bitmap = new Bitmap(280, 36);

@@ -5,10 +5,11 @@ Entries before 25 December 2026 use the former name, RustDeskHop, and describe i
 ## KernHop: new name and logo (2026-12-25)
 
 - [x] Replace the name and logo in the app, tray, installer and documentation.
+- [x] Use the colors of the logo inside the app, in light and dark mode.
 - [x] Let the installer replace RustDeskHop and keep settings, startup choice and taskbar pin.
-- [ ] Release a version as KernHop, after the maintainer's approval.
+- [x] Release v0.1.1-beta.12 as KernHop, approved by the maintainer. See [Releases](https://github.com/Kernwerken/KernHop/releases).
 - [x] Rename the repository to `Kernwerken/KernHop`, approved by the maintainer, and change the addresses in the code and documentation. GitHub forwards the old address, which the update notice of RustDeskHop needs, so never reuse the old repository name.
-- [ ] Update the maintainer's own installation, after approval.
+- [ ] Update the maintainer's own installation; approved, follows the release.
 
 ## Interface improvements (2026-12-24)
 
