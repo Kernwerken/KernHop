@@ -23,12 +23,23 @@ namespace KernHop.Tests
             Assert.True(Contrast(palette.Blue, palette.Pressed) >= 4.5);
             Assert.True(Contrast(palette.Muted, palette.Badge) >= 4.5);
             Assert.True(Contrast(palette.Danger, palette.Surface) >= 4.5);
-            foreach (Color button in new[] { palette.Primary, palette.PrimaryHover, palette.PrimaryPressed })
+            foreach (Color start in new[] { palette.Primary, palette.PrimaryHover, palette.PrimaryPressed })
             {
-                Assert.True(Contrast(Color.White, button) >= 4.5, $"White on {button}");
+                for (float step = 0; step <= 1; step += .125F)
+                {
+                    Color button = UiMotion.Blend(start, palette.PrimaryEnd, step);
+                    Assert.True(Contrast(Color.White, button) >= 4.5, $"White on {button}");
+                }
+            }
+            for (float step = 0; step <= 1; step += .125F)
+            {
+                Color resting = UiMotion.Blend(palette.Primary, palette.PrimaryEnd, step);
+                Assert.True(Contrast(resting, palette.Surface) >= 3, $"{resting} on the window");
+                Color accent = UiMotion.Blend(palette.AccentStart, palette.AccentEnd, step);
+                Assert.True(Contrast(accent, palette.Surface) >= 3, $"{accent} on the window");
+                Assert.True(Contrast(accent, palette.Chosen) >= 3, $"{accent} on the chosen network");
             }
             Assert.True(Contrast(palette.FieldBorder, palette.Surface) >= 3);
-            Assert.True(Contrast(palette.Primary, palette.Surface) >= 3);
         }
         #endregion
 

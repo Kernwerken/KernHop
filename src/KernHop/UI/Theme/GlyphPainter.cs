@@ -23,6 +23,19 @@ namespace KernHop.UI.Theme
         #region Methods
         internal static void Draw(Graphics graphics, UiGlyph glyph, RectangleF bounds, Color color)
         {
+            using SolidBrush ink = new SolidBrush(color);
+            Draw(graphics, glyph, bounds, ink);
+        }
+
+        internal static void DrawAccent(Graphics graphics, UiGlyph glyph, RectangleF bounds)
+        {
+            using Brush ink = BrandGradient.Accent(new RectangleF(0, 0, 24, 24));
+            Draw(graphics, glyph, bounds, ink);
+        }
+
+        // The ink is measured in the 24 by 24 grid on which every glyph is drawn.
+        private static void Draw(Graphics graphics, UiGlyph glyph, RectangleF bounds, Brush ink)
+        {
             if (glyph == UiGlyph.NONE)
                 return;
 
@@ -30,7 +43,7 @@ namespace KernHop.UI.Theme
             graphics.SmoothingMode = SmoothingMode.AntiAlias;
             graphics.TranslateTransform(bounds.X, bounds.Y);
             graphics.ScaleTransform(bounds.Width / 24F, bounds.Height / 24F);
-            using Pen pen = new Pen(color, 1.65F)
+            using Pen pen = new Pen(ink, 1.65F)
             {
                 StartCap = LineCap.Round,
                 EndCap = LineCap.Round,
@@ -87,8 +100,7 @@ namespace KernHop.UI.Theme
                 case UiGlyph.INFO:
                     graphics.DrawEllipse(pen, 2, 2, 20, 20);
                     graphics.DrawLine(pen, 12, 11, 12, 17);
-                    using (SolidBrush brush = new SolidBrush(color))
-                        graphics.FillEllipse(brush, 11, 6, 2, 2);
+                    graphics.FillEllipse(ink, 11, 6, 2, 2);
                     break;
                 case UiGlyph.SEARCH:
                     graphics.DrawEllipse(pen, 3, 3, 13, 13);

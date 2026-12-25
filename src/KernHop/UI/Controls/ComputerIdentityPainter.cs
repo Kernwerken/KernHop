@@ -24,15 +24,14 @@ namespace KernHop.UI.Controls
                                   string? problem = null)
         {
             int Px(int value) => (int)Math.Round(value * scale);
-            GlyphPainter.Draw(graphics,
-                              UiGlyph.MONITOR,
-                              new Rectangle(bounds.Left + Px(12),
-                                            bounds.Top + (bounds.Height - Px(26)) / 2,
-                                            Px(26),
-                                            Px(26)
-                                           ),
-                              AppTheme.Muted
-                             );
+            GlyphPainter.DrawAccent(graphics,
+                                    UiGlyph.MONITOR,
+                                    new Rectangle(bounds.Left + Px(12),
+                                                  bounds.Top + (bounds.Height - Px(26)) / 2,
+                                                  Px(26),
+                                                  Px(26)
+                                                 )
+                                   );
             int width = Math.Max(1, bounds.Width - Px(UiMetrics.IDENTITY_INSET + UiMetrics.CELL_INSET));
             int nameHeight = TextRenderer.MeasureText(name,
                                                      UiScale.FontFor(owner, AppTheme.strong),

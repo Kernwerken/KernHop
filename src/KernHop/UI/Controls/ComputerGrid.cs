@@ -363,9 +363,9 @@ namespace KernHop.UI.Controls
                     graphics.SmoothingMode = SmoothingMode.AntiAlias;
                     using GraphicsPath shape = AppTheme.Round(button, Px(7));
                     bool opening = _openingRow == rowIndex;
-                    Color fill = UiMotion.ButtonFill(true, Enabled, _motion.Cell(rowIndex, columnIndex));
-                    using SolidBrush brush = new SolidBrush(fill);
-                    using Pen outline = new Pen(Enabled ? fill : AppTheme.Line);
+                    using Brush brush = Enabled
+                        ? BrandGradient.Button(button, _motion.Cell(rowIndex, columnIndex)) : new SolidBrush(AppTheme.Badge);
+                    using Pen outline = Enabled ? new Pen(brush) : new Pen(AppTheme.Line);
                     graphics.FillPath(brush, shape);
                     graphics.DrawPath(outline, shape);
                     TextRenderer.DrawText(graphics,

@@ -16,6 +16,16 @@ In a Kernwerken logo every color has a meaning. When an app works with someone e
 
 The gradient belongs in the K, never in the field behind it. White text on `#00BFE1` is hard to read, so do not place text on the gradient.
 
+## The same colors inside the app
+
+The app takes the colors of its icon, so that the two look like one thing. `BrandGradient` draws them in the direction of the logo, from the values in `Palette`:
+
+- Buttons with white text run from `#0062F5` to `#007BC0`, a darker version of the logo: at least 4.5:1 on every point.
+- Icons, the active tab and the marker of the chosen network carry no text and may be brighter: `#0071FF` to `#0091CD` on light, `#4DA3FF` to `#3FE0F5` on dark, at least 3:1.
+- Text links use one solid color per theme.
+
+`PaletteTests` checks these ratios along the whole gradient.
+
 ## The former name and logo
 
 Up to 0.1.1-beta.11 the app was called RustDeskHop. Its icon, a rabbit inside a blue ring with two slanted openings, was deliberately made to resemble RustDesk's logo. **Permission for that logo was never asked and never given.** A letter was drafted in September 2026, but the maintainer cancelled it and it was not sent.

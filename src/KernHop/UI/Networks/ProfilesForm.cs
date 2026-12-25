@@ -134,13 +134,13 @@ namespace KernHop.UI
                 }
                 if (selected)
                 {
-                    using SolidBrush accent = new SolidBrush(AppTheme.Blue);
-                    e.Graphics.FillRectangle(accent,
-                                             e.Bounds.Left,
-                                             e.Bounds.Top + 10 * UiScale.Factor(this),
-                                             3 * UiScale.Factor(this),
-                                             e.Bounds.Height - 20 * UiScale.Factor(this)
-                                            );
+                    RectangleF marker = new RectangleF(e.Bounds.Left,
+                                                       e.Bounds.Top + 10 * UiScale.Factor(this),
+                                                       3 * UiScale.Factor(this),
+                                                       e.Bounds.Height - 20 * UiScale.Factor(this)
+                                                      );
+                    using Brush accent = BrandGradient.Accent(marker);
+                    e.Graphics.FillRectangle(accent, marker);
                 }
 
                 Rectangle textBounds =

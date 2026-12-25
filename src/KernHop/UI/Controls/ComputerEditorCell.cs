@@ -147,15 +147,14 @@ namespace KernHop.UI.Controls
             {
                 if (name)
                 {
-                    GlyphPainter.Draw(graphics,
-                                      UiGlyph.MONITOR,
-                                      new Rectangle(cellBounds.Left + Px(12),
-                                                    cellBounds.Top + (cellBounds.Height - Px(26)) / 2,
-                                                    Px(26),
-                                                    Px(26)
-                                                   ),
-                                      AppTheme.Muted
-                                     );
+                    GlyphPainter.DrawAccent(graphics,
+                                            UiGlyph.MONITOR,
+                                            new Rectangle(cellBounds.Left + Px(12),
+                                                          cellBounds.Top + (cellBounds.Height - Px(26)) / 2,
+                                                          Px(26),
+                                                          Px(26)
+                                                         )
+                                           );
                 }
                 Rectangle field = new Rectangle(cellBounds.Left + Px(name ? UiMetrics.IDENTITY_INSET : 4),
                                                 cellBounds.Top + (HasProblem ? Px(14) : (cellBounds.Height - Px(36)) / 2),
