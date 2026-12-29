@@ -11,7 +11,8 @@ Up to 0.1.1-beta.11 this app was called RustDeskHop, and older sections keep tha
 - The published executable was driven with `--test-stand` and fictional data in light and dark. It also opened a copy of the maintainer's own settings with the same computer and networks, and left `settings.json` unchanged.
 - Started normally beside a running RustDeskHop, it showed the question instead of a second app, asked again while RustDeskHop kept running, and closed on **Cancel**.
 - The interface takes the colors of the logo. Contrast is tested along the whole gradient in both themes, and the main and management windows were photographed and inspected in light and dark.
-- Not covered: a real taskbar pin and tray icon after an update on a daily-used PC, the visible pages of the installer, and the hands-on checks below.
+- The released v0.1.1-beta.12 installer replaced RustDeskHop beta.11 on the maintainer's daily-used PC, in silent mode. Settings and update choice were byte for byte the same, Windows lists one app, and the startup, Start menu, desktop and taskbar shortcuts point to KernHop. It opened in its former place with the saved computer.
+- Not covered: clicking the taskbar pin and looking at the tray icon after that update, the visible pages of the installer, and the hands-on checks below.
 
 ## v0.1.1-beta.11 editing, dark mode and scaling per monitor (2026-12-24)
 
